@@ -1,0 +1,16 @@
+{
+  "id": "fased-core-crypto-watchlist",
+  "name": "Core Crypto \u0026 Macro Watchlist",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b772206eda70050f8546061c2086b7827ef2f367f5abd8efafcb518e6b6bd6b4c82627b4145c83e8aa9c5592431a8b171e066d32d861809db02fbbc81da16006",
+  "description": "Liquid Hyperliquid perps, Solana ecosystem leaders, and core macro reference benchmarks.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"solana\",\"binance\",\"coinbase\"],\"symbols\":[\"BTC\",\"ETH\",\"SOL\",\"HYPE\",\"SPX\",\"DXY\"]}",
+  "signatureHex": "71ea38fab6bc25158a794dd9a9699b9252e1f43a1f47145f3a23aed5de1717f504375374b88c4b6570338e8a9d4fee91d069e10b2afb99b0eb9076cc11c8dd0a",
+  "amountSat": 100
+}

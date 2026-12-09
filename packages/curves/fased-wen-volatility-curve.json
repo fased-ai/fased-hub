@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-volatility-curve",
+  "name": "WEN Balanced Volatility Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8c38f9b965f3a3b5b54fe3c219070fe5a6b427c03716ae3242530148cdb471779b176f323e4b1255faf74e141a7e1e0e8d8c124d0fd23fd9752959f102c0a30e",
+  "description": "Centered 5-range WEN mining allocation (10/22/36/22/10) suited for range-bound sessions.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Balanced Volatility Curve\",\"preset\":\"balanced\",\"weights\":[10,22,36,22,10]}",
+  "signatureHex": "6d7bc52e276d7b58d00c0bcab3c0a68ce50d506d0310c464603086a41068719529f838414a73b6cee0cd1003304ad34150aa7b4b886821bf17d92e1a98573a00",
+  "amountSat": 300
+}

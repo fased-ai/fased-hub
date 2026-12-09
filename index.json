@@ -1,0 +1,109 @@
+{
+  "schema": "fased-hub-index/2",
+  "name": "Fased Official Hub",
+  "repo": "fased-ai/fased-hub",
+  "maintainers": [
+    {
+      "name": "Fased Maintainers",
+      "pubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f"
+    }
+  ],
+  "packages": [
+    {
+      "id": "fased-ema-pullback-pro",
+      "name": "EMA Pullback Pro",
+      "kind": "fasedscript",
+      "version": "1.0.0",
+      "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "authorName": "Fased Maintainers",
+      "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "maintainerSignatureHex": "1f13c3721f73e5e3559b2d4207829fe3bfd8db4ebc4eecac90c20f7006549857b85fa6b6f891dcf88ce3768c89bec3176fcda1b55967b51e49b74e0aacfd2900",
+      "description": "EMA 21/55 trend continuation with RSI 14 pullback trigger and built-in chart overlays.",
+      "category": "trading",
+      "verified4Gate": true,
+      "payload": "const fast = input(\"fast\", 21, 5, 60, 1);\nconst slow = input(\"slow\", 55, 20, 200, 5);\nconst f = ema(close, fast);\nconst s = ema(close, slow);\nconst r = rsi(close, 14);\nconst bull = f \u003e s \u0026\u0026 crossover(close, f) \u0026\u0026 r \u003c 68;\nconst bear = f \u003c s \u0026\u0026 crossunder(close, f) \u0026\u0026 r \u003e 32;\nplot(\"EMA Fast\", f, \"accent\", \"overlay\");\nplot(\"EMA Slow\", s, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+      "signatureHex": "8cd80849a079ddc2fa761c7c2b55d436cb7ac9a859ce9e39bf9aefecca85dd2488a2238f8e25fb4b967375b8c38d48c80c7c5e6e86e556733c2ace9fe61b5f05",
+      "amountSat": 500
+    },
+    {
+      "id": "fased-supertrend-atr-bands",
+      "name": "Supertrend ATR Bands",
+      "kind": "fasedscript",
+      "version": "1.0.0",
+      "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "authorName": "Fased Maintainers",
+      "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "maintainerSignatureHex": "a04cd0cd6913b6ebe52bcb4541d18735ea0c7af2023d7929d5cb29d2ec99a1a454e88be2805c8184d68319d7c9b50c6abc021a573f0360272680d557f6ff2a01",
+      "description": "Adaptive ATR volatility trend bands with clean price overlay and configurable multiplier.",
+      "category": "indicator",
+      "verified4Gate": true,
+      "payload": "const period = input(\"period\", 10, 5, 30, 1);\nconst mult = input(\"mult\", 3.0, 1.0, 6.0, 0.5);\nconst st = supertrend(period, mult);\nplot(\"Supertrend\", st, \"accent\", \"overlay\");\n",
+      "signatureHex": "f457f37222183ad20a2933555318d70debf34bfa560fcef617089bdf54abae1cf580504cc3abc75595e0f42cef8355d2c9854c5c0cdc45266f535d172133e800",
+      "amountSat": 250
+    },
+    {
+      "id": "fased-rsi-momentum-osc",
+      "name": "RSI Momentum Oscillator",
+      "kind": "fasedscript",
+      "version": "1.0.0",
+      "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "authorName": "Fased Maintainers",
+      "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "maintainerSignatureHex": "f1e60d0028b7b677eac11dff2f639eb4bf5a9b624d2eeba07c78a18e04b10f7ec24b31cafd26c3eedc3dfb966774cf486c8e12c3c0da459f9983a0d4400cd801",
+      "description": "RSI 14 oscillator paired with a 9-period EMA signal line in a separate chart pane.",
+      "category": "indicator",
+      "verified4Gate": true,
+      "payload": "const len = input(\"length\", 14, 5, 30, 1);\nconst smooth = input(\"signal\", 9, 3, 21, 1);\nconst r = rsi(close, len);\nconst sig = ema(r, smooth);\nplot(\"RSI\", r, \"accent\", \"oscillator\");\nplot(\"Signal\", sig, \"warn\", \"oscillator\");\n",
+      "signatureHex": "c9e8d1fed5d7a36b1f02d7db1c52dc2cbcc8d97e92fcb41a64a737914249ae98a92f9e7780275436d7b4d5c5c1d9b046351555afea0e173d3b571fbbb86e7e06",
+      "amountSat": 200
+    },
+    {
+      "id": "fased-hl-funding-carry-flow",
+      "name": "Hyperliquid Funding Carry Flow",
+      "kind": "task_flow",
+      "version": "1.0.0",
+      "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "authorName": "Fased Maintainers",
+      "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "maintainerSignatureHex": "e7d799002431ff35ef2fc5a2f5fbb289101c92fb77a25a295c6ea91690089523fd9ded4a792c818dfd951f49878742660ea2a840f9e1f49ba8739411ae5cce07",
+      "description": "Lossless visual workflow monitoring Hyperliquid funding spreads with AI Governor review and 4-Gate reflection.",
+      "category": "trading",
+      "verified4Gate": true,
+      "payload": "{\"schemaVersion\":2,\"name\":\"Hyperliquid Funding Carry Flow\",\"goalDomain\":\"trading\",\"goalObjective\":\"Monitor Hyperliquid perpetual funding divergence, gate trades through AI Governor risk checks, and record 4-Gate reflections.\",\"scheduleKind\":\"interval\",\"intervalSec\":300,\"execMode\":\"hybrid\",\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"scheduleSpec\":{\"intervalSec\":300},\"constraints\":{\"dailyLossCapUsd\":150,\"cooldownSec\":300,\"macroBlackoutMin\":15,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"trigger\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"5m Interval\",\"x\":40,\"y\":60},{\"id\":\"data\",\"kind\":\"data\",\"subtype\":\"market_candles\",\"label\":\"HL BTC Perp\",\"x\":320,\"y\":60},{\"id\":\"cond\",\"kind\":\"condition\",\"subtype\":\"threshold\",\"label\":\"Funding Filter\",\"x\":600,\"y\":60},{\"id\":\"gov\",\"kind\":\"ai_governor\",\"subtype\":\"llm_eval\",\"label\":\"AI Governor\",\"x\":880,\"y\":60},{\"id\":\"reflect\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Reflect\",\"x\":1160,\"y\":60}],\"edges\":[{\"id\":\"e1\",\"source\":\"trigger\",\"target\":\"data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"data\",\"target\":\"cond\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"cond\",\"target\":\"gov\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"gov\",\"target\":\"reflect\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}}}",
+      "signatureHex": "55c12777264a96bc59a8c8bb5f31faef16f90307788cf7afa2a979b586a34d9cd2fc454c718a160372034ac1f66732ab18c1318de9243150ae96b2e8d8f2d906",
+      "amountSat": 600
+    },
+    {
+      "id": "fased-core-crypto-watchlist",
+      "name": "Core Crypto \u0026 Macro Watchlist",
+      "kind": "watchlist_pack",
+      "version": "1.0.0",
+      "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "authorName": "Fased Maintainers",
+      "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "maintainerSignatureHex": "b772206eda70050f8546061c2086b7827ef2f367f5abd8efafcb518e6b6bd6b4c82627b4145c83e8aa9c5592431a8b171e066d32d861809db02fbbc81da16006",
+      "description": "Liquid Hyperliquid perps, Solana ecosystem leaders, and core macro reference benchmarks.",
+      "category": "trading",
+      "verified4Gate": true,
+      "payload": "{\"venues\":[\"hyperliquid\",\"solana\",\"binance\",\"coinbase\"],\"symbols\":[\"BTC\",\"ETH\",\"SOL\",\"HYPE\",\"SPX\",\"DXY\"]}",
+      "signatureHex": "71ea38fab6bc25158a794dd9a9699b9252e1f43a1f47145f3a23aed5de1717f504375374b88c4b6570338e8a9d4fee91d069e10b2afb99b0eb9076cc11c8dd0a",
+      "amountSat": 100
+    },
+    {
+      "id": "fased-wen-volatility-curve",
+      "name": "WEN Balanced Volatility Curve",
+      "kind": "wen_curve",
+      "version": "1.0.0",
+      "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "authorName": "Fased Maintainers",
+      "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+      "maintainerSignatureHex": "8c38f9b965f3a3b5b54fe3c219070fe5a6b427c03716ae3242530148cdb471779b176f323e4b1255faf74e141a7e1e0e8d8c124d0fd23fd9752959f102c0a30e",
+      "description": "Centered 5-range WEN mining allocation (10/22/36/22/10) suited for range-bound sessions.",
+      "category": "mining",
+      "verified4Gate": true,
+      "payload": "{\"name\":\"WEN Balanced Volatility Curve\",\"preset\":\"balanced\",\"weights\":[10,22,36,22,10]}",
+      "signatureHex": "6d7bc52e276d7b58d00c0bcab3c0a68ce50d506d0310c464603086a41068719529f838414a73b6cee0cd1003304ad34150aa7b4b886821bf17d92e1a98573a00",
+      "amountSat": 300
+    }
+  ]
+}

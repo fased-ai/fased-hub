@@ -1,0 +1,9 @@
+{
+  "maintainers": [
+    {
+      "name": "Fased Maintainers",
+      "pubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f"
+    }
+  ],
+  "schema": "fased-hub-maintainers/1"
+}

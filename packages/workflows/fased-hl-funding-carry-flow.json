@@ -1,0 +1,16 @@
+{
+  "id": "fased-hl-funding-carry-flow",
+  "name": "Hyperliquid Funding Carry Flow",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e7d799002431ff35ef2fc5a2f5fbb289101c92fb77a25a295c6ea91690089523fd9ded4a792c818dfd951f49878742660ea2a840f9e1f49ba8739411ae5cce07",
+  "description": "Lossless visual workflow monitoring Hyperliquid funding spreads with AI Governor review and 4-Gate reflection.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":2,\"name\":\"Hyperliquid Funding Carry Flow\",\"goalDomain\":\"trading\",\"goalObjective\":\"Monitor Hyperliquid perpetual funding divergence, gate trades through AI Governor risk checks, and record 4-Gate reflections.\",\"scheduleKind\":\"interval\",\"intervalSec\":300,\"execMode\":\"hybrid\",\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"scheduleSpec\":{\"intervalSec\":300},\"constraints\":{\"dailyLossCapUsd\":150,\"cooldownSec\":300,\"macroBlackoutMin\":15,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"trigger\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"5m Interval\",\"x\":40,\"y\":60},{\"id\":\"data\",\"kind\":\"data\",\"subtype\":\"market_candles\",\"label\":\"HL BTC Perp\",\"x\":320,\"y\":60},{\"id\":\"cond\",\"kind\":\"condition\",\"subtype\":\"threshold\",\"label\":\"Funding Filter\",\"x\":600,\"y\":60},{\"id\":\"gov\",\"kind\":\"ai_governor\",\"subtype\":\"llm_eval\",\"label\":\"AI Governor\",\"x\":880,\"y\":60},{\"id\":\"reflect\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Reflect\",\"x\":1160,\"y\":60}],\"edges\":[{\"id\":\"e1\",\"source\":\"trigger\",\"target\":\"data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"data\",\"target\":\"cond\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"cond\",\"target\":\"gov\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"gov\",\"target\":\"reflect\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}}}",
+  "signatureHex": "55c12777264a96bc59a8c8bb5f31faef16f90307788cf7afa2a979b586a34d9cd2fc454c718a160372034ac1f66732ab18c1318de9243150ae96b2e8d8f2d906",
+  "amountSat": 600
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-ema-pullback-pro",
+  "name": "EMA Pullback Pro",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1f13c3721f73e5e3559b2d4207829fe3bfd8db4ebc4eecac90c20f7006549857b85fa6b6f891dcf88ce3768c89bec3176fcda1b55967b51e49b74e0aacfd2900",
+  "description": "EMA 21/55 trend continuation with RSI 14 pullback trigger and built-in chart overlays.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "const fast = input(\"fast\", 21, 5, 60, 1);\nconst slow = input(\"slow\", 55, 20, 200, 5);\nconst f = ema(close, fast);\nconst s = ema(close, slow);\nconst r = rsi(close, 14);\nconst bull = f \u003e s \u0026\u0026 crossover(close, f) \u0026\u0026 r \u003c 68;\nconst bear = f \u003c s \u0026\u0026 crossunder(close, f) \u0026\u0026 r \u003e 32;\nplot(\"EMA Fast\", f, \"accent\", \"overlay\");\nplot(\"EMA Slow\", s, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "8cd80849a079ddc2fa761c7c2b55d436cb7ac9a859ce9e39bf9aefecca85dd2488a2238f8e25fb4b967375b8c38d48c80c7c5e6e86e556733c2ace9fe61b5f05",
+  "amountSat": 500
+}

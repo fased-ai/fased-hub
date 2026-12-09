@@ -1,0 +1,16 @@
+{
+  "id": "fased-supertrend-atr-bands",
+  "name": "Supertrend ATR Bands",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a04cd0cd6913b6ebe52bcb4541d18735ea0c7af2023d7929d5cb29d2ec99a1a454e88be2805c8184d68319d7c9b50c6abc021a573f0360272680d557f6ff2a01",
+  "description": "Adaptive ATR volatility trend bands with clean price overlay and configurable multiplier.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const period = input(\"period\", 10, 5, 30, 1);\nconst mult = input(\"mult\", 3.0, 1.0, 6.0, 0.5);\nconst st = supertrend(period, mult);\nplot(\"Supertrend\", st, \"accent\", \"overlay\");\n",
+  "signatureHex": "f457f37222183ad20a2933555318d70debf34bfa560fcef617089bdf54abae1cf580504cc3abc75595e0f42cef8355d2c9854c5c0cdc45266f535d172133e800",
+  "amountSat": 250
+}
