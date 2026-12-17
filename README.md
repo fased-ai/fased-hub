@@ -20,15 +20,15 @@ Every package published in this repository carries a cryptographic Ed25519 signa
 - `packages/blueprints/`: Overview desk layouts and execution playbooks.
 - `packages/skills/`: Non-custodial AI analysis and risk-audit runbooks.
 
-## Verified Starter Catalog (47 Packages)
+## Verified Starter Catalog (70 Packages)
 
 | Kind | Count | Highlights |
 | :--- | :---: | :--- |
-| **FasedScript (`packages/scripts/`)** | 17 | HAR-RV Volatility Forecast, Daily 00:00 UTC Vol-Targeted Trend, EMA Pullback Pro, Supertrend ATR, RSI Momentum, Volatility Squeeze Momentum, VWAP Sigma Bands, Orderflow CVD Absorption, Donchian 20/10 Breakout, Keltner ATR, Hull Ribbon, Z-Score Mean Reversion, Ichimoku Flow, OBV Breakout, MFI+CMF Capital Flow, Triple EMA Regime, Volatility-Weighted Smart Dip DCA |
-| **Visual Task Workflows (`packages/workflows/`)** | 14 | Multi-Book Daily 00:00 UTC Trend Autopilot, HIP-3 Weekend Reversion, Hyperliquid/Lighter Funding Arb, Spot-Leads-Perp CVD Absorption, Liquidation Cascade Catch, Solana Smart Dip DCA, Tier-1 News to Polymarket Latency Arb, Macro/Geo Lead-Lag, Exploit Circuit Breaker, Listing Orderflow, Macro Blackout Sizer |
-| **Desk Blueprints (`packages/blueprints/`)** | 5 | Command Desk Default, Pro Perps & Orderflow Desk, WEN Multi-Wallet Miner Desk, Macro/News & Polymarket Desk, Autonomous Fleet & Risk Control Desk |
-| **AI Skills (`packages/skills/`)** | 6 | Orderflow & Footprint Analyst, Perps Risk & Liquidation Auditor, Polymarket UMA Rule Auditor, Tier-1 News Catalyst Triager, Journal MAE/MFE Coach, WEN Multi-Wallet Fleet Monitor |
-| **Watchlist Packs (`packages/watchlists/`)** | 3 | Core Crypto & Macro, Solana Ecosystem & LST Leaders, Perp Funding & Momentum Rotators |
+| **FasedScript (`packages/scripts/`)** | 29 | HAR-RV Volatility Forecast, Daily 00:00 UTC Vol-Targeted Trend, EMA Pullback Pro, Supertrend ATR, RSI Momentum, Volatility Squeeze Momentum, VWAP Sigma Bands, Orderflow CVD Absorption, Donchian 20/10 Breakout, Keltner ATR, Hull Ribbon, Z-Score Mean Reversion, Ichimoku Flow, OBV Breakout, MFI+CMF Capital Flow, Triple EMA Regime, Volatility-Weighted Smart Dip DCA |
+| **Visual Task Workflows (`packages/workflows/`)** | 19 | Multi-Book Daily 00:00 UTC Trend Autopilot, HIP-3 Weekend Reversion, Hyperliquid/Lighter Funding Arb, Spot-Leads-Perp CVD Absorption, Liquidation Cascade Catch, Solana Smart Dip DCA, Tier-1 News to Polymarket Latency Arb, Macro/Geo Lead-Lag, Exploit Circuit Breaker, Listing Orderflow, Macro Blackout Sizer |
+| **Desk Blueprints (`packages/blueprints/`)** | 6 | Command Desk Default, Pro Perps & Orderflow Desk, WEN Multi-Wallet Miner Desk, Macro/News & Polymarket Desk, Autonomous Fleet & Risk Control Desk |
+| **AI Skills (`packages/skills/`)** | 8 | Orderflow & Footprint Analyst, Perps Risk & Liquidation Auditor, Polymarket UMA Rule Auditor, Tier-1 News Catalyst Triager, Journal MAE/MFE Coach, WEN Multi-Wallet Fleet Monitor |
+| **Watchlist Packs (`packages/watchlists/`)** | 6 | Core Crypto & Macro, Solana Ecosystem & LST Leaders, Perp Funding & Momentum Rotators |
 | **WEN Mining Curves (`packages/curves/`)** | 2 | Balanced Volatility Curve, Trend-Up Skew Curve |
 
 ## Submitting a Package

@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-equities-earnings-analyst",
+  "name": "Equities Earnings & Gap Reaction Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "48040b254434a40d113206136f9ad1d5830646b6724a1504120b6f15d3dcba587c372dd90f8dbe110680f4d02db37e75b6405cbf410f9c2e550612109c08e409",
+  "description": "Structured analysis runbook for US stocks and HIP-3 equity perps covering implied vs historical earnings moves, guidance drift, and off-hours liquidity.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "# Equities Earnings & Gap Reaction Analyst\n\nWhen evaluating a US stock or Hyperliquid HIP-3 equity perp around earnings or major gaps:\n1. **Implied vs Realized Move:** Compare expected move against the last 8 quarterly reactions to judge whether volatility is overpriced or underpriced.\n2. **Market Hours & Liquidity Check:** Verify whether regular US equity markets are open (tight ~5 bps spread) or closed (thin weekend/after-hours book).\n3. **Gap Quality Audit:** Separate headline EPS beats from forward guidance revisions, margin outlook, and relative volume confirmation (RVOL >= 1.8x).\n4. **Post-Earnings Drift Plan:** Wait for the first 15-30 minutes after NY open to clear initial spread noise before proposing VWAP-anchored entries.\n5. **Risk Controls:** Always specify structural invalidation, max position cap, and warn against holding high leverage across binary reports.\n",
+  "signatureHex": "d96310066b2809a3157701b96f833f364f9b9ab73aa78bae2bfc420189344a8c8c31ead8dafed0d88f07d85fca6c371223224d46187f4d683f38168666431f04",
+  "amountSat": 250
+}

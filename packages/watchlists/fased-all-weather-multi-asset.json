@@ -1,0 +1,16 @@
+{
+  "id": "fased-all-weather-multi-asset",
+  "name": "All-Weather Cross-Asset Core",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a185aa63d14be935312c98786edc9aebe00a45d50956baa8b0a8c34b728a5b5d142a872cdbe46ccdb5f9ea26a7972fee89eb3b810cf94cae0f48fd59b659cf03",
+  "description": "Balanced cross-asset rotation basket combining major crypto, US equities, gold, crude oil, treasuries, and the US Dollar.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"lighter\",\"fred\"],\"symbols\":[\"BTC\",\"ETH\",\"SOL\",\"SP500\",\"GOLD\",\"CL\",\"TLT\",\"DXY\"]}",
+  "signatureHex": "775d015975d4cd0f662fbd935121b338a2454d7e95cc7607c12a1a92fced53d9ef34274087d3754a3b36e4528624b3fc680639b71014e5de0bc2ba21d00feb04",
+  "amountSat": 100
+}

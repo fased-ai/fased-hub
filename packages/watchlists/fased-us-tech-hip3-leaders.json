@@ -1,0 +1,16 @@
+{
+  "id": "fased-us-tech-hip3-leaders",
+  "name": "US Tech & AI Equities Pack",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7d876e46caf0ebf9eacfc98a690870205583dc4a02b3aa92febb54210793a2703897125deb07096d54d649a1f43c3e8bb5a52659e4c19f51b1970f4a46892502",
+  "description": "Top liquid US technology and AI equities available across reference feeds and 24/7 Hyperliquid HIP-3 stock perps.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"binance\"],\"symbols\":[\"NVDA\",\"AAPL\",\"MSFT\",\"TSLA\",\"META\",\"AMZN\",\"GOOGL\",\"AMD\",\"PLTR\",\"COIN\"]}",
+  "signatureHex": "6f883326f47fd095258c38b93535b8ac7b8a76e7eac3a67bd65e8dd4d51116c0c376342fcf006880b813fc1fcf4625bd6ab952b4ac22dd530c12fc03c8121104",
+  "amountSat": 100
+}

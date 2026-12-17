@@ -1,0 +1,16 @@
+{
+  "id": "fased-macro-vol-regime-compass",
+  "name": "Macro Volatility Regime Compass",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "87eff0539b790cca40fcac7dc4995507d3c8621ec27c22293a7229517d044efddb9f4fc31c847bea691226b5e39d923c92230ac3e9010fd7cca862ecc1540306",
+  "description": "Compares short-term (10-bar) vs long-term (60-bar) realized volatility to classify calm contango, expansion, and panic stress regimes.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const shortLen = input(\"shortLen\", 10, 5, 25, 1);\nconst longLen = input(\"longLen\", 60, 30, 120, 5);\nconst ret = nz(roc(close, 1), 0) / 100;\nconst rvS = max(nz(stddev(ret, shortLen), 0.01) * sqrt(252) * 100, 1);\nconst rvL = max(nz(stddev(ret, longLen), 0.01) * sqrt(252) * 100, 1);\nconst ratio = rvS / rvL;\nconst panic = ratio > 1.40;\nconst calm = ratio < 0.80;\nplot(\"Vol Ratio (Short/Long)\", ratio, \"accent\", \"subpane\");\nplot(\"Short RV %\", rvS, \"warn\", \"subpane\");\nsignal(\"long\", calm && rising(close, 2));\nsignal(\"exit\", panic);\n",
+  "signatureHex": "e789dd4b6eb954cd6438e01f8c804c2ee88c9533202cd9f50bf55a0770332400c7c98339674a66d4e68a5494e011fdc20c65e9897c6f22e2462f9baf46fd2d0e",
+  "amountSat": 350
+}

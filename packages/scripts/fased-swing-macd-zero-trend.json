@@ -1,0 +1,16 @@
+{
+  "id": "fased-swing-macd-zero-trend",
+  "name": "Zero-Line MACD + EMA 200 Swing Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b315b346a976bd8fa3b0aa3faeec2462e88a843118f47b9f78868453591ad7e10429c3ec1a9ed7f50652744eb710532c44a8149e9bdcaa01f92fb7f786ba8d03",
+  "description": "Classic multi-asset swing oscillator triggering MACD momentum shifts strictly aligned with the 200-bar macro trend.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const fast = input(\"fast\", 12, 6, 24, 1);\nconst slow = input(\"slow\", 26, 15, 50, 1);\nconst sig = input(\"signal\", 9, 4, 20, 1);\nconst mLine = macdLine(close, fast, slow, sig);\nconst mSig = macdSignal(close, fast, slow, sig);\nconst mHist = macdHist(close, fast, slow, sig);\nconst macro = ema(close, 200);\nconst bull = crossover(mLine, mSig) && mLine < 0 && close > macro;\nconst bear = crossunder(mLine, mSig) && mLine > 0 && close < macro;\nplot(\"MACD Hist\", mHist, \"accent\", \"subpane\");\nplot(\"EMA 200\", macro, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "d1aa14edb42b30b312e901c94ea898459cd04395ec077a67fe058ced928d6329eb40b815dc512473d70dd5ff8df4a51e8f083dd4718fa7e0e654acea09b7590f",
+  "amountSat": 300
+}

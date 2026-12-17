@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-gap-and-go-momentum",
+  "name": "Equity Gap & Go Momentum Continuation",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e1a8e29c72ea81f16c977f1f84497dde160e2d506b1860a9d6f9a71b0e405b22fe093edd0aa45405da1a09f02ed234eebacd3a8b5b93d88169cc6d0c4051940a",
+  "description": "Catches institutional overnight and earnings opening gaps that hold above VWAP with expanding relative volume.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const gapPctMin = input(\"gapPctMin\", 1.5, 0.5, 8.0, 0.25);\nconst rvolMin = input(\"rvolMin\", 1.8, 1.0, 5.0, 0.1);\nconst prevC = max(nz(shift(close, 1), 1), 0.0001);\nconst gapPct = ((open - prevC) / prevC) * 100;\nconst v = vwap();\nconst rvol = volumeRatio(20);\nconst fast = ema(close, 9);\nconst bull = gapPct >= gapPctMin && close > open && close > v && rvol >= rvolMin;\nconst bear = gapPct <= -gapPctMin && close < open && close < v && rvol >= rvolMin;\nconst trailExit = crossunder(close, fast) || crossover(close, fast);\nplot(\"VWAP\", v, \"accent\", \"overlay\");\nplot(\"EMA 9 Trail\", fast, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\nsignal(\"exit\", trailExit);\n",
+  "signatureHex": "7b19c5394c2c002566385a4008c5d408c1d939d42aa6bdb525564b323b680683ff6401d04ccdf4c9ea7daf8c903ff021255652da60b5a1d77d572c1ee7648a02",
+  "amountSat": 450
+}

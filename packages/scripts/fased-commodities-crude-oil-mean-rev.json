@@ -1,0 +1,16 @@
+{
+  "id": "fased-commodities-crude-oil-mean-rev",
+  "name": "Crude Oil Inventory-Cycle Range Fade",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "602ba82bf6951d26cfea3771f85c99942174309d275559c48d2bf889ea50fcecdf0e2aa7a42d6126a2e168773918de0e29b2ccc8e6cdaa00e374c0c6ac53c808",
+  "description": "Mean-reversion system for WTI Crude Oil (CL) and energy futures fading +/-2.2 sigma Bollinger spikes during balanced ADX regimes.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const bbLen = input(\"bbLen\", 20, 10, 50, 2);\nconst bbMult = input(\"bbMult\", 2.2, 1.5, 3.5, 0.1);\nconst maxAdx = input(\"maxAdx\", 26, 15, 38, 1);\nconst up = bbUpper(close, bbLen, bbMult);\nconst dn = bbLower(close, bbLen, bbMult);\nconst mid = bbBasis(close, bbLen);\nconst sk = stochK(14);\nconst trend = adx(14);\nconst longFade = close < dn && sk < 20 && trend < maxAdx && close > open;\nconst shortFade = close > up && sk > 80 && trend < maxAdx && close < open;\nconst meanExit = crossover(close, mid) || crossunder(close, mid);\nplot(\"BB Upper\", up, \"warn\", \"overlay\");\nplot(\"BB Basis\", mid, \"muted\", \"overlay\");\nplot(\"BB Lower\", dn, \"accent\", \"overlay\");\nsignal(\"long\", longFade);\nsignal(\"short\", shortFade);\nsignal(\"exit\", meanExit);\n",
+  "signatureHex": "71ad39e981de52aced728fc4a6999d242c4ed99c6e50a26bb9788f9d0939ae8560d47f58462b4a640274c95fca5b76bad220f08905c5705985b22f3b5acc5501",
+  "amountSat": 450
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-swing-chandelier-atr-trail",
+  "name": "Chandelier ATR Trailing Stop Bands",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e44ce4f6a7bfa1091e1b7676b3e2730f0414a120ee40583107b45a7668a5c0341927f7687a128a6172419960913e11031c3cd8988c97b9785001c3a036bec90f",
+  "description": "Adaptive ATR-based Chandelier trailing stop bands for stocks, commodities, and crypto trend riders to avoid premature breakeven exits.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const len = input(\"length\", 22, 10, 50, 2);\nconst mult = input(\"atrMult\", 3.0, 1.5, 5.0, 0.25);\nconst a = atr(len);\nconst longTrail = highest(high, len) - a * mult;\nconst shortTrail = lowest(low, len) + a * mult;\nconst bull = crossover(close, shortTrail);\nconst bear = crossunder(close, longTrail);\nplot(\"Chandelier Long Stop\", longTrail, \"accent\", \"overlay\");\nplot(\"Chandelier Short Stop\", shortTrail, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "1eda86a9893f1aa61c804b2f744cbfdce5a74c472823ed864d6cddb2925a10503eb8d98ba14acb153b29f63fd9c0eb8160b32997d53a71acc1fc9f4b3fcb9407",
+  "amountSat": 300
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-commodities-gold-silver-trend",
+  "name": "Gold & Silver Macro Trend Follower",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7ae60019dce25bb079f787bb4115c39f7ab81d14291ac17748eae85c7ff0a72381edd850b5cfc39ab23cfc1c00ba872a4f22bfca518e1aa0408b8f6b02c88f0f",
+  "description": "Precious metals trend follower pairing Keltner ATR channel breakouts with EMA 50/200 macro alignment and ADX trend confirmation.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const kcLen = input(\"kcLen\", 20, 10, 50, 2);\nconst kcMult = input(\"kcMult\", 1.75, 1.0, 3.5, 0.25);\nconst adxMin = input(\"adxMin\", 20, 12, 35, 1);\nconst up = keltnerUpper(kcLen, kcMult);\nconst dn = keltnerLower(kcLen, kcMult);\nconst fast = ema(close, 50);\nconst slow = ema(close, 200);\nconst trend = adx(14);\nconst bull = crossover(close, up) && fast > slow && trend >= adxMin;\nconst bear = crossunder(close, dn) && fast < slow && trend >= adxMin;\nconst exitPos = crossunder(close, fast) || crossover(close, fast);\nplot(\"KC Upper\", up, \"accent\", \"overlay\");\nplot(\"KC Lower\", dn, \"warn\", \"overlay\");\nplot(\"EMA 50\", fast, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\nsignal(\"exit\", exitPos);\n",
+  "signatureHex": "a467794585b2f3d0848b6c3a48d833c68b9c76cb978d99787eb28453033bfd8b21f8f54d4f09ebe8152a3cca03bab6a1a6d98623e56b5b6e9b967dd8c72d7a05",
+  "amountSat": 450
+}
