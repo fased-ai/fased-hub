@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-polymarket-rule-auditor",
+  "name": "Polymarket Contract & UMA Rule Auditor",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b2039f089bdb3f2fed5bcb6e2085a352cfb6b6bbe335a45a30047eac1c3757dcb90efde2c6a4e4beff8afb36e59480fc993404c3b663c067db94e0e42a52ab02",
+  "description": "Mandatory pre-trade wording audit for Polymarket prediction contracts checking official resolution source, timezone cutoffs, and UMA dispute ambiguity.",
+  "category": "predictions",
+  "verified4Gate": true,
+  "payload": "# Polymarket Contract & UMA Rule Auditor\n\nBefore recommending or approving any Polymarket order, complete all 5 checks:\n1. **Official Resolution Source:** Confirm the exact named source (agency release, official URL, exchange print) and verify whether it has already published.\n2. **Cutoff & Timezone Trap:** Verify exact UTC/ET deadline wording (inclusive vs exclusive date, preliminary vs revised print).\n3. **Edge-Case & Dispute Risk:** Flag ambiguous phrasing, prior UMA dispute history on similar contracts, or partial-event interpretations.\n4. **Priced-In Check:** Compare live CLOB best ask/bid and book depth against fair probability; veto late chases when upside is below fee + slippage.\n5. **Verdict:** Return PASS, WARN, or VETO with a 2-sentence rationale and suggested take-profit limit exit.\n",
+  "signatureHex": "a8d9e0a4b6f49efadcb8c5d26496dd335e858a53f638e780ca0301236a3372c03d643b0cd5fe237876dd57f2a886b6e460fffd42b8a2fad44008d5ebb8883f08",
+  "amountSat": 300
+}

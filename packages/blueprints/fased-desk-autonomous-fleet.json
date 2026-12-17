@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-autonomous-fleet",
+  "name": "Autonomous Fleet & Risk Control Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0586e80a94442098a5f1ea83f80945393e09446206e1fd744e6278ea1627400cd11f58cba0867fc93aeaa9849233b1a88547b8fed1cdfcacb674d3e9fa85ba00",
+  "description": "Supervision cockpit for automated DAG workflows, pending approvals, AI Governor decisions, daily loss caps, and per-engine RPC quotas.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"risk\",\"symbol\":\"ALL\",\"rule\":\"Autonomous Fleet Protocol: Graduate every strategy through Paper Shadow mode first, verify daily loss caps and venue bindings, and pause non-reduce-only entries during Tier-1 macro windows.\",\"preset\":\"autonomous_fleet\",\"panes\":[\"tasks_running_dags\",\"pending_approvals\",\"ai_governor_log\",\"portfolio_cro_caps\",\"rpc_quota_meters\"]}",
+  "signatureHex": "fddd70ca5165971d2588156a41665d43628f6c01ce59b94dd88546e09e3a2921cac4c27dd0bf7299b8379a1e42609c79fb779fd43d7322b76353a6e7fdba8900",
+  "amountSat": 250
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-perp-risk-auditor",
+  "name": "Perpetuals Risk & Liquidation Auditor",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "330050665e74cac7404936aca7f02e40e11a5fd3ddcc4d92cff8ae7e93b547a9de6341a9e39d976109e46cd7c4aa655fbab42cebd557d37ad6283ba0f0670006",
+  "description": "Portfolio Chief Risk Officer checklist auditing cross-venue net delta, liquidation proximity, funding drag, and correlated leverage across Hyperliquid and Lighter.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "# Perpetuals Risk & Liquidation Auditor\n\nWhen auditing open perpetual positions across Hyperliquid and Lighter:\n1. **Cross-Venue Net Delta:** Aggregate net long/short USD exposure per base asset (BTC, ETH, SOL, alts) and flag correlated beta concentration.\n2. **Liquidation Radar:** Highlight any position with liquidation distance below 12% and calculate exact collateral needed or reduce-only trim size.\n3. **Funding Drag:** Compute 24h and 7d projected funding cost/yield per open leg; flag positions paying > 30% APR against slow price action.\n4. **Macro Window Guard:** Check upcoming CPI, FOMC, NFP, and PCE releases within 24 hours and propose size reduction or hedge options.\n5. **Actionable Cards:** Propose only bounded, owner-confirmed adjustments (never claim authority to bypass wallet caps).\n",
+  "signatureHex": "159d8f1f1cb01863d85226abb31658b1f2a74ccd0ffc2288bef7a7c607d13cf9a6e9178728ce0b3d062a3694d381d9f0b1ae3509f7662cb20eff95f6bcdb0a01",
+  "amountSat": 250
+}
