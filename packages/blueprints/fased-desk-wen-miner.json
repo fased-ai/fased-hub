@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-wen-miner",
+  "name": "WEN Multi-Wallet Miner Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c57fbbb4e9b9f8c7200ecdc95e3975a825467206459dd1521f1d15527a3ea796cec9390a338705dcca8564f065845e101f3bc1b350f039e113fc2e53502abb03",
+  "description": "Dedicated WEN mining control room showing live 10-minute round countdown, multi-wallet fleet status, curve weights, and settled receipts.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"execution\",\"symbol\":\"WENSAT\",\"rule\":\"WEN Miner Protocol: Maintain SOL gas and rent reserve across every active mining wallet, verify automatic claim receipts, and keep mining wallets isolated from DEX swaps.\",\"preset\":\"wen_miner\",\"panes\":[\"wen_round_live\",\"wen_wallet_fleet\",\"wen_curve_composer\",\"wen_receipts\",\"wen_portfolio_totals\"]}",
+  "signatureHex": "ddfbbbcc759c472966e81429f84dd3667af0d84d958321e798e09123f97785ca65b6e5e8f1d46f0ffd6721eac4969e1bdc3b2901210b56ac94ba192e44684b01",
+  "amountSat": 200
+}

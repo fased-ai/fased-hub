@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-pro-trader",
+  "name": "Pro Perps & Orderflow Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ce15bb2eb48c22c85403cc1e02f80eff27081527e756bf33c43f2a55f95705cfe7d088d809d22cfb2c6f96828e7ab78c0eba529c4deeb24479426c70abbf0f06",
+  "description": "Active Hyperliquid, Lighter, and Solana trading cockpit pairing primary chart, real footprint orderflow, funding matrix, and liq radar.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"entry\",\"symbol\":\"BTC\",\"rule\":\"Pro Trader Protocol: Prefer post-only maker entries at VWAP or Volume Profile levels confirmed by live CVD absorption; enforce hard stop-loss and <= 2% risk per setup.\",\"preset\":\"pro_trader\",\"panes\":[\"chart_primary\",\"orderflow_footprint\",\"funding_oi_matrix\",\"positions_liq_radar\",\"macro_calendar\"]}",
+  "signatureHex": "178d0da80c5aab9ade2ee70d7b4a5917a8ecec173d59e393d5c05f04061468c965c2f6321180acee25b6ea11e53d5f9f0cf27caca62d9abe549723e9cb78c40e",
+  "amountSat": 250
+}

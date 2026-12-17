@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-wen-fleet-monitor",
+  "name": "WEN Multi-Wallet Fleet Monitor",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f26259ebc4afcc4c36d00cfceb74580568ad377d14c5fb3cc37e6013ee248f5acc6352eb699d393c9e8c643ff06f627c57d88ca0ffbf529fea808c322d81f203",
+  "description": "Operational checklist auditing WEN mining wallet SOL reserves, scheduled round budgets, automatic claim receipts, and rent refund reconciliation.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "# WEN Multi-Wallet Fleet Monitor\n\nWhen inspecting active WEN mining wallets and schedules:\n1. **Headroom Check:** Verify each active mining wallet holds sufficient SOL for its scheduled principal plus transaction fees and temporary rent deposits.\n2. **Receipt Reconciliation:** Distinguish confirmed principal returned, fallback payouts, WENSAT/cbBTC rewards, network fees, and refundable rent cleanly.\n3. **Claim & Sweep Hygiene:** Confirm automatic claim status and verify earned rewards sweep cleanly to the designated Trading or Vault wallet.\n4. **RPC Health:** Inspect local Helius/custom RPC error rates, latency, and daily credit budget headroom before peak rounds.\n5. **Strict Isolation:** Keep mining wallets dedicated to WEN participation and reward claims without mixing DEX swaps or bridges.\n",
+  "signatureHex": "c7344fd44c96d4526f91cce41dcbfa0d162a664a920d119a2a0a8afc4ab6b4c1cc47e69fd00df8d578c6e6c230db76baa92ce17d51dd37b76e1f2971119e550d",
+  "amountSat": 200
+}

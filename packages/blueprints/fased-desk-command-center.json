@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-command-center",
+  "name": "Command Desk Default Blueprint",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9ee199f0402c878074cdf922d411216cbc0b371cdffcaa87984d5ff75c0391ba147b0ae76337097e130287e60eed4fa25a190ba8cf5b8e63882fa9c061b93e0b",
+  "description": "Balanced Overview command layout combining Portfolio CRO, active positions, WEN mining, fast news wire, and Kill Switch.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"risk\",\"symbol\":\"ALL\",\"rule\":\"Command Desk Protocol: Check cross-venue Net Delta, nearest liquidation distance, active WEN mining slots, and Tier-1 macro calendar before opening new risk.\",\"preset\":\"command_desk\",\"panes\":[\"portfolio_cro\",\"positions\",\"wen_mine_live\",\"news_fast_wire\",\"active_tasks_killswitch\"]}",
+  "signatureHex": "ecbf73a73d387dd496f0b23ff8c2e525049ff6cb17349bce31d5b1b56db9dc04184261715726bf5aee13d4553ca7ffc5b2d4ab084a1b83346a6295eda3571607",
+  "amountSat": 200
+}

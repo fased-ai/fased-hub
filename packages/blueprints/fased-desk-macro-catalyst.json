@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-macro-catalyst",
+  "name": "Macro, News & Polymarket Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "6cc2b1c8f1f858e2f9f08a7168c5cfe33242465d2eea35b02b07959fba8a138a344f710b1dd140f00a314fd42dde63d2499ae10e31c7a473b7ae48f249038c08",
+  "description": "Event-driven cockpit uniting Tier-1 fast wire, macro calendar, geopolitical map, Polymarket movers, and quick perp hedge execution.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"risk\",\"symbol\":\"MACRO\",\"rule\":\"Macro Catalyst Protocol: Require >= 2 Tier-1 sources before acting on breaking headlines, enforce Priced-In Guard on prediction odds, and audit UMA wording before live entry.\",\"preset\":\"macro_catalyst\",\"panes\":[\"news_fast_wire\",\"macro_calendar\",\"world_map\",\"polymarket_movers\",\"quick_hedge_ticket\"]}",
+  "signatureHex": "624db691590d2d9c74aba9a41aea8510270a2d699dc19401eed328ffd7f41a62dcdbfa8d320e5c90895a1c695365921ba0f3ba24ad9aaa4b2d05c22057b03801",
+  "amountSat": 250
+}

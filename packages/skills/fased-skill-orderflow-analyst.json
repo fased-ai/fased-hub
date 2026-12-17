@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-orderflow-analyst",
+  "name": "Orderflow & Footprint Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9416ee68c5241eea9c3dc71fac908db9cde39a1ee09547fe9ad97e7c3aa6b1481a43262acb348f890c16cd86eb3dae1a7ae449fe749850816d87634c52ffdf0e",
+  "description": "Structured analysis runbook evaluating multi-timeframe trend, VWAP sigma zones, CVD divergence, and live footprint absorption before proposing setups.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "# Orderflow & Footprint Analyst\n\nWhen asked to analyze a chart or propose a setup, follow this exact checklist:\n1. **Higher-Timeframe Context:** Identify 4h/1d trend, VWAP +/-1s and +/-2s levels, and prior day high/low (PDH/PDL).\n2. **Volume & Orderflow Confirmation:** Compare Spot vs Perp CVD direction, open interest delta, funding rate, and live footprint bid/ask absorption.\n3. **Invalidation First:** Define an exact structural stop-loss price before calculating position size; never suggest widening stops after entry.\n4. **Execution Plan:** Recommend post-only maker (`Alo`) limit placement in balanced regimes and bounded IOC only on confirmed volatility expansion.\n5. **Risk Summary:** Output Entry, Stop, TP1 (1.5R), TP2 (VWAP/POC), R:R ratio, and key macro blackout warnings.\n",
+  "signatureHex": "bae608692ad39b0fb49603f1656f911aa695ff13dbeee9ab7597659432f20d0e4464fd5bf54c7bc08ab267daee64372e389ed579e33ad26628ec9b2e9291cf0c",
+  "amountSat": 250
+}

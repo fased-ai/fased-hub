@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-journal-film-coach",
+  "name": "Journal MAE/MFE & Execution Coach",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "14037c7649dbfbda2fbfc7be7bb2b74ece6bb49c738aa3928f34c0782bccf620c121227873b127f5208cdd84c4ac6e668d0b204d15dcf71c9d8cad83e5439d02",
+  "description": "Post-trade coaching runbook analyzing recent closed trades by MAE, MFE, fee drag, setup tags, and manual vs automated provenance.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "# Journal MAE/MFE & Execution Coach\n\nWhen reviewing closed trades from the Fased Journal:\n1. **Provenance Split:** Compare win rate, profit factor, expectancy, and fee drag across Manual, Strategy Bot, and AI-guided trades.\n2. **MAE / MFE Diagnostics:** Flag winning setups cut too early (high MFE, low realized R) and losing setups taking excessive heat (tight vs loose stops).\n3. **Fee & Maker Audit:** Measure taker slippage and fee drag vs post-only `Alo` maker fills.\n4. **Behavioral Patterns:** Identify worst-performing sessions, repeated mistake tags (FOMO, revenge, moved stop), and high-expectancy setups to double down on.\n5. **Concrete Action:** Propose at most 2 measurable rule refinements for the next 20 trades.\n",
+  "signatureHex": "5952089bc43d01953e77d5204d4d6cace64fa13c37c504433ffba0b216f9424d1d44dcf3f3752bb78f9aca88346fb62c18e755b938b92c05823f62bb4797120e",
+  "amountSat": 250
+}
