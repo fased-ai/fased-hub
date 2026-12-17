@@ -1,0 +1,16 @@
+{
+  "id": "fased-squeeze-momentum-pro",
+  "name": "Volatility Squeeze Momentum Pro",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "cdb47b31fafde23db74668d30fc5288b36de0a138c04a19409e0cea8831b50d577fdfb3f3ac4dfa9eb246d5d1315e1417b0ebbb1fd4ad26d03f9193c9dd2fb06",
+  "description": "Bollinger inside Keltner volatility compression detector with momentum histogram and directional squeeze release signals.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const len = input(\"length\", 20, 10, 60, 1);\nconst bbMult = input(\"bbMult\", 2.0, 1.0, 4.0, 0.25);\nconst kcMult = input(\"kcMult\", 1.5, 1.0, 3.0, 0.25);\nconst bbU = bbUpper(close, len, bbMult);\nconst bbL = bbLower(close, len, bbMult);\nconst kcU = keltnerUpper(len, kcMult);\nconst kcL = keltnerLower(len, kcMult);\nconst squeezeOn = bbU < kcU && bbL > kcL;\nconst wasSqueeze = shift(squeezeOn, 1);\nconst mid = (highest(high, len) + lowest(low, len)) / 2;\nconst mom = close - (mid + sma(close, len)) / 2;\nconst bull = wasSqueeze && !squeezeOn && mom > 0 && rising(mom, 2);\nconst bear = wasSqueeze && !squeezeOn && mom < 0 && falling(mom, 2);\nplot(\"Squeeze Momentum\", mom, \"accent\", \"subpane\");\nplot(\"KC Upper\", kcU, \"muted\", \"overlay\");\nplot(\"KC Lower\", kcL, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "5e33ec8786b72f0fc7a89c648b584a74311fa5473e3075797ad43d9da435465a005ed6f7065bd565548e77fb23147a66b08fc3b81101f4a9e0a5b19205b05c0a",
+  "amountSat": 300
+}

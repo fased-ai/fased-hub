@@ -1,0 +1,16 @@
+{
+  "id": "fased-mfi-cmf-accumulation",
+  "name": "MFI + CMF Dual Capital Flow",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2869d68ae11415e1331dd2c223c44946437a7cccfcc57a96e640883c0598d5c2261b8f4772ab8a88e323b8e18179879e8b5c1511493358153b9982c43ec43805",
+  "description": "Combines Money Flow Index (MFI 14) with Chaikin Money Flow (CMF 20) to confirm real volume-weighted accumulation and distribution.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const mfiLen = input(\"mfiLen\", 14, 7, 30, 1);\nconst cmfLen = input(\"cmfLen\", 20, 10, 50, 2);\nconst m = mfi(mfiLen);\nconst c = cmf(cmfLen);\nconst bull = m < 30 && rising(m, 2) && c > 0.05;\nconst bear = m > 70 && falling(m, 2) && c < -0.05;\nplot(\"MFI\", m, \"accent\", \"subpane\");\nplot(\"CMF x100\", c * 100, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "74ba7a24b02c139b1c5ecb178a94fd1dd13513e15c11c0eeba4e5c3ceb6167ca0efa7f327ae5bc38cebe28a9237c43e1df283f7449152f34ff1b46eb027f3e06",
+  "amountSat": 300
+}

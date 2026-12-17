@@ -1,0 +1,16 @@
+{
+  "id": "fased-ichimoku-momentum-cloud",
+  "name": "Ichimoku Tenkan/Kijun Flow Cross",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4f29c0ea4793295aaee8b56be15a152ffdb36be545cde78f2669f92aecb95118fb7c93853d9f854318483897ce10e11efb7550322751e83e22a8a0e42dc23207",
+  "description": "Crypto-tuned Ichimoku Tenkan (10) / Kijun (30) equilibrium lines paired with OBV trend confirmation.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const tenkanLen = input(\"tenkan\", 10, 5, 30, 1);\nconst kijunLen = input(\"kijun\", 30, 15, 90, 2);\nconst tenkan = ichimokuTenkan(tenkanLen);\nconst kijun = ichimokuKijun(kijunLen);\nconst flow = obv();\nconst flowMa = ema(flow, 20);\nconst bull = crossover(tenkan, kijun) && close > kijun && flow > flowMa;\nconst bear = crossunder(tenkan, kijun) && close < kijun && flow < flowMa;\nplot(\"Tenkan\", tenkan, \"accent\", \"overlay\");\nplot(\"Kijun\", kijun, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f393b08f9944aa19ee05bdb9591d8d9d4ef0d63922cd0302a92a4b1f425edd7419ddd6c9c660311e4cb89c6efdf11b162b0ac855bdda8d2daa5e3f8a13cc6301",
+  "amountSat": 300
+}

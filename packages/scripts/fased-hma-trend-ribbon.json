@@ -1,0 +1,16 @@
+{
+  "id": "fased-hma-trend-ribbon",
+  "name": "Hull Moving Average Trend Ribbon",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "56801421028d8c5a1dc3de29643a07f831e653038f8758c59df76d90ec9209968840fac99f03fe4a0099f7b2149d2c8912fbf3a24b6f2214a0334968f870660d",
+  "description": "Low-lag Hull Moving Average (HMA 21/55) directional crossover ribbon for responsive crypto trend alignment.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const fastLen = input(\"fast\", 21, 7, 80, 2);\nconst slowLen = input(\"slow\", 55, 20, 200, 5);\nconst fast = hma(close, fastLen);\nconst slow = hma(close, slowLen);\nconst bull = crossover(fast, slow) && rising(fast, 2);\nconst bear = crossunder(fast, slow) && falling(fast, 2);\nplot(\"HMA Fast\", fast, \"accent\", \"overlay\");\nplot(\"HMA Slow\", slow, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "acd7280580464c622f0aece08f71c1560deb0b99a97bb4668014407c676c0771eddc2347e7a47634ab5ac626e71bc96799dce3d1b337427f4c270ade1067040e",
+  "amountSat": 250
+}

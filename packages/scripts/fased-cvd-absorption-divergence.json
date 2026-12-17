@@ -1,0 +1,16 @@
+{
+  "id": "fased-cvd-absorption-divergence",
+  "name": "Orderflow CVD Absorption Divergence",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "54ee55d1dd9380b10a07f4870eb99581cb17a7747a357ceae3e0c4fc769ea184cf02e5a94238d68c11fdef2dac60f02dacf5d290b7d3d49de75c1ac59265430f",
+  "description": "Detects live Cumulative Volume Delta (CVD) divergence and aggressive delta absorption surges at swing extremes.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "const lookback = input(\"lookback\", 14, 5, 60, 1);\nconst rvolMin = input(\"rvolMin\", 1.4, 1.0, 4.0, 0.1);\nconst cvdFast = ema(cvd, 5);\nconst cvdSlow = ema(cvd, 21);\nconst rvol = volumeRatio(20);\nconst priceLow = lowest(low, lookback);\nconst priceHigh = highest(high, lookback);\nconst bullAbsorb = low <= shift(priceLow, 1) && close > open && delta > 0 && cvdFast > shift(cvdFast, 3) && rvol >= rvolMin;\nconst bearAbsorb = high >= shift(priceHigh, 1) && close < open && delta < 0 && cvdFast < shift(cvdFast, 3) && rvol >= rvolMin;\nplot(\"CVD Fast\", cvdFast, \"accent\", \"subpane\");\nplot(\"CVD Slow\", cvdSlow, \"warn\", \"subpane\");\nsignal(\"long\", bullAbsorb);\nsignal(\"short\", bearAbsorb);\n",
+  "signatureHex": "53558c15f55d799c99a435a977fc2e54fba1666831eb65f4827960f611b2b87c4390cbb9e49f3cd6044c1a491007e0a5b4c229dea555cbd51cb5f03709ab410b",
+  "amountSat": 500
+}

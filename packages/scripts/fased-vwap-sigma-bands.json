@@ -1,0 +1,16 @@
+{
+  "id": "fased-vwap-sigma-bands",
+  "name": "VWAP Standard Deviation Bands",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0a3653c32ed4d3e3cf73b6918d25aa1d6c1d5702261355f0172ef4567365f3c7c06e75284c93c8c369b721484a1e047b18d41845cf10bdb34e36777e80d98101",
+  "description": "Institutional VWAP plotted with +/-1 and +/-2 standard deviation bands and mean-reversion band touch alerts.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const stdLen = input(\"stdLen\", 30, 10, 120, 5);\nconst mult1 = input(\"band1\", 1.0, 0.5, 2.0, 0.25);\nconst mult2 = input(\"band2\", 2.0, 1.5, 3.5, 0.25);\nconst v = vwap();\nconst sd = stddev(close - v, stdLen);\nconst up1 = v + sd * mult1;\nconst dn1 = v - sd * mult1;\nconst up2 = v + sd * mult2;\nconst dn2 = v - sd * mult2;\nconst r = rsi(close, 14);\nconst longFade = crossover(close, dn2) && r < 40;\nconst shortFade = crossunder(close, up2) && r > 60;\nplot(\"VWAP\", v, \"accent\", \"overlay\");\nplot(\"VWAP +1s\", up1, \"muted\", \"overlay\");\nplot(\"VWAP -1s\", dn1, \"muted\", \"overlay\");\nplot(\"VWAP +2s\", up2, \"warn\", \"overlay\");\nplot(\"VWAP -2s\", dn2, \"warn\", \"overlay\");\nsignal(\"long\", longFade);\nsignal(\"short\", shortFade);\n",
+  "signatureHex": "7c7607e9c88204c25b2615d9cb61fd5a731e8de78ac4866495aa199cb0328850e1794ec2f618bcfd9bccd83096423a19bf17e41b718223f0618616a182259309",
+  "amountSat": 300
+}

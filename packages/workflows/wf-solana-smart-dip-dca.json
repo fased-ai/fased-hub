@@ -1,0 +1,16 @@
+{
+  "id": "wf-solana-smart-dip-dca",
+  "name": "Solana Volatility-Weighted Smart Dip DCA",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "33f5d12458f166e6eb2b261ee39591662ff9531ccb170e065b30710ff5813a391505e2cbe041c71e78b8690fc584129c5a0e17e577a069eeb43a94c80166f601",
+  "description": "Deterministic Solana Jupiter recurring accumulator scaling buys strictly on RSI and Z-score dip conditions inside agent wallet caps.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Solana Volatility-Weighted Smart Dip DCA\",\"goalDomain\":\"trading\",\"goalObjective\":\"Accumulate SOL/cbBTC deterministically via Jupiter when FasedScript dip conditions trigger, staying strictly inside AI & Bots wallet caps.\",\"scheduleKind\":\"interval\",\"intervalSec\":3600,\"execMode\":\"standalone\",\"venue\":\"solana\",\"symbol\":\"SOL\",\"scheduleSpec\":{\"intervalSec\":3600},\"constraints\":{\"maxSpendUsd\":100,\"dailyLossCapUsd\":100,\"cooldownSec\":14400,\"stopOnReversal\":false},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"Hourly Dip Scan\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":3600}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"SOL 1h Candles\",\"x\":280,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"SOL\",\"interval\":\"1h\"}},{\"id\":\"n_fs\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Smart Dip Condition\",\"x\":520,\"y\":80,\"config\":{\"scriptId\":\"fased-vol-weighted-dip-dca\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"dca_buy\",\"label\":\"Jupiter Bounded Buy\",\"x\":760,\"y\":80,\"config\":{\"venue\":\"solana\",\"maxSlippageBps\":50,\"maxNotionalUsd\":100}},{\"id\":\"n_not\",\"kind\":\"notify\",\"subtype\":\"notify_alert\",\"label\":\"DCA Fill Receipt\",\"x\":1000,\"y\":80,\"config\":{\"severity\":\"p2\"}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_fs\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_fs\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_act\",\"target\":\"n_not\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"solana\"],\"feeds\":[\"market_candles\"],\"scripts\":[\"fased-vol-weighted-dip-dca\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"solana\"],\"subtypes\":[\"dca_buy\",\"fasedscript\",\"interval\",\"market_candle\",\"notify_alert\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "d378591dfbbc3674d8a2e89bb7b239206553c8ed8de20442d578e45c0ca2b15e41e75388abf50e716c423f5b7195e2bb154de7e5b953bb320e5a91820173e40d",
+  "amountSat": 550
+}

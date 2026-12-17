@@ -1,0 +1,16 @@
+{
+  "id": "fased-vol-weighted-dip-dca",
+  "name": "Volatility-Weighted Smart Dip DCA",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8b12d9c672dcdb1782665e8ccbb7df68465c33de8e57cbcf08d7da8d39ac83e3f4807a4e598ab2327aa1607ee1d06668629e29e7597e3d6997a1d31a25a7b50b",
+  "description": "Triggers smart spot/Solana dip accumulation when RSI, Z-score, and relative volume signal washed-out selling pressure.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "const rsiMax = input(\"rsiMax\", 34, 20, 48, 1);\nconst zMax = input(\"zMax\", -1.6, -3.0, -0.5, 0.1);\nconst r = rsi(close, 14);\nconst z = zscore(close, 30);\nconst rvol = volumeRatio(20);\nconst basis = ema(close, 50);\nconst dipBuy = r <= rsiMax && z <= zMax && rvol >= 1.2 && close < basis;\nconst trimHigh = r >= 76 && z >= 2.2;\nplot(\"EMA 50\", basis, \"muted\", \"overlay\");\nplot(\"RSI 14\", r, \"accent\", \"subpane\");\nsignal(\"long\", dipBuy);\nsignal(\"exit\", trimHigh);\n",
+  "signatureHex": "44d0eb4715bcbd90456ef5a27836626a209965a52bf25a4a902badcfdd927076ef075f021c99947652fc34a18724d0ea34a8ce24c53094f3fdb16b4e5da50f0e",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-keltner-atr-breakout",
+  "name": "Keltner ATR Expansion Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7bb50a26d3e4277e55940da7430c756e87c8127cf1b8983c3432380066c3de325e3523af33b3e68575d95cf9d6fe5b91b1ffba7beb69b1668da0c0247b625c05",
+  "description": "Volatility breakout outside Keltner ATR channels confirmed by VWMA trend direction and expanding ADX.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "const kcLen = input(\"kcLen\", 20, 10, 50, 2);\nconst kcMult = input(\"kcMult\", 2.0, 1.0, 4.0, 0.25);\nconst trendLen = input(\"trendLen\", 50, 20, 200, 5);\nconst upper = keltnerUpper(kcLen, kcMult);\nconst lower = keltnerLower(kcLen, kcMult);\nconst basis = vwma(close, trendLen);\nconst a = adx(14);\nconst bull = crossover(close, upper) && close > basis && a > 22;\nconst bear = crossunder(close, lower) && close < basis && a > 22;\nplot(\"Keltner Upper\", upper, \"accent\", \"overlay\");\nplot(\"Keltner Lower\", lower, \"warn\", \"overlay\");\nplot(\"VWMA Trend\", basis, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "ad8dfee58f79d538e7361497ad5167c4188d270d4045963328c84b8f34a35ae154b3c23be9217b95eea895379627a73c7fbedf072f2002fe31481465b6f6ab0a",
+  "amountSat": 450
+}

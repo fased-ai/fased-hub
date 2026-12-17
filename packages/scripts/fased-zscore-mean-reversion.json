@@ -1,0 +1,16 @@
+{
+  "id": "fased-zscore-mean-reversion",
+  "name": "Statistical Z-Score Range Fade",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a8a834651ff51eee93cf4be2a75f3c9c404a696f73e3cefb2cf0738e6ed93d4eaf93fe27a88c373738edd4ceda2721b90d7309f4cfa14d2c6bce81f9d444ed03",
+  "description": "Fades +/-2.0 sigma Z-score price extensions strictly during non-trending regimes (ADX < 24) with RSI extreme filter.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "const len = input(\"length\", 30, 10, 120, 5);\nconst thresh = input(\"threshold\", 2.0, 1.2, 3.5, 0.1);\nconst maxAdx = input(\"maxAdx\", 24, 15, 35, 1);\nconst z = zscore(close, len);\nconst r = rsi(close, 14);\nconst trend = adx(14);\nconst mean = sma(close, len);\nconst longSig = z < -thresh && r < 34 && trend < maxAdx && close > open;\nconst shortSig = z > thresh && r > 66 && trend < maxAdx && close < open;\nconst takeMean = crossover(close, mean) || crossunder(close, mean);\nplot(\"Z-Score\", z, \"accent\", \"subpane\");\nplot(\"Mean Basis\", mean, \"muted\", \"overlay\");\nsignal(\"long\", longSig);\nsignal(\"short\", shortSig);\nsignal(\"exit\", takeMean);\n",
+  "signatureHex": "d7f7b5e1203a24fbe32e969663ed107ee1cb72eacbfdc0156dcf11bb59aad42b65973d89919a4147e63cb82a1430c4536700305be0886c142d064c5056cea208",
+  "amountSat": 450
+}

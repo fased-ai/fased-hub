@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-trend-up-skew",
+  "name": "WEN Trend-Up Skew Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "6a87ec5099e83cf2c16726c03496af546662698fb7666426e460ec41cd0ef4b61d5571802cc7afae8b31b284cdddfd1bdcefda819bfcb4109d5ebb473699970a",
+  "description": "Asymmetric 5-range WEN mining allocation (12/14/20/34/20) tilted toward upper-mid bullish drift sessions.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Trend-Up Skew Curve\",\"preset\":\"trend-up\",\"weights\":[12,14,20,34,20]}",
+  "signatureHex": "363c30bde1a0c490dd9dc4b381e8ebef23866fcbb8ad110ff962502a721c392c3fdf83a2585362945334762404fb7b1b42819e1774667391b4881ec878959803",
+  "amountSat": 300
+}
