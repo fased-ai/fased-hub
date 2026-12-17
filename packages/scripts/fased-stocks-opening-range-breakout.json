@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-opening-range-breakout",
+  "name": "US Equity Opening Range Breakout (ORB)",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "15c5961c709b27a5d4644e447340db5fc8aabaf6feb372a3e8f636e217e6432fbc4602058a06a5a4e270e3dec8e43a66fb610018203118102c9647dfc9673204",
+  "description": "Opening range breakout strategy for US stocks and HIP-3 equity perps combining range break, VWAP bias, and relative volume surge.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const rangeLen = input(\"rangeBars\", 6, 2, 24, 1);\nconst rvolMin = input(\"rvolMin\", 1.5, 1.0, 4.0, 0.1);\nconst orHigh = shift(highest(high, rangeLen), 1);\nconst orLow = shift(lowest(low, rangeLen), 1);\nconst v = vwap();\nconst rvol = volumeRatio(20);\nconst bull = crossover(close, orHigh) && close > v && rvol >= rvolMin;\nconst bear = crossunder(close, orLow) && close < v && rvol >= rvolMin;\nconst exitSig = crossunder(close, v) || crossover(close, v);\nplot(\"OR High\", orHigh, \"accent\", \"overlay\");\nplot(\"OR Low\", orLow, \"warn\", \"overlay\");\nplot(\"VWAP\", v, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\nsignal(\"exit\", exitSig);\n",
+  "signatureHex": "3f1f30f7a44f6a37057298186df325f9811583aeeca48016f27e2ea54225ceb00a4991e268295f05b92449736ebc1b7760e9b97f061852e4f403fe51353e2b05",
+  "amountSat": 450
+}

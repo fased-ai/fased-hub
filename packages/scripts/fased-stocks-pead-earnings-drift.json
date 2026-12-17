@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-pead-earnings-drift",
+  "name": "Post-Earnings Drift (PEAD) Impulse",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d22794782e0ed4908e7cc6cfdcee3b5306dbbb030b5a02b6a4ad1068cd71db12bdb4e03849fcbb8dbe12cca4a8e34fecd79e56490cbc3aa0fca82b605a19eb09",
+  "description": "Detects high-volume >2.5 ATR earnings surprise impulses closing in the top quartile and riding multi-week drift above VWMA.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const atrMult = input(\"impulseAtr\", 2.5, 1.5, 5.0, 0.25);\nconst rvolMin = input(\"rvolMin\", 2.0, 1.2, 5.0, 0.2);\nconst a = max(atr(14), 0.0001);\nconst bodyMove = (close - open) / a;\nconst rvol = volumeRatio(20);\nconst anchor = vwma(close, 20);\nconst bullDrift = bodyMove >= atrMult && rvol >= rvolMin && close > anchor;\nconst bearDrift = bodyMove <= -atrMult && rvol >= rvolMin && close < anchor;\nconst exitDrift = crossunder(close, anchor) || crossover(close, anchor);\nplot(\"VWMA 20 Anchor\", anchor, \"accent\", \"overlay\");\nsignal(\"long\", bullDrift);\nsignal(\"short\", bearDrift);\nsignal(\"exit\", exitDrift);\n",
+  "signatureHex": "9c12afcbc8d5730abacb0f2f1473082ce608ea7ea3c03438bf3b94903c014555ea55d640eff0bbbc0432960318d03fdf5f13107807f34e604f263ed6f923f202",
+  "amountSat": 450
+}

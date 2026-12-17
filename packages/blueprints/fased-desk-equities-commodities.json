@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-equities-commodities",
+  "name": "Equities, Gold & Oil 24/7 HIP-3 Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d680b7b0cc8e3af81aa15d51a593a59689fa26ddf0a20bf549194f7cac31e8fa42b72a794542138276b00f44f5215c58af8fb8900bd8197d2cc276861846130d",
+  "description": "Cross-asset HIP-3 trading layout combining US stock/commodity charts, earnings calendar, off-hours liquidity guard, and portfolio CRO.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"risk\",\"symbol\":\"SP500\",\"rule\":\"HIP-3 Multi-Asset Protocol: Execute directional equity and commodity setups primarily during regular NY/CME liquidity windows; enforce weekend oracle guards and earnings blackouts.\",\"preset\":\"equities_commodities\",\"panes\":[\"chart_hip3_primary\",\"earnings_macro_calendar\",\"hip3_weekend_guard\",\"cross_asset_correlations\",\"positions_cro\"]}",
+  "signatureHex": "91cee5a9d99e910c30faac8b4e0cba3592fc1e1a469976faeaa57efb94c4e7280533ae147339b4e59913709e47d685ac5e604b4091479da4d0a2b1c7903cce06",
+  "amountSat": 250
+}

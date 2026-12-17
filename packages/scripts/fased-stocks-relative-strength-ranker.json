@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-relative-strength-ranker",
+  "name": "Multi-Horizon Stock Momentum & RS Score",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9d4899ad6c1656bef58242d2f26bc19503676549165b21cf3e34da7b630ca89c2d4173aa7285c4b1d0bc0a150682a0c99ff6526939bb244b2f33d0ed5f4c6603",
+  "description": "Volatility-adjusted composite momentum score blending 20, 60, and 120-bar returns normalized by ATR for cross-sectional stock rotation.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const shortLen = input(\"shortLen\", 20, 10, 40, 5);\nconst medLen = input(\"medLen\", 60, 30, 90, 5);\nconst longLen = input(\"longLen\", 120, 60, 200, 10);\nconst rocS = nz(roc(close, shortLen), 0);\nconst rocM = nz(roc(close, medLen), 0);\nconst rocL = nz(roc(close, longLen), 0);\nconst atrPct = max((atr(20) / max(close, 0.0001)) * 100, 0.25);\nconst rsScore = (0.40 * rocS + 0.35 * rocM + 0.25 * rocL) / atrPct;\nconst rsMa = ema(rsScore, 10);\nconst bull = crossover(rsScore, 2.0) && close > sma(close, 100);\nconst bear = crossunder(rsScore, -1.5);\nplot(\"Vol-Adj RS Score\", rsScore, \"accent\", \"subpane\");\nplot(\"RS Signal EMA\", rsMa, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "56d23414559177a7c4a5dccd0236934a5c76d2d85b97ee3e5c998aa32dab22821c3530696b4e5cef5224c5c8aa10a1bfaf2a792ec7e9117ced70ea96a808a400",
+  "amountSat": 400
+}

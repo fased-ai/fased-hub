@@ -1,0 +1,16 @@
+{
+  "id": "fased-macro-indices-commodities",
+  "name": "Global Macro Indices, Metals & Energy",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "212e8771388751b3a9686eaee7cff8b751c5fc9388bbfb7c51dc0defbde4658532ca280ad3cc064f70eb63289d9a463055c79006b2e82d06e9f2e2f74136df08",
+  "description": "Core equity indices, precious metals, energy futures, rates, and US Dollar benchmarks for cross-asset macro regime tracking.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"fred\"],\"symbols\":[\"SP500\",\"NDX\",\"GOLD\",\"SILVER\",\"CL\",\"NG\",\"DXY\",\"TLT\",\"VIX\"]}",
+  "signatureHex": "837784c2a1ac5a0ded01ea5964b3adb77bdac2d4383f594471f787492e97a5fb4284c0f13d3693dd883887121e016bb91d589572380c5cff2100988b44c74005",
+  "amountSat": 100
+}

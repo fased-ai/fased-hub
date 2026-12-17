@@ -1,0 +1,16 @@
+{
+  "id": "wf-equities-earnings-vol-shield",
+  "name": "HIP-3 Stock Pre-Earnings Risk Shield",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8a12ddd08d0ba889f80e5ce8fbba4c9e112a63ae556024d59bb3cefdecd063f8bd971f6d33aab29e5d32070bff67e2ad9188295caa6da439717f07b1ecd23806",
+  "description": "Monitors breaking earnings calendar alerts for US equity perps (NVDA, TSLA, AAPL) and notifies or trims leverage before binary prints.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"HIP-3 Stock Pre-Earnings Risk Shield\",\"goalDomain\":\"risk\",\"goalObjective\":\"Detect imminent earnings events for open Hyperliquid HIP-3 single-stock positions and trigger protective size-reduction alerts before market close.\",\"scheduleKind\":\"event\",\"intervalSec\":300,\"execMode\":\"standalone\",\"venue\":\"hyperliquid\",\"symbol\":\"xyz:NVDA\",\"scheduleSpec\":{\"intervalSec\":300},\"constraints\":{\"maxSpendUsd\":0,\"dailyLossCapUsd\":50,\"cooldownSec\":3600,\"stopOnReversal\":false},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"news_event\",\"label\":\"Earnings Alert Wire\",\"x\":40,\"y\":80,\"config\":{\"lane\":\"fast\",\"catalyst\":\"earnings\"}},{\"id\":\"n_gate\",\"kind\":\"condition\",\"subtype\":\"news_gate\",\"label\":\"Verified Filing Check\",\"x\":300,\"y\":80,\"config\":{\"minCredibility\":80}},{\"id\":\"n_not\",\"kind\":\"notify\",\"subtype\":\"notify_alert\",\"label\":\"Pre-Earnings Risk Alert\",\"x\":580,\"y\":80,\"config\":{\"severity\":\"p1\",\"actionHint\":\"reduce_leverage\"}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_gate\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_gate\",\"target\":\"n_not\",\"condition\":\"on_signal\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"hyperliquid\"],\"feeds\":[\"news_wire\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"hyperliquid\"],\"subtypes\":[\"news_event\",\"news_gate\",\"notify_alert\"],\"nodeCount\":3,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":true}}",
+  "signatureHex": "9722f0851b168db3bfb4203a3644931113eeef91c5b82d6d4c060a6d9be0e839b9249ad8c0dff7115f1dfd4c56ac983f867d1b8c021513babdf037257b61270b",
+  "amountSat": 600
+}

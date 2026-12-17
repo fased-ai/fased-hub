@@ -1,0 +1,16 @@
+{
+  "id": "fased-fx-london-breakout-atr",
+  "name": "FX & DXY ATR Compression Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "edda392384b86ae16a0bd612426926279cab92401b5550184181aaf149e1edc7cbdf028af1310772c14c114ab4e6d6ba908f4a487a3f651972a35925c242cd06",
+  "description": "Session breakout strategy for DXY, EUR, and macro FX pairs entering Donchian breaks right after tight ATR volatility contraction.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const compRatio = input(\"compressionRatio\", 0.78, 0.5, 1.0, 0.02);\nconst boxLen = input(\"boxLen\", 16, 6, 40, 2);\nconst aFast = atr(5);\nconst aSlow = max(atr(20), 0.0001);\nconst compressed = (aFast / aSlow) <= compRatio;\nconst hi = shift(highest(high, boxLen), 1);\nconst lo = shift(lowest(low, boxLen), 1);\nconst bull = shift(compressed, 1) && crossover(close, hi);\nconst bear = shift(compressed, 1) && crossunder(close, lo);\nplot(\"Range High\", hi, \"accent\", \"overlay\");\nplot(\"Range Low\", lo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "decd8570aa2802245e9dfc228261f121ba9bf4dfa275c9c2472cbf1e2fee721e937cd14252079e555c1e45b08a4a4aa7935bc2aad74369ea7bdb5ac0503cfa0e",
+  "amountSat": 400
+}

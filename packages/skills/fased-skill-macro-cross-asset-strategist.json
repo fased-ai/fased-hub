@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-macro-cross-asset-strategist",
+  "name": "Cross-Asset Macro & Commodities Strategist",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b16f756924e692c82f793a271d9b2bd941f4b42e575e3b2994216cbd51bcf9a8bb22a1a709872eff4b549bf2090d4fff8fa825d6f5c0b6672ced2a8dddd6ad07",
+  "description": "Top-down macro synthesis checklist connecting US yields, DXY, Gold, Crude Oil, Equities, and Crypto beta regimes before sizing portfolio exposure.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "# Cross-Asset Macro & Commodities Strategist\n\nWhen producing a cross-asset macro briefing or reviewing an All-Weather book:\n1. **Liquidity & Dollar Regime:** Check DXY and US Treasury yields (TLT) direction to classify global tailwind vs tightening headwind for risk assets.\n2. **Commodities Signal:** Track Gold (safe-haven / real-rate demand) vs Crude Oil (inflation / geopolitical supply shock) divergence.\n3. **Volatility Term Structure:** Flag when short-term volatility spikes above longer-term baselines (backwardation stress) and recommend lowering gross leverage.\n4. **Calendar Catalysts:** List CPI, FOMC, NFP, PCE, and central bank prints within the next 72 hours with expected directional sensitivity.\n5. **Portfolio Balance:** Recommend bounded, volatility-weighted allocation adjustments across equities, commodities, and crypto inside owner caps.\n",
+  "signatureHex": "ab2c01a4ce22598f71b00d36b80c4ab8df570dcfa0ba4962b3e887ef2dd79a663bf2db14bd240a15f654dfce3fe0d8a3e6192d68985d6232a502693a78d9b80f",
+  "amountSat": 250
+}

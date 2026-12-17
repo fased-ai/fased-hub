@@ -1,0 +1,16 @@
+{
+  "id": "fased-macro-all-weather-trend-filter",
+  "name": "All-Weather Multi-Asset Trend & Cash Shield",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f4291b393c4abb5bd863a340675fa61ff399d15e29d167a6929f1b22da1a60202ccc4b462fd7c11bc89a8da44cd0bdd626e5a93d8e9ce36f8175182aeb0c8703",
+  "description": "Institutional 200-bar trend allocation shield for equities, gold, oil, and crypto that stays long during expansions and shifts flat in bear markets.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const slowLen = input(\"slowSma\", 200, 100, 250, 10);\nconst fastLen = input(\"fastTema\", 21, 10, 55, 2);\nconst slow = sma(close, slowLen);\nconst fast = tema(close, fastLen);\nconst riskOn = close > slow && fast > slow;\nconst riskOff = close < slow && fast < slow;\nplot(\"SMA 200 Shield\", slow, \"warn\", \"overlay\");\nplot(\"TEMA 21 Fast\", fast, \"accent\", \"overlay\");\nsignal(\"long\", crossover(fast, slow) && riskOn);\nsignal(\"exit\", crossunder(close, slow) || riskOff);\n",
+  "signatureHex": "eb01e5c34f1aaa8f7d8111bb4170282aeaaf30dc1219182d35279600746484fd28723f34659fe95c54ea18d730d8db7953e8e27d0a52da63fe4aff10a9b53b0d",
+  "amountSat": 500
+}

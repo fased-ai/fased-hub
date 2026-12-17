@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-connors-rsi2-reversion",
+  "name": "Connors RSI-2 Equity Pullback Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0809434961e132ce4af2cb2a266e67d0dc7d1173835a4adff43104b4f3a3afd2d7000db7b670a871840cc2a09f29821e4c0661df25dd93b1c74768239ec6ad0b",
+  "description": "Classic short-term equity index and large-cap pullback strategy buying RSI(2) extremes above the 200-day SMA and exiting above SMA(5).",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const trendLen = input(\"trendSma\", 200, 100, 250, 10);\nconst exitLen = input(\"exitSma\", 5, 3, 15, 1);\nconst buyRsi = input(\"buyRsi2\", 10, 2, 25, 1);\nconst r2 = rsi(close, 2);\nconst maLong = sma(close, trendLen);\nconst maExit = sma(close, exitLen);\nconst entryLong = close > maLong && r2 <= buyRsi;\nconst exitLong = close > maExit;\nplot(\"SMA 200 Regime\", maLong, \"muted\", \"overlay\");\nplot(\"SMA 5 Exit\", maExit, \"accent\", \"overlay\");\nplot(\"RSI 2\", r2, \"warn\", \"subpane\");\nsignal(\"long\", entryLong);\nsignal(\"exit\", exitLong);\n",
+  "signatureHex": "4c20cb2b4dbeea3a0a722fd237d2f5516cdc4ecbfeac4085e27cafdd20183e51e67e52c68b765de45a6314d9f87f3bc5818fddbb87e4fd906c40bd502930ef01",
+  "amountSat": 500
+}

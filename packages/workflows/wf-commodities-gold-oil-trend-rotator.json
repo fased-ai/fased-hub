@@ -1,0 +1,16 @@
+{
+  "id": "wf-commodities-gold-oil-trend-rotator",
+  "name": "Gold & Crude Oil Weekly Trend Rotator",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "30a9d1269decef1747dfd6031f503602cd71720847eedbd5b8f7f8b4eabca1f2ac1f7136a7ee23755ae7a1c8c818c3d44a26ab842d3a36c0cb20d0d88528c304",
+  "description": "Weekly volatility-targeted commodity trend workflow rotating Hyperliquid HIP-3 Gold and Crude Oil positions with macro blackout protection.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Gold & Crude Oil Weekly Trend Rotator\",\"goalDomain\":\"trading\",\"goalObjective\":\"Follow macro trends in Gold and Crude Oil via Hyperliquid HIP-3 perps using weekly Keltner/EMA rules and HAR-RV volatility sizing.\",\"scheduleKind\":\"cron\",\"intervalSec\":86400,\"execMode\":\"standalone\",\"venue\":\"hyperliquid\",\"symbol\":\"xyz:GOLD\",\"scheduleSpec\":{\"cron\":\"0 18 * * 5\"},\"constraints\":{\"maxSpendUsd\":400,\"dailyLossCapUsd\":120,\"cooldownSec\":86400,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":8,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"cron\",\"label\":\"Weekly Close Scan\",\"x\":40,\"y\":80,\"config\":{\"cron\":\"0 18 * * 5\"}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"GOLD & CL Daily\",\"x\":280,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"symbol\":\"xyz:GOLD\",\"interval\":\"1d\"}},{\"id\":\"n_fs\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Metals Trend Script\",\"x\":520,\"y\":80,\"config\":{\"scriptId\":\"fased-commodities-gold-silver-trend\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Alo Rebalance\",\"x\":760,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"orderType\":\"alo\",\"maxNotionalUsd\":400}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Reflect\",\"x\":1000,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_fs\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_fs\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"hyperliquid\"],\"feeds\":[\"market_candles\"],\"scripts\":[\"fased-commodities-gold-silver-trend\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"hyperliquid\"],\"subtypes\":[\"cron\",\"fasedscript\",\"market_candle\",\"reflect_4gate\",\"trade_order\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "67edb38a436c0c7aac8ca54b42b347638a47a1770979c34d70b9fb1f3dfaf513c54993f359f125eaec37146a44305891c40a7bc6951e14e8029202b998ca2108",
+  "amountSat": 650
+}
