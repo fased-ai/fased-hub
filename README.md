@@ -18,6 +18,15 @@ Every package published in this repository carries a cryptographic Ed25519 signa
 - `packages/watchlists/`: Cross-market watchlist packs.
 - `packages/curves/`: WEN mining bucket distribution curves.
 
+## Verified Starter Catalog (32 Packages)
+
+| Kind | Count | Highlights |
+| :--- | :---: | :--- |
+| **FasedScript (`packages/scripts/`)** | 15 | EMA Pullback Pro, Supertrend ATR, RSI Momentum, Volatility Squeeze Momentum, VWAP Sigma Bands, Orderflow CVD Absorption, Donchian 20/10 Breakout, Keltner ATR, Hull Ribbon, Z-Score Mean Reversion, Ichimoku Flow, OBV Breakout, MFI+CMF Capital Flow, Triple EMA Regime, Volatility-Weighted Smart Dip DCA |
+| **Visual Task Workflows (`packages/workflows/`)** | 12 | Hyperliquid/Lighter Funding Arb, Spot-Leads-Perp CVD Absorption, Liquidation Cascade Catch, Solana Smart Dip DCA, Tier-1 News to Polymarket Latency Arb, Macro/Geo Lead-Lag, Exploit Circuit Breaker, Listing Orderflow, Macro Blackout Sizer |
+| **Watchlist Packs (`packages/watchlists/`)** | 3 | Core Crypto & Macro, Solana Ecosystem & LST Leaders, Perp Funding & Momentum Rotators |
+| **WEN Mining Curves (`packages/curves/`)** | 2 | Balanced Volatility Curve, Trend-Up Skew Curve |
+
 ## Submitting a Package
 
 1. Export a signed package JSON directly from Fased App (**Copy signed JSON** in Strategies or Indicators).

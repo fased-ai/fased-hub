@@ -1,0 +1,16 @@
+{
+  "id": "fased-obv-smart-money-breakout",
+  "name": "OBV Leading Volume Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "86e45690313183f00945bcf201a936cf90740177e0d2446aa27f2c68144d00f043f8089b130ef08883a1a858f8a060027a7fad5356240264f217cc487ef0690d",
+  "description": "Catches institutional accumulation where On-Balance Volume breaks 20-bar highs ahead of or alongside price expansion.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "const len = input(\"lookback\", 20, 10, 60, 2);\nconst o = obv();\nconst oHi = shift(highest(o, len), 1);\nconst oLo = shift(lowest(o, len), 1);\nconst pHi = shift(highest(high, len), 1);\nconst pLo = shift(lowest(low, len), 1);\nconst rvol = volumeRatio(20);\nconst bull = o > oHi && close > pHi && rvol > 1.3;\nconst bear = o < oLo && close < pLo && rvol > 1.3;\nplot(\"OBV\", o, \"accent\", \"subpane\");\nplot(\"OBV EMA20\", ema(o, 20), \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "d436e72af045b24bedc3827ad911ceeff3a93348087b0fb208128bec0b315e4a4001be6825702c51c603af7839a81528310f6d21958cfd3df116a0b57d30cf08",
+  "amountSat": 400
+}

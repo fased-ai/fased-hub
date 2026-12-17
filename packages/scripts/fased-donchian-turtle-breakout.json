@@ -1,0 +1,16 @@
+{
+  "id": "fased-donchian-turtle-breakout",
+  "name": "Donchian 20/10 Trend Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7181d0103592eeb2a83f5e998011fe7626d766f138bae5162e111bde32941913505e80ceb9ea101f3aa6c019d6839c20a202148a2c0a36aa0a20046ba3df6b0e",
+  "description": "Classic 20-bar Donchian channel breakout with 10-bar trailing exit channel and ADX trend strength filter.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "const entryLen = input(\"entryLen\", 20, 10, 80, 2);\nconst exitLen = input(\"exitLen\", 10, 5, 40, 1);\nconst adxMin = input(\"adxMin\", 20, 10, 45, 1);\nconst hi = shift(highest(high, entryLen), 1);\nconst lo = shift(lowest(low, entryLen), 1);\nconst exHi = shift(highest(high, exitLen), 1);\nconst exLo = shift(lowest(low, exitLen), 1);\nconst trend = adx(14);\nconst longEntry = crossover(close, hi) && trend >= adxMin;\nconst shortEntry = crossunder(close, lo) && trend >= adxMin;\nconst flatExit = crossunder(close, exLo) || crossover(close, exHi);\nplot(\"Donchian High\", hi, \"accent\", \"overlay\");\nplot(\"Donchian Low\", lo, \"warn\", \"overlay\");\nsignal(\"long\", longEntry);\nsignal(\"short\", shortEntry);\nsignal(\"exit\", flatExit);\n",
+  "signatureHex": "1e627a81c2cfbd48d5f7588303605622a1ba82187108d5ce762443c189644caafcf97a8cb8bc0fd0efd9113da2a790f569392236c785afdec00734a90259fb0e",
+  "amountSat": 500
+}

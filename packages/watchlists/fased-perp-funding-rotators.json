@@ -1,0 +1,16 @@
+{
+  "id": "fased-perp-funding-rotators",
+  "name": "Perp Funding & Momentum Rotators",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b72efc938476243d56b94def0f7ce096cdaf1e29f68012b90792050c344e41baa6046d812b27ef9369aa5adc096c65e8a5be74ab6679d79e65e00c9505d8530e",
+  "description": "Top liquid Hyperliquid and Lighter perpetual contracts suited for funding arbitrage, cross-sectional momentum, and orderflow scalping.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"lighter\",\"binance\"],\"symbols\":[\"BTC\",\"ETH\",\"SOL\",\"HYPE\",\"SUI\",\"ARB\",\"AVAX\",\"DOGE\",\"LINK\",\"AAVE\"]}",
+  "signatureHex": "e84595a7d5ec740fb779d3e18b7f0a161fc6f8cc484f849299ec093b0d2c6f438b902858db9e7efe7a7b2c16ebcde227b99112dd43f4370376e64938f5a2630e",
+  "amountSat": 100
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-solana-ecosystem-leaders",
+  "name": "Solana Ecosystem & LST Leaders",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "eae636d2125f7b3e0e3d7176d08e1b9e2e198ecffabe20fa6f41e3def9ff681bf128126dbd7c209e01739d44357a52cc4c6d2539d9f919fa12326fddc880ef07",
+  "description": "Liquid Solana majors, liquid staking tokens (JitoSOL, mSOL), and core Solana DeFi benchmarks for Jupiter spot and DCA tracking.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"solana\",\"hyperliquid\"],\"symbols\":[\"SOL\",\"JITOSOL\",\"MSOL\",\"JUP\",\"RAY\",\"PYTH\",\"BONK\",\"WIF\",\"USDC\"]}",
+  "signatureHex": "ac6b9fce7693f034289c0788718bb538ef3a16860340db3d342c8128c33ec0dd994290941c532f7c5a737520154b0dde0d0640703a368a797284114aa99c550e",
+  "amountSat": 100
+}

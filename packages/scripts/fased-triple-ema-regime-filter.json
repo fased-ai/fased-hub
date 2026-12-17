@@ -1,0 +1,16 @@
+{
+  "id": "fased-triple-ema-regime-filter",
+  "name": "Triple EMA Macro Regime Ribbon",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "84d679482af671a0b2d3b52666d065f1f709d7585171b96e795045826c5247a72690210e149c767e251e3f3f66c9e4665a2f37af6be27240ef00b07013e63308",
+  "description": "Fast Triple EMA (13) aligned with EMA 50 and EMA 200 to classify bullish expansion, bearish distribution, and chop regimes.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const fastLen = input(\"temaLen\", 13, 5, 34, 1);\nconst midLen = input(\"midEma\", 50, 20, 100, 5);\nconst slowLen = input(\"slowEma\", 200, 100, 300, 10);\nconst t = tema(close, fastLen);\nconst m = ema(close, midLen);\nconst s = ema(close, slowLen);\nconst bull = crossover(t, m) && m > s;\nconst bear = crossunder(t, m) && m < s;\nplot(\"TEMA Fast\", t, \"accent\", \"overlay\");\nplot(\"EMA Mid\", m, \"warn\", \"overlay\");\nplot(\"EMA Slow\", s, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "972e3a89ed39dc9d35210b944da9bc93e46ecfb59f722e21307d7422e699735043794de41806f1fb62a9aeb24d2315b3a02ab002566c13d8bd4ec97992954408",
+  "amountSat": 250
+}
