@@ -1,0 +1,16 @@
+{
+  "id": "fased-har-rv-volatility-forecast",
+  "name": "HAR-RV Volatility Forecast & Stop Bands",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "03042fd6b97f16b760486067480ac6cefa8e869c3ee79671b64a052883178019b7c1504fdf41b6655dcc7d8bd8290ff53e6c1007559b6014c8fa2e2545adc50f",
+  "description": "Heterogeneous autoregressive realized volatility forecast blending short, medium, and long return horizons with volatility stop bands.",
+  "category": "indicator",
+  "verified4Gate": true,
+  "payload": "const shortLen = input(\"shortLen\", 7, 3, 21, 1);\nconst medLen = input(\"medLen\", 21, 10, 60, 1);\nconst longLen = input(\"longLen\", 60, 30, 180, 5);\nconst stopMult = input(\"stopMult\", 1.5, 0.5, 4.0, 0.25);\nconst ret = nz(roc(close, 1), 0) / 100;\nconst rvS = stddev(ret, shortLen) * sqrt(365) * 100;\nconst rvM = stddev(ret, medLen) * sqrt(365) * 100;\nconst rvL = stddev(ret, longLen) * sqrt(365) * 100;\nconst harRv = 0.50 * nz(rvS, 0) + 0.30 * nz(rvM, 0) + 0.20 * nz(rvL, 0);\nconst rvBase = max(nz(rvL, 30), 1);\nconst dailySigma = close * (harRv / 100) / sqrt(365);\nconst volStopLong = close - dailySigma * stopMult;\nconst volStopShort = close + dailySigma * stopMult;\nconst volSpike = harRv > rvBase * 1.45;\nconst volCalm = harRv < rvBase * 0.75;\nplot(\"HAR-RV Forecast %\", harRv, \"accent\", \"subpane\");\nplot(\"RV Long Baseline %\", rvBase, \"muted\", \"subpane\");\nplot(\"Vol Stop Long\", volStopLong, \"warn\", \"overlay\");\nplot(\"Vol Stop Short\", volStopShort, \"muted\", \"overlay\");\nsignal(\"long\", volCalm && rising(close, 2));\nsignal(\"exit\", volSpike);\n",
+  "signatureHex": "5bc387e4c01e92f9e54320f440d0f9f475356f62c0dc2bacdb207cc1bce429de4fa1f8f6c81c59f64a14d86e154c159ba32f53b2917a9d9fce548570191d2003",
+  "amountSat": 400
+}

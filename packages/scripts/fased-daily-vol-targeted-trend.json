@@ -1,0 +1,16 @@
+{
+  "id": "fased-daily-vol-targeted-trend",
+  "name": "Daily 00:00 UTC Vol-Targeted Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "cc88a02f65ff16c5fc37bac79950f20480c0cd82d42884a0587250a44fc4fa2ac4c2c2e4d2801a7b4d65f6fecc4fea901272df5713a4a1406f0902bb71796909",
+  "description": "Low-frequency positive-skew crypto trend strategy pairing multi-horizon EMA/Donchian alignment with HAR-RV volatility scaling.",
+  "category": "trading",
+  "verified4Gate": true,
+  "payload": "const fastLen = input(\"fastEma\", 20, 10, 50, 2);\nconst slowLen = input(\"slowEma\", 60, 30, 150, 5);\nconst breakLen = input(\"breakoutLen\", 30, 14, 80, 2);\nconst exitLen = input(\"exitLen\", 14, 5, 30, 1);\nconst targetVol = input(\"targetVolPct\", 25, 10, 80, 5);\nconst f = ema(close, fastLen);\nconst s = ema(close, slowLen);\nconst hi = shift(highest(high, breakLen), 1);\nconst lo = shift(lowest(low, breakLen), 1);\nconst exLo = shift(lowest(low, exitLen), 1);\nconst exHi = shift(highest(high, exitLen), 1);\nconst ret = nz(roc(close, 1), 0) / 100;\nconst rv = max(nz(stddev(ret, 20), 0.02) * sqrt(365) * 100, 10);\nconst sizeMult = clamp(targetVol / rv, 0.25, 2.0);\nconst trend = adx(14);\nconst bull = f > s && close > hi && trend > 20;\nconst bear = f < s && close < lo && trend > 20;\nconst flat = (f > s && close < exLo) || (f < s && close > exHi);\nplot(\"EMA Fast\", f, \"accent\", \"overlay\");\nplot(\"EMA Slow\", s, \"warn\", \"overlay\");\nplot(\"Vol Size Mult\", sizeMult, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\nsignal(\"exit\", flat);\n",
+  "signatureHex": "d5687608f8748e614912d8091607c5573e029250caed5013cc0ef55856e30a545bc62179e3ab5e09972f4645886f0699813faa21a985cdd467abbdf166990806",
+  "amountSat": 550
+}
