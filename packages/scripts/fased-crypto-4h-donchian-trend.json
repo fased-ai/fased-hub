@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-4h-donchian-trend",
+  "name": "4H Crypto Perp Donchian Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2a824d6ed7e7d548e97adad3d517e3347b26d26a5edc4e9140cd44448394455e3a7505cb99daf13874714d36742207d3a8405661344044432f528722ac670402",
+  "description": "Systematic 24/7 crypto perpetual trend follower using 28-bar entry and 14-bar exit channels.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const hi28 = shift(highest(high, 28), 1);\nconst lo28 = shift(lowest(low, 28), 1);\nconst ex14 = (highest(high, 14) + lowest(low, 14)) / 2;\nconst bull = crossover(close, hi28);\nconst bear = crossunder(close, lo28);\nconst ex = crossunder(close, ex14) || crossover(close, ex14);\nplot(\"28 High\", hi28, \"accent\", \"overlay\");\nplot(\"28 Low\", lo28, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "09ab88dfb6bb53bc5d486a0c7cefecae0b510c4df1ba7794e6caa1267d0392bc2736081b4b20067bba84e54d4f798269f5af8df2a3f7418e282a7fd23d0a300d",
+  "amountSat": 400
+}

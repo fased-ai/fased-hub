@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-ultrawide-dual",
+  "name": "Ultrawide 4-Chart Multi-Market",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e8e53cb443bbb282095d8df52602aa4d1ff31d4c2939405d34edbf0b8d5911957d3eb0596b38a6242e6d8fb1b43a2f9e38bccf91a602b37e80f3c37188d0100a",
+  "description": "Four synchronized symbol charts (BTC, SOL, NVDA, GOLD) plus compact bottom positions dock.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"crypto\",\"symbol\":\"BTC\",\"rule\":\"Ultrawide 4-Chart Multi-Market: Four synchronized symbol charts (BTC, SOL, NVDA, GOLD) plus compact bottom positions dock.\",\"preset\":\"ultrawide_4chart\",\"panes\":[\"chart_btc\",\"chart_sol\",\"chart_nvda\",\"chart_gold\",\"positions_unified\"]}",
+  "signatureHex": "39a49abb6afa9b0518c190915822d4e0b63b161f06f903527c26b7363dfe59dc59f661e7535dae71e5f40f42b17ff29f15001a628434749670d4ed1ec8aed70f",
+  "amountSat": 250
+}

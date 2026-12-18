@@ -1,0 +1,16 @@
+{
+  "id": "fased-indices-rsi2-pullback",
+  "name": "Index 200-SMA RSI-2 Dip",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9ada654d2ee38aa5ba22178466e564a35fbb07fa3544879f2287fa2107062117a22b93894bf4b5a86c85d54d720a8e7f7dda00f92d6835d8cdbaa661b825500a",
+  "description": "Classic equity index mean reversion buying RSI(2) < 10 above the 200-bar average.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const r2 = rsi(close, 2);\nconst s200 = sma(close, 200);\nconst bull = close > s200 && r2 < 10;\nconst ex = close > sma(close, 5);\nplot(\"RSI 2\", r2, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "c2a10d937cf57156ced33e039e0d5a622808995ca7ecad3350c247a78ff3cbf284294c5194e8512a6b99c4a1db34e58f7b877210a333abbe6065e033ed12f50d",
+  "amountSat": 400
+}

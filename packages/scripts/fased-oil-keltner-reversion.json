@@ -1,0 +1,16 @@
+{
+  "id": "fased-oil-keltner-reversion",
+  "name": "WTI Crude Keltner Mean Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "352ad64934a3703f4a14c355ecba0d0dcaabdc94a9ac9e22a103cc87b83b42e38f9800438ac9345e5623aa3232b001dee9068f60c7c20e216fd9c0d22a02740c",
+  "description": "Fades extreme WTI Crude Oil excursions outside 2.3x Keltner Channels.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const ku = keltnerUpper(20, 2.3);\nconst kl = keltnerLower(20, 2.3);\nconst bull = low < kl && close > kl && rsi(close, 14) < 35;\nconst bear = high > ku && close < ku && rsi(close, 14) > 65;\nplot(\"Keltner Up\", ku, \"warn\", \"overlay\");\nplot(\"Keltner Lo\", kl, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e47eeeeccce9b115aa9576102d303c1ebc0f0fd7f63bd211f11cf4b7a04dacce70f5ff392aa488e050a695d9ba14b89a5669dd6877ee3ef0f3c3d8f59356d607",
+  "amountSat": 400
+}

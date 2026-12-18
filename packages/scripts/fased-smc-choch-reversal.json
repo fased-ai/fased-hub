@@ -1,0 +1,16 @@
+{
+  "id": "fased-smc-choch-reversal",
+  "name": "SMC Change of Character (CHoCH)",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "bb4306d595d2c06a901838b4f8a096397700b3962325e936ab7d518b670e53f4d43d317eb8f9283bed2da5399fd7b0e4b61a2d2d54fc4459773a6c14a3526905",
+  "description": "Identifies first structural shift breaking the opposing 10-bar pivot after an extended trend.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const trendDn = ema(close, 20) < ema(close, 50);\nconst trendUp = ema(close, 20) > ema(close, 50);\nconst bull = trendDn && crossover(close, shift(highest(high, 10), 1)) && delta > 0;\nconst bear = trendUp && crossunder(close, shift(lowest(low, 10), 1)) && delta < 0;\nplot(\"EMA 20\", ema(close, 20), \"accent\", \"overlay\");\nplot(\"EMA 50\", ema(close, 50), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "00f228d4e5d9df24f28c60e4b7093f7c46ace3f53abd4edbdb22c1a5a6a8a9475f4be9d31b38c719c0d971778f7ed8c7fa227b0cead8fe3cd5ca2c2c7072160f",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-avg-trade-size-whale-alert",
+  "name": "Average Trade Size Whale Surge",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4fcd9a0421d5c65aa19eee653398eade6c780638e55e29327f3da260d1e4c202ec8fb2d3b13bb5044c22f884defb136307171699eb18adc6608861dec33c3102",
+  "description": "Detects large institutional clip sizes via Volume / Trades spiking above rolling norms.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const avgClip = volume / max(trades, 1);\nconst clipZ = zscore(avgClip, 30);\nconst bull = clipZ >= 1.8 && delta > 0 && close > ema(close, 20);\nconst bear = clipZ >= 1.8 && delta < 0 && close < ema(close, 20);\nplot(\"Clip Size Z\", clipZ, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "84ed3efa2a51433cecad2b227885204a8c36f34f83059e032f770466d4e74e095ed80c83cd2d2a0053421640c07e4e7604b4c1f5dcb09c654a2e4c579c526207",
+  "amountSat": 400
+}

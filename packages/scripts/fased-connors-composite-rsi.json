@@ -1,0 +1,16 @@
+{
+  "id": "fased-connors-composite-rsi",
+  "name": "Connors Composite RSI",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ed0d6d7d00ff18de36ac91add3e3ec050a9d65fa16b469818695943915a84ced6e058cca7490603db585c0e1619845e260d7bc2736de5c49570667a4e6543804",
+  "description": "Blends short-term RSI(3) with 2-bar momentum percentile for mean-reverting swing setups.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const r3 = rsi(close, 3);\nconst r2 = rsi(nz(roc(close, 1), 0), 2);\nconst crsi = (r3 + r2) / 2;\nconst bull = crsi < 15 && close > sma(close, 100);\nconst bear = crsi > 85 && close < sma(close, 100);\nplot(\"Composite RSI\", crsi, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "8064a91efb43c2366e6c2db06244666b18b2954471d6a21dc1040ac4de6708c5b6218a32af50a9ccacced1f3ca5a2253dd2b49f0afd019909545ed6a628af90c",
+  "amountSat": 400
+}

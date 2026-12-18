@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-lighter-maker-coach",
+  "name": "Lighter Zero-Fee Microstructure Coach",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "cd47522c4b58ab3c9682640f34d4dc20fa4c46584f76f5eb5a4bd21ccfa0f352f0c7472e143d39892612a823d1307289e6eb6678a35731200ae45de47c922606",
+  "description": "Optimizes zero-fee maker spread capture, inventory skew, and latency-aware scalping on Lighter.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "# Lighter Zero-Fee Microstructure Coach\n\nOptimizes zero-fee maker spread capture, inventory skew, and latency-aware scalping on Lighter.\n\n1. Design symmetric maker quotes inside calm low-ADX sessions where adverse selection is low.\n2. Skew quotes aggressively to flatten inventory whenever orderflow delta turns one-sided.\n3. Widen or pause maker quotes immediately ahead of scheduled macro releases.\n4. Track fill-to-midprice markout at 10s and 60s to detect toxic flow.\n5. Enforce hard per-symbol max inventory and daily drawdown stops.\n",
+  "signatureHex": "b54070156690cf81f210ea266d7f79443add458d29bcedd0be98f7a7e7cdc4329a296e11bf5500857b85a44ba86beb7d518a1698d4aa3006bb4dff009a678a03",
+  "amountSat": 200
+}

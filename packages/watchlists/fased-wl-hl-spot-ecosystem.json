@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-hl-spot-ecosystem",
+  "name": "Hyperliquid Native Spot Leaders",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "21a9178779eb7f601c65f791fae9a4a15a24be9d4323cb1529d34c332894e3a8b9300209f460f04b9289edf20fc622f7249abe8c3c1678bb0f6657603e078e09",
+  "description": "Top Hyperliquid L1 spot markets and native ecosystem tokens.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"HYPE\",\"PURR\",\"HFUN\",\"JEFF\",\"SOL\",\"BTC\",\"ETH\"]}",
+  "signatureHex": "7b77630f6825248bf1fe3cc10655bd4a059145441cf83998517cd40a0e5a3b111ffb12315f32f92f2a47960dfea1e5ca7a3f1ce00e0bd3e2d3ba6c43e28fa20d",
+  "amountSat": 100
+}

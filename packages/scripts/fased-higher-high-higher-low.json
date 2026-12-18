@@ -1,0 +1,16 @@
+{
+  "id": "fased-higher-high-higher-low",
+  "name": "Dow Theory Structure Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "cd0beba7a610e80d311109482fcddaaccfe2d49bce19b2bbbf67dd6bc2647399e4e0465184982e558fda440a758e475e154f4c2ad790fdd9332f0ac17e246e09",
+  "description": "Confirms classic Higher-High / Higher-Low bullish structure vs Lower-Low / Lower-High.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const hh = highest(high, 10) > shift(highest(high, 10), 10);\nconst hl = lowest(low, 10) > shift(lowest(low, 10), 10);\nconst ll = lowest(low, 10) < shift(lowest(low, 10), 10);\nconst lh = highest(high, 10) < shift(highest(high, 10), 10);\nconst bull = hh && hl && crossover(close, ema(close, 12));\nconst bear = ll && lh && crossunder(close, ema(close, 12));\nplot(\"EMA 12\", ema(close, 12), \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0ab34a2e86eaae1adb9991317b90ac06439711520f755a312f519048dd4bfe18999e376aadb678e54418a4e683ba5a83a9d497c76b381e163a7a57fd90483c0d",
+  "amountSat": 400
+}

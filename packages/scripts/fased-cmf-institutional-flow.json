@@ -1,0 +1,16 @@
+{
+  "id": "fased-cmf-institutional-flow",
+  "name": "Chaikin Money Flow Persistent",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e0de33e7e4bfcca3e18985e6e174734b4147e181841ef08bf047a8b91a988184adfacc3435d518366049b118decae6e972c65d62b833a1cc0da920a2d863800c",
+  "description": "Detects sustained institutional buying (CMF > 0.12) or distribution (CMF < -0.12).",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const c = cmf(20);\nconst bull = crossover(c, 0.10) && close > ema(close, 34);\nconst bear = crossunder(c, -0.10) && close < ema(close, 34);\nplot(\"CMF 20\", c, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "72541e3b366438908cc9735c190eb3ba7fdadb6792298a6778063cc72caa4f5f118147875de3c8b82262e4d4fd902f6a5044e4a0cf723330e267d7c635d37201",
+  "amountSat": 400
+}

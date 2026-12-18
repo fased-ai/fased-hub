@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-center-sniper",
+  "name": "WEN Center Sniper Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4cd3b451b7cf883a0ee399a578ac0b9b63d476ad958801faefb4c48f7207f8d232f8102561e875963603ff0aff89ad21aef707f1e024231525e6604b8881980b",
+  "description": "High-conviction 5/15/60/15/5 center weighting tuned for quiet low-volatility BTC range sessions.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Center Sniper Curve\",\"preset\":\"center\",\"weights\":[5,15,60,15,5]}",
+  "signatureHex": "df13cbac4b06c7c641dfaa9b59c4d7719afee1d3733b1cb675a0ccfa96086e94ef63529501911a322b201f9f293bc40b18e5bfb969360ef859719276b222ee00",
+  "amountSat": 300
+}

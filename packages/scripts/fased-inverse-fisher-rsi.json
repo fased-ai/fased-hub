@@ -1,0 +1,16 @@
+{
+  "id": "fased-inverse-fisher-rsi",
+  "name": "Sharp-Threshold Normalized RSI",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "dc7968175f10b8fc772f6ee018d02863482b7263592a1dc1b4abb24ac9f7b47aa04327554e49caa386f7ad62fca7f0e5d7ac71ee52779ccf3055cd1e8855010e",
+  "description": "Compresses smoothed RSI around 50 into sharp binary-like overbought/oversold impulses.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const r = wma(rsi(close, 5), 9);\nconst v = clamp((r - 50) / 10, -3, 3);\nconst bull = crossover(v, -0.5);\nconst bear = crossunder(v, 0.5);\nplot(\"Scaled RSI\", v, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "cd3d3dae1be07562a3c38f209555c96f17a0d535155d3056391796e9e7bbe88bce89ddb568e817e4736152af7edaffcf4bc405d1c7fe659a06fe624170172208",
+  "amountSat": 400
+}

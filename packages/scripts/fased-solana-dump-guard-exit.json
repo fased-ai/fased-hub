@@ -1,0 +1,16 @@
+{
+  "id": "fased-solana-dump-guard-exit",
+  "name": "Solana Distribution Dump Shield",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c653ece1c8eb2562723e9f0a0afbc9868a20fdf7aa6cb2363020d203ce3704fa454241830fce77b36234dc58f507d1cfec5f8f14601579233ec614af54ed2c08",
+  "description": "Protective exit trigger flagging sudden sell-volume distribution candles breaking fast support.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "const sellSurge = sellVolume > sma(sellVolume, 20) * 2.2;\nconst breakFast = close < ema(close, 12) && close < open;\nconst exitSig = sellSurge && breakFast;\nconst bull = crossover(close, ema(close, 12)) && delta > 0;\nplot(\"EMA 12\", ema(close, 12), \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", exitSig);\n",
+  "signatureHex": "53fe6c9a396a48b81c163e902bd3d9650ac87b7ce0eb47ba128ffd33b56c829c2c389d9911ccf24e159cc569b1a26b6a29392ba4d9059228623e1451cfac5d00",
+  "amountSat": 400
+}

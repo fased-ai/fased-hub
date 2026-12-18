@@ -1,0 +1,16 @@
+{
+  "id": "fased-donchian-fail-fade",
+  "name": "Turtle Soup Failed Breakout Fade",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "3115be6830708d8f83da923492e6a85cfb098dfabc6f54b718a61166e60333133365fe804753df2da54c7a4d1fb32f4a08f5b27109f647dd5ea9572305df0109",
+  "description": "Linda Raschke Turtle Soup catching false 20-bar breakouts snapping back inside range.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const hi20 = shift(highest(high, 20), 1);\nconst lo20 = shift(lowest(low, 20), 1);\nconst bear = high > hi20 && close < hi20 && close < open;\nconst bull = low < lo20 && close > lo20 && close > open;\nplot(\"20 High\", hi20, \"warn\", \"overlay\");\nplot(\"20 Low\", lo20, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "3c1ae17866361303d258496271f843682110954a5d7e7cf62d38dd6476375e7147a200fcf95f4cece0be82303c5b7d413123720efb70112a05e5c9a1dd887706",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-stoch-slow-reversal",
+  "name": "Slow Stochastic %K/%D Reversal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "82a0f5d19f655c7c1bea5fc8a3efc54f598d6dd779beb6c3679bcecd4499e5900d57aed280562c2bcfd81536ea8a7e053e4db1910f017ed5b2cde515b2d6b608",
+  "description": "Classic Stochastic %K crossing %D out of oversold (<20) or overbought (>80) zones.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const kLen = input(\"kLen\", 14, 5, 30, 1);\nconst dLen = input(\"dLen\", 3, 2, 10, 1);\nconst k = stochK(kLen);\nconst d = stochD(kLen, dLen);\nconst bull = crossover(k, d) && k < 25;\nconst bear = crossunder(k, d) && k > 75;\nplot(\"%K\", k, \"accent\", \"subpane\");\nplot(\"%D\", d, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "348195c9d800a75076ce77d91650aaef0be53af696eccbfc7772f9915c9f284995764a90e46e54b07aead400c0066b3be11d86f16ca44cec4c4260057a39220d",
+  "amountSat": 400
+}

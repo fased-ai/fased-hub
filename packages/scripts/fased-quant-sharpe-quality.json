@@ -1,0 +1,16 @@
+{
+  "id": "fased-quant-sharpe-quality",
+  "name": "Rolling Sharpe Quality Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1f31f72b2c684a0daa954f7f9007c901637447d6642e6cfb3695552c49e15b1f7bc5a024790768aa2163aa3508c2b482a57eee84a8417aa5b4102a59a9221603",
+  "description": "Tracks rolling 30-bar return divided by rolling volatility to favor high-Sharpe trends.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const r = nz(roc(close, 1), 0);\nconst sh = sma(r, 30) / max(stddev(r, 30), 0.05);\nplot(\"Rolling Sharpe\", sh, \"accent\", \"subpane\");\nsignal(\"long\", crossover(sh, 0.25));\nsignal(\"short\", crossunder(sh, -0.25));\n",
+  "signatureHex": "2a6e8fd301d8a2758da2bd53e67c18ba7fde977e8f6be4a8e5075dcadf470b57128e5a61aec180497684891806c5655d89e64cb862c108bb9386368e490bd90a",
+  "amountSat": 400
+}

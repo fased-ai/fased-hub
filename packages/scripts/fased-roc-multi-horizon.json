@@ -1,0 +1,16 @@
+{
+  "id": "fased-roc-multi-horizon",
+  "name": "Multi-Horizon ROC Blend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "178a79dad7cf49541037261bc69c1d4dc3aa4ee007d5a7e19dde0cfae66931e20e129e5d6b7888b08d4cf4934aa3d34ebbba3167bc77df071fcfe23cb32ef20f",
+  "description": "Equal-weight blend of 5, 10, 20, and 40-bar rate-of-change for smooth momentum ranking.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const blend = (nz(roc(close, 5), 0) + nz(roc(close, 10), 0) + nz(roc(close, 20), 0) + nz(roc(close, 40), 0)) / 4;\nconst sig = ema(blend, 8);\nconst bull = crossover(blend, sig) && blend > 0;\nconst bear = crossunder(blend, sig) && blend < 0;\nplot(\"ROC Blend\", blend, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "a1543eb64d12177af80569d5b9357090505160dce051d74283c05414b8247fb7ea467b6726a4ef89c99ef2472cda776e0da70ab6f32c7429da40439c373b2209",
+  "amountSat": 400
+}

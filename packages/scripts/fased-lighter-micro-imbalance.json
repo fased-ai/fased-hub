@@ -1,0 +1,16 @@
+{
+  "id": "fased-lighter-micro-imbalance",
+  "name": "Lighter Zero-Fee Micro Scalp",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "3a5a7c00592fa45224bbb83999f28f69c289ce6759cad35baffb9d0c56acf563f2572fc1179ddf56d7f8f041438cf63dab7b975840824ebf605dfa0921bae10d",
+  "description": "Fast 5-bar EMA + aggressive orderflow delta flip designed for Lighter zero-fee maker scalping.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const e5 = ema(close, 5);\nconst imb = delta / max(volume, 0.0001);\nconst bull = crossover(close, e5) && imb > 0.25;\nconst bear = crossunder(close, e5) && imb < -0.25;\nplot(\"EMA 5\", e5, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "2df0d6828d1beef2d10cc61c5cde87e03cd8d36b821e9bfed8770fbe2f00ebefb7c544adbdd7082ba4811dcd821968844b262a5dfa10ab8dedf6e46140f84309",
+  "amountSat": 400
+}

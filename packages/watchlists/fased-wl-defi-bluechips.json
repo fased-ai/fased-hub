@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-defi-bluechips",
+  "name": "DeFi Blue-Chip Protocols",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f6a3d4d00a6564605be9fd0522e1bee3d6b0b92853c21a53a27c2ad3db82640797395ace7d57092dba19cababfa83423fe30ba25e9a0472d1e95286a8d7c230e",
+  "description": "Established lending, DEX, and yield primitives across multi-chain DeFi.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"binance\"],\"symbols\":[\"AAVE\",\"UNI\",\"LDO\",\"MKR\",\"CRV\",\"PENDLE\",\"ENA\",\"COMP\"]}",
+  "signatureHex": "88c525dd629cff791f6da543a3487fccc5bd06444fa419da0ecd498c759a907e5cc0918466e81fed6710b352c9a7baa941fea0ffb6a4b3d378ffbdfea5c2b700",
+  "amountSat": 100
+}

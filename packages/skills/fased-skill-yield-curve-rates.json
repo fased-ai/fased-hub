@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-yield-curve-rates",
+  "name": "Fixed Income & Yield Curve Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1298fa36e33b8375d7733638d25c9fcd9fc3e2b4990011842464293a4d7d28c80e1294bec48f085394c5848b7b361a8b938d7a7ac3e2b5d49ae0e7bbbf77dc07",
+  "description": "Analyzes 2Y/10Y curve steepening, real yields, and credit spreads as leading risk indicators.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "# Fixed Income & Yield Curve Analyst\n\nAnalyzes 2Y/10Y curve steepening, real yields, and credit spreads as leading risk indicators.\n\n1. Distinguish bull steepening (recession cuts) from bear steepening (inflation/term premium).\n2. Monitor high-yield credit spreads as an early stress signal for equities and crypto.\n3. Relate real yield trends directly to Gold and long-duration tech valuations.\n4. Highlight Treasury auction tails that trigger sudden intraday liquidity shocks.\n5. Translate bond volatility into position-sizing guidance for risk assets.\n",
+  "signatureHex": "02403276e21e93065d01be95bfff5257c4aefc37a3c0442f32ea41f91e7e69c924e86b56d1541b4041769b77f768c15700bfbbacb84c70faefb09adb116ef308",
+  "amountSat": 200
+}

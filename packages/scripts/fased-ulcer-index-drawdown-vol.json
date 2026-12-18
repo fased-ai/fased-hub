@@ -1,0 +1,16 @@
+{
+  "id": "fased-ulcer-index-drawdown-vol",
+  "name": "Ulcer Index Stress Meter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "16b2ece3d17161e68bf8ffd4ab6f726a33044a1a0887ba2a7428d6cfa75db75f771aed098c90f305ecd37c12f04f3e3f7ab1de936cc5513312db5586eead0706",
+  "description": "Measures downside drawdown depth and duration from rolling peaks to time safe re-entries.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 5, 40, 1);\nconst pk = highest(close, len);\nconst ddPct = 100 * (close - pk) / max(pk, 0.0001);\nconst ui = sqrt(sma(ddPct * ddPct, len));\nconst bull = crossunder(ui, sma(ui, 20)) && close > ema(close, 20);\nconst bear = crossover(ui, sma(ui, 20) * 1.5) && close < ema(close, 20);\nplot(\"Ulcer Index\", ui, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "3f7f3cee414202ed989d34879e7b32654124a2c3c6e1157acddabbea4b4d4c899119abc60a972631ec731da491375ab5fd00fb1001223bbb32901d2585edea03",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-power-earnings-gap",
+  "name": "Power Earnings Gap Continuation",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f2c9f14f231115ba7e3ad4942b5bba50049f28357c99a6c0c1476835a980d176ddacbaaf890ead013112feb9892f6719b4908706d14f714c406ec7cdb923b008",
+  "description": "Tracks high-RVOL institutional gap-ups holding above opening low for multi-day drift.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const prevHi = shift(high, 1);\nconst peg = open > prevHi * 1.015 && close > open && volumeRatio(20) >= 2.0;\nconst ex = crossunder(close, ema(close, 10));\nplot(\"EMA 10\", ema(close, 10), \"accent\", \"overlay\");\nsignal(\"long\", peg);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "7c1ee3903a6313ea6a6932269e7907c1e5248490980cd9752c9eb061b224d5f49c7ee5e2ac26017ee9b9b153213f42e4a86f5f53577e4690899eadf73a610f08",
+  "amountSat": 400
+}

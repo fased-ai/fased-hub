@@ -1,0 +1,16 @@
+{
+  "id": "fased-intraday-intensity-flow",
+  "name": "Intraday Intensity Close Flow",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ae78fe187c9281ca68ef510cd05c4c9a6ecc01f0d1e2af097f78bc0bd45de085216067c4951fdd70fbdd6f66f00413ae6c579468693b9ad4b4d5c55df6dc4e05",
+  "description": "Bostian close-location weighted volume accumulation normalized over 21 bars.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const ii = ((2 * close - high - low) / max(high - low, 0.0001)) * volume;\nconst score = sma(ii, 21) / max(sma(volume, 21), 0.0001);\nconst bull = crossover(score, 0.15);\nconst bear = crossunder(score, -0.15);\nplot(\"II Score\", score, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "436b1b2561a5040ac0e1a2e13110329aea89bc1d2227d0fe0dc9bc9bbd51c6c030b0313550ba0bc799805c896b7a1330d2ef9e4552288a5a2a287f83de6cab03",
+  "amountSat": 400
+}

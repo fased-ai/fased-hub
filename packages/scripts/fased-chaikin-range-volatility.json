@@ -1,0 +1,16 @@
+{
+  "id": "fased-chaikin-range-volatility",
+  "name": "Chaikin Range Expansion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7cb38c2b36439154c007402b28bc5bf294457ccc91f9c96f86f6f80fa5402c0ae8162ec301ba975acc064d2cbf14bc0d8c4dd9c39f4dce2533b0f6e58a8fa601",
+  "description": "Measures 10-bar percentage change in EMA(High - Low) to capture breakout acceleration.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const hlEma = ema(high - low, 10);\nconst cv = 100 * (hlEma - shift(hlEma, 10)) / max(shift(hlEma, 10), 0.0001);\nconst bull = crossover(cv, 20) && close > ema(close, 20);\nconst bear = crossover(cv, 20) && close < ema(close, 20);\nplot(\"Chaikin Vol %\", cv, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "20e88839c781dfa736b5767509af81e6fd28cab41b2427f0a47cdfc6682ae1a7fc5a4c83aa2c9bc85fd2ae3b9580b5f0cb5d08b21bfaaccc667e9120fbf2e00e",
+  "amountSat": 400
+}

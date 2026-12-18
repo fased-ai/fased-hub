@@ -1,0 +1,16 @@
+{
+  "id": "fased-delta-imbalance-ratio",
+  "name": "Aggressive Delta Imbalance Ratio",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fb65018301d68ecd1cd0c9743a3558d0deaeda02068a291db49c5a965bf63cde3b689026b6bea0e9125dff6a4c923ed4a8ddc804cc158a818ec77292ab1f6f06",
+  "description": "Native orderflow delta normalized by total volume highlighting aggressive taker dominance.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const thresh = input(\"imbalanceMin\", 0.35, 0.1, 0.8, 0.05);\nconst imb = delta / max(volume, 0.0001);\nconst sm = ema(imb, 3);\nconst bull = crossover(sm, thresh) && close > vwap();\nconst bear = crossunder(sm, -thresh) && close < vwap();\nplot(\"Delta Imbalance\", sm, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "613fbed2cea2899de36a92059274bf2eba0a08c154025fdb4c239a2f0ef0904eecb171e62760ae4a666bdf0f8fc7f49847fbac14994a3b4ed2bc23b87090fd0a",
+  "amountSat": 400
+}

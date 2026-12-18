@@ -1,0 +1,16 @@
+{
+  "id": "fased-williams-r-exhaustion",
+  "name": "Williams %R Exhaustion Turn",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "92e9094c0574bf9477af2fb668a8152f471e5f91e385cd232ab28af3661771956b392564460502c8ab614c37392a1db0d3044a0aa6283a715e0af20467af0002",
+  "description": "Larry Williams %R crossing out of -80 oversold or -20 overbought extremes.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 5, 40, 1);\nconst wr = williamsR(len);\nconst bull = crossover(wr, -80) && close > ema(close, 50);\nconst bear = crossunder(wr, -20) && close < ema(close, 50);\nplot(\"Williams %R\", wr, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "50fbd283d6bec4661ea7f9677e7dcde758f8077eb646561b10ac00d4f8caa8665afd63a5002c45a8c0aa9257ca27a83a99bbbcc4248e15f3b8bbd94de2a90b09",
+  "amountSat": 400
+}

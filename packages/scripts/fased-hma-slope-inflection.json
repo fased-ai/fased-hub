@@ -1,0 +1,16 @@
+{
+  "id": "fased-hma-slope-inflection",
+  "name": "Hull MA Slope Inflection",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e4fe542a3634c6b56efa9da1e764b407358165af1dd71793eb4e34e966809fc012bd859f1449173f03039d3a6a8162542ccbbabc0f0e299f274c82719095a201",
+  "description": "Detects exact Hull MA direction flips filtered by higher-timeframe 50 EMA bias.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 21, 8, 60, 1);\nconst h = hma(close, len);\nconst slope = h - shift(h, 1);\nconst bull = crossover(slope, 0) && close > ema(close, 50);\nconst bear = crossunder(slope, 0) && close < ema(close, 50);\nplot(\"HMA\", h, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "923c9fdb098924ccf61dbc476c6c703b9a5c382924ce6abf124b4bb4f1e05ef476eb429f15ce5cc7f7cf099f8eff10d3d65134a99b96ba87cfaa7f8c32478102",
+  "amountSat": 400
+}

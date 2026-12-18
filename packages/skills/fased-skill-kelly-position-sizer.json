@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-kelly-position-sizer",
+  "name": "Kelly Criterion & Risk-of-Ruin Sizer",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "45f16d160025a48e760658c73095d2eaf1059d96930d8d92451a13b383069edb4292966c2c2e5a851786e0014ad8760582e946343dd7b2929405aa398a3acc06",
+  "description": "Computes optimal fractional Kelly sizing, stop-distance units, and risk-of-ruin odds.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "# Kelly Criterion & Risk-of-Ruin Sizer\n\nComputes optimal fractional Kelly sizing, stop-distance units, and risk-of-ruin odds.\n\n1. Require realistic win rate, average win R, and average loss R from actual journal/backtest data.\n2. Cap suggested sizing strictly at 0.20x-0.35x Fractional Kelly to absorb parameter error.\n3. Translate stop-loss distance and risk % into exact contract/token size and leverage.\n4. Warn immediately if proposed size exceeds wallet Max Order or Daily Volume caps.\n5. Display 10-loss streak drawdown impact so sizing survives worst-case variance.\n",
+  "signatureHex": "757a8e9f4d46e4ae72e78861b94ad2f6743aac1e5cccffd8df1646542f8af7ce430104c472004304d3a754989f6a2082b0dcbed24e7dfab7423889be62078e08",
+  "amountSat": 200
+}

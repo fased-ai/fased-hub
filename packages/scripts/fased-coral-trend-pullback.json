@@ -1,0 +1,16 @@
+{
+  "id": "fased-coral-trend-pullback",
+  "name": "HMA Pullback Trend Continuation",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "216eff9c830b0a4702a109f3667c657d5dddb46a0f5ae8de636512f6a26c6575db32631bb784b6f740f8cf01e7af6805cb4d051a2f64d7c39b8f00cf510a6c04",
+  "description": "Enters pullbacks to a fast EMA when the Hull MA macro slope confirms directional momentum.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const h = hma(close, 34);\nconst pb = ema(close, 10);\nconst bull = rising(h, 2) && low <= pb && close > pb && close > open;\nconst bear = falling(h, 2) && high >= pb && close < pb && close < open;\nplot(\"HMA 34\", h, \"accent\", \"overlay\");\nplot(\"EMA 10\", pb, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "50d50d265137dd1fd2d494743374558633eb6e26e9298b577d31b9ba8330d027274407d5b989adc7366adb97fcd0f716a262cb99146d02e0a9a69c2d8d89ff06",
+  "amountSat": 400
+}

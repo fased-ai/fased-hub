@@ -1,0 +1,16 @@
+{
+  "id": "fased-ma-ribbon-alignment",
+  "name": "5-EMA Full Stack Alignment",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "25ae6306aaa18e39cc6460cf8165c7ecd911a1cda90dfabe80e898440177c265fee833babd6aee55aabe3c53a7665ebaf455d7d7ebf0c999163108697714fc0a",
+  "description": "Fires when 8/13/21/34/55 EMAs align into complete bullish or bearish order.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const e8 = ema(close, 8);\nconst e13 = ema(close, 13);\nconst e21 = ema(close, 21);\nconst e34 = ema(close, 34);\nconst e55 = ema(close, 55);\nconst alignedUp = e8 > e13 && e13 > e21 && e21 > e34 && e34 > e55;\nconst alignedDn = e8 < e13 && e13 < e21 && e21 < e34 && e34 < e55;\nconst bull = alignedUp && !shift(alignedUp, 1);\nconst bear = alignedDn && !shift(alignedDn, 1);\nplot(\"EMA 8\", e8, \"accent\", \"overlay\");\nplot(\"EMA 21\", e21, \"warn\", \"overlay\");\nplot(\"EMA 55\", e55, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "6f67bbd261c6c9433a6f23b75c57dbbd7440d1eadf69040a6095e36b7c6b035891c50aef8854795bb6b1c10cdbfe67787a585b9f779bd358884f531aaca59709",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-macro-regime-compass",
+  "name": "Cross-Asset Macro Regime Classifier",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "415a2f5f6b073a9077bb0f5e3e316d1f7e6a9e47b99e04918584ef2c1a588747c4672b8ff570437caece7e2d6342abda8b9e67ebce0dd87fde5837042605f707",
+  "description": "Classifies markets into Goldilocks, Reflation, Stagflation, or Deflationary Risk-Off.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "# Cross-Asset Macro Regime Classifier\n\nClassifies markets into Goldilocks, Reflation, Stagflation, or Deflationary Risk-Off.\n\n1. Track Growth (Equities, Copper) vs Inflation (Gold, Oil, Breakevens) quadrant.\n2. Match strategy styles to regime: Trend in Reflation/Risk-Off, Carry/Mean-Rev in Goldilocks.\n3. Highlight early regime transitions when cross-asset correlations break.\n4. Map top overweight and underweight sectors across Crypto, Equities, and Commodities.\n5. Keep asset weights aligned with volatility-adjusted risk parity.\n",
+  "signatureHex": "b0358ff859bd5c334e8e4b4b94497dffbcb3a7d6c5a2e76581cd4a4cfd70c1d627fed4419cf89573f6fc053f6f6c532c795e9c0af798dc5043bb7315d1be8a07",
+  "amountSat": 200
+}

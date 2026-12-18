@@ -1,0 +1,16 @@
+{
+  "id": "wf-sol-ray-momentum-swing",
+  "name": "Solana RAY Momentum Swing",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e5ec443ad1ab586d10a6c3c73003a532e7b774005eac2934c87d9ad54c59b9b27ee7d49ab41384326b56840abf08ff4cfeaadf022be0c794c43f7ca36083c208",
+  "description": "Rides Raydium momentum above 9 EMA with automatic exit on breakdown.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Solana RAY Momentum Swing\",\"goalDomain\":\"trading\",\"goalObjective\":\"Rides Raydium momentum above 9 EMA with automatic exit on breakdown.\",\"scheduleKind\":\"interval\",\"intervalSec\":900,\"execMode\":\"hybrid\",\"venue\":\"solana\",\"symbol\":\"RAY\",\"scheduleSpec\":{\"intervalSec\":900},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"15m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":900}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"RAY 1h Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"RAY\",\"interval\":\"1h\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Signal (solana-launch-momentum)\",\"x\":480,\"y\":80,\"config\":{\"scriptId\":\"fased-solana-launch-momentum\"}},{\"id\":\"n_gov\",\"kind\":\"ai_governor\",\"subtype\":\"llm_eval\",\"label\":\"Risk & Volatility Check\",\"x\":700,\"y\":80,\"config\":{\"policy\":\"Risk & Volatility Check\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Guarded Execution\",\"x\":920,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"RAY\",\"orderType\":\"alo\",\"maxNotionalUsd\":300}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":1140,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_cond\",\"target\":\"n_gov\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_gov\",\"target\":\"n_act\",\"condition\":\"on_success\"},{\"id\":\"e5\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"solana\"],\"feeds\":[\"market_candle\"],\"scripts\":[\"fased-solana-launch-momentum\"],\"ai\":\"optional\"},\"capabilities\":{\"usesAi\":true,\"deterministicOnly\":false,\"venues\":[\"solana\"],\"subtypes\":[\"fasedscript\",\"interval\",\"llm_eval\",\"market_candle\",\"reflect_4gate\",\"trade_order\"],\"nodeCount\":6,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "bcebfa0ae8b235f92a373c7f5ab32cc861357afb8ab6bc3fe3ff69f00dce0e09723e70a7cc0f0b8a6cf876869d9a2166b778d1a76d8b0655e92859a073215e03",
+  "amountSat": 550
+}

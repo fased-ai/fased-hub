@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-fx-carry-crosses",
+  "name": "FX Carry & Macro Crosses",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "dd78c9ab093be23a7193c2cbd1d17503fa342e4875466e4458f81c880332088120b39c424bc2f6fb505042e75c649aa763c213ee783615894ee2a0e8a4b60d03",
+  "description": "High-interest-rate differential FX crosses sensitive to risk appetite.",
+  "category": "fx",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"EURJPY\",\"GBPJPY\",\"AUDJPY\",\"EURGBP\",\"AUDNZD\",\"USDMXN\"]}",
+  "signatureHex": "0e9f9cea5e069caf2b8431f53a6268443d0979551a3372c7d45473fd70f2acdbc4b613ec6768b606a1402dce181f6ac17fc3af55cee22253a783710b4d84570a",
+  "amountSat": 100
+}

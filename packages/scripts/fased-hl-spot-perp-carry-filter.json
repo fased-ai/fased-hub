@@ -1,0 +1,16 @@
+{
+  "id": "fased-hl-spot-perp-carry-filter",
+  "name": "Carry Holding Calm-Regime Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7bd2d068073933fd6dca18e265dd4ed28db66b5b5fc94f004fe2a92f6b639aa37db057d65ec990b301cdcaff2eaecd68ffc007429627ed81a032371fd084eb0d",
+  "description": "Verifies low-choppiness, non-panic volatility regime suited for delta-neutral funding carry.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const rv = atr(14) / max(close, 0.0001) * 100;\nconst calm = rv < sma(rv, 40) * 1.25 && adx(14) < 30;\nconst bull = calm && !shift(calm, 1);\nconst ex = !calm && shift(calm, 1);\nplot(\"ATR %\", rv, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "ae6f794756af34458e0c91687e591b1bdc24e73980c84940d73b9d8d583fa857deaa863088ff595f2acbf1bb45b99a3297d9d3105dd97006c36873e11edba102",
+  "amountSat": 400
+}

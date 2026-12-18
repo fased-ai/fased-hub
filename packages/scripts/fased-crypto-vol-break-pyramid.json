@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-vol-break-pyramid",
+  "name": "Crypto Volatility Breakout Scale",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d9ffb1627d0968eb0e113ec2819450a38c466f8a3f579b59855b08e7ee14468dccc45b99fb4ab5fb9527f6d46e4b3189b4351365f6c5770f859f6b30e8bfb804",
+  "description": "Enters Keltner 2.0x breakouts with positive CVD confirmation.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const ku = keltnerUpper(20, 2.0);\nconst kl = keltnerLower(20, 2.0);\nconst bull = crossover(close, ku) && cvd > ema(cvd, 20);\nconst bear = crossunder(close, kl) && cvd < ema(cvd, 20);\nplot(\"Keltner Up\", ku, \"accent\", \"overlay\");\nplot(\"Keltner Lo\", kl, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "4249c3307d28d8fa55fe7463a1f3d33b364ef66246fb181c0ee5c187dbb63a8a2c2f87a3bad0c94ea4f9893d7bee7244c1c1c8be6738d1b5f41176db8bdd8006",
+  "amountSat": 400
+}

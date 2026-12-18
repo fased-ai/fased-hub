@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-orderflow-institutional",
+  "name": "Institutional Orderflow & Footprint",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "80e6bf536ba0a279f33bda044d4e4a11b4c17c05f81f02abe5647ebd876b09f3703d90ca1a40849205327f0dff8d6f3443a87104774be4500b0cdd14db572405",
+  "description": "Deep microstructure layout combining Volume Profile, Footprint candles, CVD, and Liquidation tape.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"orderflow\",\"symbol\":\"BTC\",\"rule\":\"Institutional Orderflow & Footprint: Deep microstructure layout combining Volume Profile, Footprint candles, CVD, and Liquidation tape.\",\"preset\":\"orderflow_inst\",\"panes\":[\"chart_footprint_vp\",\"cvd_delta_subpane\",\"orderbook_heatmap\",\"liquidations_tape\",\"trade_ticket\"]}",
+  "signatureHex": "1237ecdc286a40bd2e831c5cd07b289742904dc214758632f6d6e9f462d0ef84bb6f56f77c285984b399bc89d3d9c96ac1b80359178c9b2d502a966d9ef7200b",
+  "amountSat": 250
+}

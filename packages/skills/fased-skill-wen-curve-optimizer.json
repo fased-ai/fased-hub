@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-wen-curve-optimizer",
+  "name": "WEN Mining 5-Range Curve Optimizer",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "5289abe4c4eecdc7f45a6fd8460531e178edf37283143fde4b891931cf8945d87e2b0a2a09c691740aba5ead2374a41f525c5c4b3f548cca28526c4f14b1fc09",
+  "description": "Selects optimal WEN A-E range allocations based on real-time BTC 10-minute realized volatility.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "# WEN Mining 5-Range Curve Optimizer\n\nSelects optimal WEN A-E range allocations based on real-time BTC 10-minute realized volatility.\n\n1. Compare current BTC 10m realized volatility against WEN tier width bounds.\n2. Recommend Center Sniper during compressed low-vol chop and Tails during macro breakouts.\n3. Tilt toward Trend-Up or Trend-Down Skew only when sustained directional momentum holds.\n4. Check historical Hit Curve efficiency and avoid over-concentrating on a single range.\n5. Keep SOL gas buffer and Auto-Sweep Vault targets healthy across all mining wallets.\n",
+  "signatureHex": "0c015e722dae4671aaeb79704297a2bd9bc139be318ec2d460966f7069245b4e79eb09004f0543ec036670570861ff453577a937400b6000c9ab09a1cf359904",
+  "amountSat": 200
+}

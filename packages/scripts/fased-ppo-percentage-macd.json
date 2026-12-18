@@ -1,0 +1,16 @@
+{
+  "id": "fased-ppo-percentage-macd",
+  "name": "Percentage Price Oscillator",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "37c2a2d61adcfd7cfa065c613296caee8c19240d5208eaafd8a565920e9a3fdb277015a49274859b07f7390e161a638fbe244f7acff39af2fcff2759c4fff502",
+  "description": "Scale-independent percentage MACD comparable cleanly across BTC, equities, and oil.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const fast = ema(close, 12);\nconst slow = ema(close, 26);\nconst ppo = 100 * (fast - slow) / max(slow, 0.0001);\nconst sig = ema(ppo, 9);\nconst bull = crossover(ppo, sig);\nconst bear = crossunder(ppo, sig);\nplot(\"PPO\", ppo, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "9692e4567184dbc5cfa50c60d59ac55257ca21ee83b382e30a507dd44fb58c39d2c2a018471b5c012fd617bd6c359dd368df42491db1b643d7afecb279d7080d",
+  "amountSat": 400
+}

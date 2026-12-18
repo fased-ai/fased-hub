@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-portfolio-cro",
+  "name": "Portfolio CRO Risk Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "685aae8161ce48c7692615f5f11ac27af39e718e5d26f15fa3827f7229f05dde53e1e1fbd7e34db2ab0099913a1e42fe5fa1cbd33a5a5c7fd333e7a7000ad10c",
+  "description": "Executive risk cockpit consolidating cross-venue net delta, liquidation distances, and Kill Switch.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"risk\",\"symbol\":\"BTC\",\"rule\":\"Portfolio CRO Risk Desk: Executive risk cockpit consolidating cross-venue net delta, liquidation distances, and Kill Switch.\",\"preset\":\"portfolio_cro\",\"panes\":[\"portfolio_equity_summary\",\"liquidation_radar\",\"correlation_matrix\",\"active_tasks_status\",\"global_kill_switch\"]}",
+  "signatureHex": "72718694ccecaf26f9cf462b183c067607f1c7dfc2db65b965bf286a85a3b8de693132996ef909f89e0dd363c879b669b66d5d8b989fd756441e0ddc17f3940b",
+  "amountSat": 250
+}

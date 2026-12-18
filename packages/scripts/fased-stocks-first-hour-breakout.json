@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-first-hour-breakout",
+  "name": "First-Hour Range Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "acdd45c8dcf785072a9682d458551a8bea89c6e6622b0b8d3a29708909883b0776c7091e99c105cf427b64fac2758cb7ab802af2da805bdd07bc22493b28d508",
+  "description": "Tracks first-hour 12-bar (5m) equilibrium range breakout for liquid US tech leaders.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 12), 1);\nconst lo = shift(lowest(low, 12), 1);\nconst bull = crossover(close, hi) && close > vwap();\nconst bear = crossunder(close, lo) && close < vwap();\nplot(\"1H High\", hi, \"accent\", \"overlay\");\nplot(\"1H Low\", lo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "08f4d60fdb3674a8c6248ca4436afebfe5523ac67ce878ba84355045cdc9bd40d927de9f25818a35be3036b063bb5b4e8dc81b6101255fc80a65dc30852e0607",
+  "amountSat": 400
+}

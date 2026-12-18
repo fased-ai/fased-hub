@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-base-breakout-rvol",
+  "name": "Consolidation Base RVOL Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7835a12a36502d7bfe500bec14b25d171fee3cf07a19eb67a55227641035cdad47957de3e7e135899b845bec6f09b8d35c733d05b8bbc7c86ca59db3ff971a09",
+  "description": "Detects multi-session tight range boxes breaking out on >=1.7x institutional volume.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const hi30 = shift(highest(high, 30), 1);\nconst lo30 = shift(lowest(low, 30), 1);\nconst compact = (hi30 - lo30) / max(close, 0.0001) < 0.08;\nconst bull = compact && crossover(close, hi30) && volumeRatio(20) >= 1.7;\nconst bear = compact && crossunder(close, lo30) && volumeRatio(20) >= 1.7;\nplot(\"Base Top\", hi30, \"accent\", \"overlay\");\nplot(\"Base Bot\", lo30, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "a9bf87b5c6e859940c6f276c07544015d9450a0b60590df45cc4ee55036d52c0bae7531addea0bad39179c45456d3f0c65d61de6ae07c23f9d6661111bb0ff0f",
+  "amountSat": 400
+}

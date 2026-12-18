@@ -1,0 +1,16 @@
+{
+  "id": "fased-gaussian-envelope-trend",
+  "name": "Smoothed RMA Envelope Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a1dd3ff509a2556515d8367403d9a9f358024d3bfafba04ceb9ab5e3f383aa13b33d72547512efdd055d15b23dedb2afbde154231bec44929edfd7d63b78980d",
+  "description": "Multi-pass smoothed moving average envelope acting as dynamic support and resistance.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 21, 8, 60, 1);\nconst mult = input(\"mult\", 1.8, 0.8, 4.0, 0.1);\nconst g = rma(rma(hlc3, len), len);\nconst band = atr(len) * mult;\nconst bull = crossover(close, g + band * 0.5);\nconst bear = crossunder(close, g - band * 0.5);\nplot(\"Smooth Mid\", g, \"accent\", \"overlay\");\nplot(\"Upper\", g + band, \"muted\", \"overlay\");\nplot(\"Lower\", g - band, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "c77df752760906adcf63ad098b7543a1d7f235e4b4595aa4fe62d0db349f1fc11d763258938d93b7240e89e12d282e68256febe0e51dfff6f54d8d48ec90640f",
+  "amountSat": 400
+}

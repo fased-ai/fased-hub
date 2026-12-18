@@ -1,0 +1,16 @@
+{
+  "id": "fased-cvd-trend-confirmation",
+  "name": "CVD Slope Trend Confirmation",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "634a52e67828a88e33a786379eed53a80f7da7188a75b954867f5510b7b0054d35b400f29fbcae837c05220cc33945a4051b6de71acf180064e8ed36d76c9105",
+  "description": "Combines Cumulative Volume Delta slope with price EMA to filter weak low-conviction rallies.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const cvdEma = ema(cvd, 20);\nconst bull = close > ema(close, 20) && crossover(cvd, cvdEma);\nconst bear = close < ema(close, 20) && crossunder(cvd, cvdEma);\nplot(\"CVD\", cvd, \"accent\", \"subpane\");\nplot(\"CVD EMA\", cvdEma, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "398b904c442213aee2f001dd263c20ac5cc09a8c2e997a9f4d9f80f05f9f62f566beb277f81984569f736d2cda88d99b84802e4086e7a146334fe45acd2af403",
+  "amountSat": 400
+}

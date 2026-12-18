@@ -1,0 +1,16 @@
+{
+  "id": "fased-metals-rsi-regime-swing",
+  "name": "Metals 45-75 Bull Swing",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fbf4fc4f9ea2aeaa35a3ecdb67da0c7a85566e9c0ecd5f67e396255bd6524d3848b5b143c6f77cffdd0bbeeb7bcc34a211044ad94a71899588e907129665bd01",
+  "description": "Swing buys Gold/Silver when RSI rebounds from 45 support in positive macro trends.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const r = rsi(close, 14);\nconst bull = close > sma(close, 50) && crossover(r, 45);\nconst bear = close < sma(close, 50) && crossunder(r, 55);\nplot(\"RSI 14\", r, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0f74cb5184acabce8f9ad165336e12b6ce777171521c190cda20321b886bf0cf4e04188439a1dd646be258ddb0057e3a9ab44b80d77b9591f58f3b3cb6e6cf01",
+  "amountSat": 400
+}

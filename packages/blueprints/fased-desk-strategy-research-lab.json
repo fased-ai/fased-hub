@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-strategy-research-lab",
+  "name": "Strategy Script & Backtest Lab",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "35c839749ff665ba9390bed649d2e4e5108a0d9ee2451435f537210a09e78e6de25c2b2a1348e6e9f4c1fde0b4a779f8b2df2122ac6e396e7898b19b73949a00",
+  "description": "Focused quantitative workbench pairing local Strategy Script editor, backtest equity curve, and chart.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"quant\",\"symbol\":\"BTC\",\"rule\":\"Strategy Script & Backtest Lab: Focused quantitative workbench pairing local Strategy Script editor, backtest equity curve, and chart.\",\"preset\":\"strategy_lab\",\"panes\":[\"script_editor_pane\",\"backtest_metrics_pane\",\"chart_signal_verify\",\"hub_catalog_browser\",\"journal_notes\"]}",
+  "signatureHex": "06d6f7d201a47ed8836d04cae01d0011c1d5cb24a73789ecb53eadfe300f418d9ac8905db6eb5674df3d1acec3d4c71a124b7c39b0274d11c12d5cb9e05dc906",
+  "amountSat": 250
+}

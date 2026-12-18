@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-pairs-stat-arb",
+  "name": "Pairs & Statistical Arbitrage Researcher",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d740a5713d9fa80d9b3a2767c40d9273f5efd984d585bb70ced2c2918865c7a766ade2bbb2ca025ad84ec9fbe3215f5155af9e1fb3f2fd40705288d540af2506",
+  "description": "Designs cointegrated crypto, equity, and commodity pair spreads with Z-score mean reversion.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "# Pairs & Statistical Arbitrage Researcher\n\nDesigns cointegrated crypto, equity, and commodity pair spreads with Z-score mean reversion.\n\n1. Verify economic linkage first (e.g., Gold/Silver, BTC/ETH, NVDA/AMD, SOL/JUP).\n2. Check spread stationarity and half-life before trading Z-score ±2.0 entries.\n3. Size both legs volatility-neutral (beta-adjusted) to minimize market-direction drift.\n4. Set hard Z-score stop-loss (e.g., ±3.8) in case structural regime break destroys cointegration.\n5. Account for funding differential across both perp legs on multi-day holds.\n",
+  "signatureHex": "1f9492c9c10a6052a360c57e749a9a8067132c3a84fb68c22aadb5b0fc4f3da9f0b537b86cc2143396454abe1491caab45c96844932a149ec46c3be1d1d91d09",
+  "amountSat": 200
+}

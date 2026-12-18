@@ -1,0 +1,16 @@
+{
+  "id": "fased-choppiness-index-filter",
+  "name": "Choppiness Index Breakout Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ded2778e2df91e0b59a645dafab84d83c578a3016a084c8c216b82a1ff83731f4227a18a90f349b71f0faeed262a87bd9fd9a16986a485313d46f451bc227108",
+  "description": "Separates choppy range-bound markets (>61.8) from clean directional trends (<38.2).",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 7, 30, 1);\nconst trSum = sma(atr(1), len) * len;\nconst span = max(highest(high, len) - lowest(low, len), 0.0001);\nconst chop = clamp(100 * log(max(trSum / span, 1.0001)) / log(len), 0, 100);\nconst bull = crossunder(chop, 45) && close > ema(close, 20);\nconst bear = crossunder(chop, 45) && close < ema(close, 20);\nplot(\"Choppiness\", chop, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "621e141c30947169a05ddbcab95c5939b445780d43bfe3559c1419fd41ac36f263265331812e9f0bb53535b730ad850a6cc809069329b98ab7e8b3036fd86403",
+  "amountSat": 400
+}

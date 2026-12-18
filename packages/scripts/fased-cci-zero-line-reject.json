@@ -1,0 +1,16 @@
+{
+  "id": "fased-cci-zero-line-reject",
+  "name": "CCI Zero-Line Reject",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e03f853c482e5de59cc407cbd9c7e03ff575a5896f97ab89066628564b7b394ab4f4319ce1b10092e9a7b2fa200c247429997e44cb75f0da9687db8e9b306704",
+  "description": "Woodies-inspired CCI pullback to zero inside an established directional trend.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 7, 40, 1);\nconst c = cci(len);\nconst bull = close > ema(close, 34) && shift(c, 1) < 15 && c > 35 && rising(c, 1);\nconst bear = close < ema(close, 34) && shift(c, 1) > -15 && c < -35 && falling(c, 1);\nplot(\"CCI\", c, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "991dc7235fffd8e8ebfc024db0abadee37230117756cb31fa39fa378e7b870d70a766f17764df89e6206deecb0080346fa71b5700909c547078846787bc1ec0f",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-gold-bollinger-squeeze",
+  "name": "Gold Volatility Squeeze Fire",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8056c592b9268cb9bcc2646cd8189dc72e2604c52bd11914364b981abada80cfe551924bf0ce96ba01241b5a619d440bf6601212e6ddd3390af438b801f3fe0e",
+  "description": "Detects prolonged Gold range compression launching into directional macro moves.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const sqz = bbUpper(close, 20, 2.0) < keltnerUpper(20, 1.5);\nconst bull = shift(sqz, 1) && !sqz && close > ema(close, 20);\nconst bear = shift(sqz, 1) && !sqz && close < ema(close, 20);\nplot(\"BB Upper\", bbUpper(close, 20, 2.0), \"accent\", \"overlay\");\nplot(\"BB Lower\", bbLower(close, 20, 2.0), \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "4eb413229fcfd0beb34a275ff452c539464a5a971265d8068528f4be5a5baf9ced539d26df5e33111652b4e507d5330ae57f00c87a7e108a489d130e2087c401",
+  "amountSat": 400
+}

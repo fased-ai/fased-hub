@@ -1,0 +1,16 @@
+{
+  "id": "fased-doji-coil-expansion",
+  "name": "Doji Indecision Expansion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8301557b91104e3148eab721640692063e79c5b825a8bdc6b0e7bf9bd988decff9448559b9762b9772803aa17ed1dd857310f06948bfbe3365ff38c1d797200f",
+  "description": "Enters expansion immediately after a tight doji bar resolves above or below its range.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const doji = abs(close - open) <= max(high - low, 0.0001) * 0.12;\nconst bull = shift(doji, 1) && close > shift(high, 1) && close > open;\nconst bear = shift(doji, 1) && close < shift(low, 1) && close < open;\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "b7cb1ab4331ff49b84afbeec7ae6315712c491f94bff2919f528f61c1444fde4239c7494b105da322cdf9aff1877fd3560a1ab6b984f51ae58662227b54df903",
+  "amountSat": 400
+}

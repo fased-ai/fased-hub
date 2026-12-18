@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-options-gamma-vol",
+  "name": "Options Gamma & Volatility Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b892d5b98984bd4f022fca7e290d9dbfa2fa4bca930a0884e6245d45613ed494d51d3e1981b04d2eb24aa87ba964a3f916710bd7debbb5f3c7cc6594f53b740c",
+  "description": "Volatility surface workspace pairing Call/Put walls, Gamma Flip chart overlays, and HAR-RV forecast.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"volatility\",\"symbol\":\"BTC\",\"rule\":\"Options Gamma & Volatility Desk: Volatility surface workspace pairing Call/Put walls, Gamma Flip chart overlays, and HAR-RV forecast.\",\"preset\":\"options_gamma\",\"panes\":[\"chart_gamma_walls\",\"options_surface_pane\",\"har_rv_vol_subpane\",\"macro_calendar\",\"positions_delta\"]}",
+  "signatureHex": "463651f92d06a9c11361842b5d003ffed6f5df48ac2c8767378664a72e6f792f2f95b8f21389945124f4518a9eca8d6fd3b8eef575472f9554b09b2f55981500",
+  "amountSat": 250
+}

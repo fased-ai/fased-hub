@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-portfolio-cro",
+  "name": "Portfolio Chief Risk Officer (CRO)",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "6c31dd5c8e588e83550f1e857167f20546d36809a09df6cc819ccf554219b2d1367bb70a4b243f41adb232eefd498da5f60c4cdd6bad899e533facf6eb787202",
+  "description": "Cross-venue net delta, correlation stress, liquidation radar, and capital preservation audit.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "# Portfolio Chief Risk Officer (CRO)\n\nCross-venue net delta, correlation stress, liquidation radar, and capital preservation audit.\n\n1. Aggregate net directional exposure across Hyperliquid, Lighter, Solana, and HIP-3 equities.\n2. Flag hidden correlation clusters (e.g. long BTC + long SOL + long NVDA + long COIN = 1 macro bet).\n3. Check worst-case liquidation distances under a simultaneous -15% flash crash.\n4. Verify every automated wallet has active per-order, daily loss, and external withdrawal locks.\n5. Recommend concrete hedge or trim sizes whenever portfolio heat exceeds target.\n",
+  "signatureHex": "bf7b64728edc66ea6a3a8fe5963500762576ad008dff61eda6c12fe7c79f0d0b78b721e9a058332845c3813326a27bc337fb7f476a0e74509ac681bf5cbd8903",
+  "amountSat": 200
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-depin-infrastructure",
+  "name": "DePIN Physical Infrastructure",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "145abd107bd7d1a58198581d0111034ede34260250995134fb9b502f570783fb9387bb0d3896b79538e53ce4e22a66a47886817f4003885363e030e1fbbc7c09",
+  "description": "Decentralized wireless, storage, mapping, and compute networks.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"solana\",\"hyperliquid\"],\"symbols\":[\"HNT\",\"RENDER\",\"FIL\",\"AR\",\"IOTX\",\"AKT\",\"GRT\"]}",
+  "signatureHex": "f2f8412f568b5891c4441544c5707e23875c6cf9573e96d051001517d549bb8af763d613c8addb7431bf88fb81314546a1719b95f41dec34e259375a3d58a000",
+  "amountSat": 100
+}

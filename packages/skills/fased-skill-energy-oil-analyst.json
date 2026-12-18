@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-energy-oil-analyst",
+  "name": "Crude Oil & Energy Markets Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "205e98a51871d0260409930491946eefe227a4f2c6f8bddf17b3effdff0bd40c9aec2e7d210a39b51610ab68da6e78961842974455431188ea069b9ee2cc5204",
+  "description": "Covers WTI/Brent inventory reports, OPEC+ decisions, refining spreads, and Natural Gas volatility.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "# Crude Oil & Energy Markets Analyst\n\nCovers WTI/Brent inventory reports, OPEC+ decisions, refining spreads, and Natural Gas volatility.\n\n1. Account for weekly EIA inventory schedules and unexpected draw/build surprises.\n2. Separate geopolitical headline spikes (often mean-reverting) from sustained supply deficits.\n3. Enforce strict volatility brakes on Natural Gas due to gap and squeezes risk.\n4. Monitor shipping chokepoint headlines for asymmetric upside tail risk.\n5. Keep leverage conservative ahead of weekend OPEC+ meetings.\n",
+  "signatureHex": "37b024efdb6c4783332636e1644bf9d07b03399c5328db2ad64e820106b4f2740ec4e37cb5561c363bb1c1a4fe39b3ba07e6bb3ae8641eb22573483cdf91f20f",
+  "amountSat": 200
+}

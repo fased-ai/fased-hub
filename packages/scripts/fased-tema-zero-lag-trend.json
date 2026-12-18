@@ -1,0 +1,16 @@
+{
+  "id": "fased-tema-zero-lag-trend",
+  "name": "TEMA Triple-EMA Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "be1bca88dc2bd864e980891f827cf9bd207d183d9bb0d114ea774c602e5b6af71b44a202aedda5391c26d02d2cac0a365e7f89978e0c0c33eb61ff74ad09b302",
+  "description": "Triple EMA crossover tuned for rapid trend reversals with volume ratio confirmation.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const fastLen = input(\"fastLen\", 9, 3, 40, 1);\nconst slowLen = input(\"slowLen\", 21, 10, 100, 1);\nconst tFast = tema(close, fastLen);\nconst tSlow = tema(close, slowLen);\nconst rvol = volumeRatio(20);\nconst bull = crossover(tFast, tSlow) && rvol >= 1.1;\nconst bear = crossunder(tFast, tSlow) && rvol >= 1.1;\nplot(\"TEMA Fast\", tFast, \"accent\", \"overlay\");\nplot(\"TEMA Slow\", tSlow, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "c5cc23ae10fb4bad3e46a88f5fdc5fda10bbad8f0d9c3cf582d63643af0b9835ffd1c35eab838dd06f3798630f8bfb9351479bf2906e852a8c8497016b93310f",
+  "amountSat": 400
+}

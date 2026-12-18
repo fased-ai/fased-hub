@@ -1,0 +1,16 @@
+{
+  "id": "fased-gold-atr-trend-pyramid",
+  "name": "Gold Low-Noise ATR Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c16c7299a8ac621de5b8a6f16d71ffae4dd42c3d90617be14e72ff5aeeb8b8884b2e8f0c7038279a92fa9bd5715a5e2ecb92e4ae00838d9b2fcfb33cea56a00a",
+  "description": "Smooth SuperTrend + 50 EMA institutional trend follower tailored for Gold.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const st = supertrend(14, 2.8);\nconst e50 = ema(close, 50);\nconst bull = crossover(close, st) && close > e50;\nconst bear = crossunder(close, st) && close < e50;\nplot(\"SuperTrend\", st, \"accent\", \"overlay\");\nplot(\"EMA 50\", e50, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "332a3e79d9be4d32b305e46720f7b031904a36fda5d29d922999e137c1ab4c7dd3b7f37eb80548823b8d90fe06915ac296314c17fd752d2a15b85d876d62980a",
+  "amountSat": 400
+}

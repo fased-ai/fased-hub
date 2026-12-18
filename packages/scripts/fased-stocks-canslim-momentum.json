@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-canslim-momentum",
+  "name": "CANSLIM Near-High Momentum",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "88d3811562f2332b2b6e80e0acbeed4a40beef1739f0858dc6ebf1d8c840bf990b01b05ca19d1c0e53051e2db1baea9fe74f2146a35245b66a92d74af904190b",
+  "description": "Buys leaders trading within 5% of 60-bar highs breaking fresh resistance with volume.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const hi60 = shift(highest(high, 60), 1);\nconst bull = close >= hi60 * 0.98 && crossover(close, shift(highest(high, 10), 1)) && volumeRatio(20) >= 1.5;\nconst ex = crossunder(close, ema(close, 20));\nplot(\"60 High\", hi60, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "e8cfb563425442426ca57519604d9960cfe1e016c31d7ef3a5b110bdf2eff9e434677c9e72e20578491835c71654c71a79d0b598f3a13e7e2c6454523db9f306",
+  "amountSat": 400
+}

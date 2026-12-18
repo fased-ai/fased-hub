@@ -1,0 +1,16 @@
+{
+  "id": "fased-volume-climax-churn",
+  "name": "Volume Climax Churn Detector",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "78a32ca579045c297ed96de17c549e5acb471dea93b5803953915ff625539509aadd238110169569aab6f73559979c36eaacfc0e43442f53b7181e08873b550d",
+  "description": "Surfaces extreme volume per unit of price range indicating distribution or accumulation tops/bottoms.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const churn = volume / max(high - low, 0.0001);\nconst cz = zscore(churn, 30);\nconst bull = cz > 2.0 && rsi(close, 14) < 35;\nconst bear = cz > 2.0 && rsi(close, 14) > 65;\nplot(\"Churn Z\", cz, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "1323f6a2fb8feefbb30462efa74bfe44707dd1bb16b15305a07b01b4d4d86e3c52b43630c2a5fef7e3c950c5ce658c0777001c7fdfff50f1bdcea096b77fd905",
+  "amountSat": 400
+}

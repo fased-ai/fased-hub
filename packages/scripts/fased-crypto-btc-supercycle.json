@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-btc-supercycle",
+  "name": "BTC Dual-MA Supercycle Regime",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f461188b1f504cd8920947cb80a0c47faae31e7a2fb07727bf80cae8d8efeece0605862a734c84a2859ed3e4bd50e6ee587438972c146030fd13f2e462bbdd08",
+  "description": "High-timeframe 50/150 EMA trend filter keeping crypto books aligned with macro bull/bear cycles.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const e50 = ema(close, 50);\nconst e150 = ema(close, 150);\nconst bull = crossover(e50, e150);\nconst bear = crossunder(e50, e150);\nplot(\"EMA 50\", e50, \"accent\", \"overlay\");\nplot(\"EMA 150\", e150, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "497dfdf9041e7f9de531af4319617508c30e743696c28776bbc6c91374af83d14fd2897b01e82a991081bdd2b41ab8a569b764fe4e5e8c1220c0f364f4806006",
+  "amountSat": 400
+}

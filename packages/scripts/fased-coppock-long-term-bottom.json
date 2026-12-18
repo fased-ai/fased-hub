@@ -1,0 +1,16 @@
+{
+  "id": "fased-coppock-long-term-bottom",
+  "name": "Coppock Curve Bottom Signal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4619907183b6bbcf453d969f2f0c6eb3d2a184493b41372252b3e76f7764b2b418ceb86d087cba1f1128be84009d60916dc02a56952341290b4adf3c7d6e250d",
+  "description": "WMA of summed 14-bar and 11-bar ROC designed to spot institutional accumulation turns.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const raw = nz(roc(close, 14), 0) + nz(roc(close, 11), 0);\nconst cop = wma(raw, 10);\nconst bull = cop < 0 && rising(cop, 1) && !rising(shift(cop, 1), 1);\nconst bear = cop > 0 && falling(cop, 1) && !falling(shift(cop, 1), 1);\nplot(\"Coppock\", cop, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "3b8a8844427df10e495e2e3ea7b3c2f76b315c11fe771b2ccb56f587e6923d1343edb449d65371ffae41c95b24cac6b48293db5537ac042d2dc483f14a86c504",
+  "amountSat": 400
+}

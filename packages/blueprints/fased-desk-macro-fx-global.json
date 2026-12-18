@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-macro-fx-global",
+  "name": "Global Macro & FX Command",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "6618bb265167f7e98dbb33c8d44d139fb039285a9471b44aa6a518c57039331f9d058aa66ffc4a4197e29aa609b0171f781a06377305566024007d8cc7146c0a",
+  "description": "Cross-asset macro cockpit tracking indices, Gold, Oil, BTC, and central bank calendar events.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"macro\",\"symbol\":\"xyz:SP500\",\"rule\":\"Global Macro & FX Command: Cross-asset macro cockpit tracking indices, Gold, Oil, BTC, and central bank calendar events.\",\"preset\":\"macro_fx_global\",\"panes\":[\"chart_sp500_4h\",\"chart_btc_4h\",\"central_bank_calendar\",\"macro_news_wire\",\"cross_asset_watchlist\"]}",
+  "signatureHex": "df45b171398d993ce92a7a7574f95248129b02aae4cc02f9d904181ed9397fa4c210fdd25d81b831fa7b575b04b269b1171cead668c4690399faba03caf4a303",
+  "amountSat": 250
+}

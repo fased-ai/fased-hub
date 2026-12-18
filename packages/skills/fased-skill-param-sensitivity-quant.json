@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-param-sensitivity-quant",
+  "name": "Strategy Parameter Sensitivity Quant",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9d9f35f4bb1652821bdb3b448b50a96b5e9f54c22e15b100e8bda80aee31e26dbd651d15e40e9a3ff82cbe3c7be4885b187d529812dccf15d6370d30c4cfc708",
+  "description": "Designs clean parameter sweeps and regime filters without data-mining illusions.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "# Strategy Parameter Sensitivity Quant\n\nDesigns clean parameter sweeps and regime filters without data-mining illusions.\n\n1. Keep free parameters minimal (ideally 2-4 economically meaningful inputs).\n2. Prefer wide stability plateaus over isolated peak Sharpe spikes.\n3. Split data chronologically into in-sample build and untouched out-of-sample validation.\n4. Check performance separately across Bull, Bear, and Sideways volatility regimes.\n5. Recommend conservative midpoint defaults rather than backtest maxima.\n",
+  "signatureHex": "1f2837b61dd8dcdbe5b7ca78a89444a99f4885cc346911e348c2d086772677f56ebb1729cab921e9df54f5a07af2e9cb193e92285639ca1ca6a91e7ac385320d",
+  "amountSat": 200
+}

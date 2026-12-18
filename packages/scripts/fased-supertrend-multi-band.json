@@ -1,0 +1,16 @@
+{
+  "id": "fased-supertrend-multi-band",
+  "name": "Dual SuperTrend Confluence",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8abafedf17f333fa6c6a59d3cfcd3a5cffdb5a308da90ec358e0b733ee49305fc71257b79cfb9003cc56d627c977ec4f75fb718fc461158c7fcea4c67f98fe09",
+  "description": "Requires both fast (10, 2.0) and slow (14, 3.5) SuperTrend flips to agree before firing.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const stFast = supertrend(10, 2.0);\nconst stSlow = supertrend(14, 3.5);\nconst upBoth = close > stFast && close > stSlow;\nconst dnBoth = close < stFast && close < stSlow;\nconst bull = upBoth && !shift(upBoth, 1);\nconst bear = dnBoth && !shift(dnBoth, 1);\nplot(\"ST Fast\", stFast, \"accent\", \"overlay\");\nplot(\"ST Slow\", stSlow, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "c15c2ebc57f6c03b64ec07a672eec3aae6f7c9bb4ffb86eef908bf1be28a3e3c6beac17b9e78b144d8f0ff0ff04f526078f2b7bd7128408562a9cd40fafb5a05",
+  "amountSat": 400
+}

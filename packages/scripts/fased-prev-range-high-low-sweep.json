@@ -1,0 +1,16 @@
+{
+  "id": "fased-prev-range-high-low-sweep",
+  "name": "Prior Session High/Low Break",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "6a6331f072dcfdfa26bc616b38575451665cc138aaa5526a5b6a0df91ae0da4c3938397170424499c0a37369ead82d2533242d11cc809f557dfd2e2f4a8d090b",
+  "description": "Trades directional continuation when price breaks cleanly past prior 24-bar session extremes.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 24), 1);\nconst lo = shift(lowest(low, 24), 1);\nconst bull = crossover(close, hi) && close > vwap();\nconst bear = crossunder(close, lo) && close < vwap();\nplot(\"Prior High\", hi, \"accent\", \"overlay\");\nplot(\"Prior Low\", lo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "4ca1af91d9b14372f812c3ab8a81bef0a8102feb92f49b323769b9e128ec48dc0589a64ea633a784cc0791a8b684c1fc76d3dd474f35c66e72e18ba4a11b7b00",
+  "amountSat": 400
+}

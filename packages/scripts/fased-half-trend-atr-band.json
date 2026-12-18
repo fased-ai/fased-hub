@@ -1,0 +1,16 @@
+{
+  "id": "fased-half-trend-atr-band",
+  "name": "HalfTrend ATR Reversal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fa4c5c6843a6c17aef890692ed25c7d818991a03e268f59af5dce53d114a98f35b90529dfb5e2b5d76def08e8b49e185f36d0dd53eb034d176eb286450cb990f",
+  "description": "Short-window high/low midpoint with ATR deviation channel for clean swing flip signals.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const amp = input(\"amplitude\", 6, 2, 20, 1);\nconst mult = input(\"atrMult\", 2.0, 0.8, 4.0, 0.1);\nconst mid = (highest(high, amp) + lowest(low, amp)) / 2;\nconst a = atr(14) * mult;\nconst bull = crossover(close, mid + a * 0.25);\nconst bear = crossunder(close, mid - a * 0.25);\nplot(\"HalfTrend Mid\", mid, \"accent\", \"overlay\");\nplot(\"Upper Band\", mid + a, \"muted\", \"overlay\");\nplot(\"Lower Band\", mid - a, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e01118c1ee97cf7725b538fc47f0ec917e610d32f69a8760f56c208e1273c938ff91f63ddb867d62fd096c652cb0c0a1d8ef263db75c7e9709b25882f1124801",
+  "amountSat": 400
+}

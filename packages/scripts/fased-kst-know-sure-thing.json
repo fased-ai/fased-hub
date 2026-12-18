@@ -1,0 +1,16 @@
+{
+  "id": "fased-kst-know-sure-thing",
+  "name": "Pring KST Multi-Cycle",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "3fe70792b3fd0d14e177e7f766748a5006c076640d5e8e079e6853e8522993403ad7cf1ee0922ab661f49ce17e81d0621eb7b279e5e9ac4e74b0d5437a6b560d",
+  "description": "Weighted sum of four smoothed ROC horizons capturing synchronized market cycles.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const r1 = sma(nz(roc(close, 10), 0), 10);\nconst r2 = sma(nz(roc(close, 15), 0), 10);\nconst r3 = sma(nz(roc(close, 20), 0), 10);\nconst r4 = sma(nz(roc(close, 30), 0), 15);\nconst kst = r1 + 2 * r2 + 3 * r3 + 4 * r4;\nconst sig = sma(kst, 9);\nconst bull = crossover(kst, sig);\nconst bear = crossunder(kst, sig);\nplot(\"KST\", kst, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "d3219b4e29ea5db00acb1dad6182bca768beeb97244e0929739f9a0e1fb02eeca0cc5aef99966159875227933ae712afb6cb98a6b827f88719c12e2cf7d6a804",
+  "amountSat": 400
+}

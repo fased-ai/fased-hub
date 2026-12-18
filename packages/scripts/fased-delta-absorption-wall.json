@@ -1,0 +1,16 @@
+{
+  "id": "fased-delta-absorption-wall",
+  "name": "Limit Wall Delta Absorption",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2942e32521ca95dcd88ff642be754038820f48fa8eefeca55a0a289ffc764ecff9d23bdfcbea5e5a221c87473fe1aa32e0f182a1d2a3437599d5e74dbcd1dd0a",
+  "description": "Detects heavy aggressive delta failing to move price (tiny candle body) signaling passive limit walls.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const rvol = volumeRatio(20);\nconst bodyPct = abs(close - open) / max(high - low, 0.0001);\nconst bullWall = rvol >= 1.8 && bodyPct < 0.3 && delta < 0 && close >= hl2;\nconst bearWall = rvol >= 1.8 && bodyPct < 0.3 && delta > 0 && close <= hl2;\nplot(\"RVOL\", rvol, \"accent\", \"subpane\");\nsignal(\"long\", bullWall);\nsignal(\"short\", bearWall);\n",
+  "signatureHex": "410c200f8829c6d7014ddadaa827233c6043c6a4ecdbbef98b8f30d0b80d83d60f9e352f6f9ac115366ef915367b8624e2ae3f8103bfe02e0c9e757f6dadd20d",
+  "amountSat": 400
+}

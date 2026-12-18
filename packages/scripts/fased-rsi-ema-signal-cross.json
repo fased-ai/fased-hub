@@ -1,0 +1,16 @@
+{
+  "id": "fased-rsi-ema-signal-cross",
+  "name": "Smoothed RSI vs Signal EMA",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2b54a4f1075303bfe8198b4530fd5830e7cf0493b3e766521bce03bba81ea5278098dc41cf4ade37d71883d0955af97373152b858ea16756efb9582913132700",
+  "description": "Trades RSI crossing its own 9-period EMA inside trend-aligned zones.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const r = rsi(close, 14);\nconst sig = ema(r, 9);\nconst bull = crossover(r, sig) && r < 60 && close > ema(close, 50);\nconst bear = crossunder(r, sig) && r > 40 && close < ema(close, 50);\nplot(\"RSI\", r, \"accent\", \"subpane\");\nplot(\"RSI EMA\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "a6aecbb200190cacf7c5e088f161a599e4566195aac6b866901b6c4e2de15d2f8931423928c353b8337764695b0690a44adb885db27e66da751c6ebaa0ef4907",
+  "amountSat": 400
+}

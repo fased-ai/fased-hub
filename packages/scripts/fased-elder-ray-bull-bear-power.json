@@ -1,0 +1,16 @@
+{
+  "id": "fased-elder-ray-bull-bear-power",
+  "name": "Elder-Ray Bull & Bear Power",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "414d417323153884a290bc9929a5804c85108919d1b68b128b56f980f9d84e2832880f131746af94ac94d1b934c4bfb0b8e866fc05cd009861328e6dd469a904",
+  "description": "Measures buyer reach above EMA-13 and seller reach below EMA-13 for trend pullback timing.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const e13 = ema(close, 13);\nconst bullPwr = high - e13;\nconst bearPwr = low - e13;\nconst bull = rising(e13, 2) && bearPwr < 0 && rising(bearPwr, 1);\nconst bear = falling(e13, 2) && bullPwr > 0 && falling(bullPwr, 1);\nplot(\"Bull Power\", bullPwr, \"accent\", \"subpane\");\nplot(\"Bear Power\", bearPwr, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "cb9f87bf17b83d8ee1efd40adedf460a97cff3471386e44e36bd380288033cdecec06c7023fdf0d781282ed4e1f579b8ccfc6ba89702f6c073391cf21d46420d",
+  "amountSat": 400
+}

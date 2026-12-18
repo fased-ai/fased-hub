@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-token-unlock-tracker",
+  "name": "Crypto Token Unlock & Emissions Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1f2a1b133cc7082c643b82ef78a21e639d1a5d989d8d2c07714b282640d1c8a3bcb720fa14593cda2f1f6a5d2aa4382e9ec8402c77e1ae75d30bba4b4b31070b",
+  "description": "Evaluates cliff unlocks, investor vesting schedules, and float dilution impacts.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "# Crypto Token Unlock & Emissions Analyst\n\nEvaluates cliff unlocks, investor vesting schedules, and float dilution impacts.\n\n1. Measure unlock size strictly as a percentage of circulating float and daily ADV.\n2. Distinguish team/VC cliff unlocks (high sell pressure) from ecosystem/staking emissions.\n3. Track typical pre-unlock front-running dips (7-14 days prior) vs post-unlock relief rallies.\n4. Flag perpetual short-crowding where negative funding creates post-unlock short squeezes.\n5. Set calendar reminders inside Tasks/Notifications ahead of major cliffs.\n",
+  "signatureHex": "faae96c6a5b3285554c7610121de4e8315586d79f824915fcf5a4936efb7ce7aafcbdd18b53913a4de43b6e5b82d40b270fcbaaa9260b8824b589fa536e8cc08",
+  "amountSat": 200
+}

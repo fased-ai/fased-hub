@@ -1,0 +1,16 @@
+{
+  "id": "fased-keltner-ema-trend-rider",
+  "name": "Keltner Midline Trend Pullback",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e8e366c047be44ba8f1ac0a131803ab5312dcd669eaf35f0d2d1059c24477a724daa32db4781d00b28fa1f9675082d8001e2118c2f6c21d9f1d53abc9bb12e0f",
+  "description": "Buys pullbacks to Keltner midline after a clean breakout beyond the upper channel.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const mid = ema(close, 20);\nconst ku = keltnerUpper(20, 1.8);\nconst kl = keltnerLower(20, 1.8);\nconst recentUp = barsSince(close > ku) <= 8;\nconst recentDn = barsSince(close < kl) <= 8;\nconst bull = recentUp && low <= mid && close > mid;\nconst bear = recentDn && high >= mid && close < mid;\nplot(\"Keltner Mid\", mid, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "fc2e309217795d8c76aa52f5538dd35e53cde613c2ec793c8172cc586c4df8b0a9ebc523e7e59ff907bceeca507a87c11edd2b2d5bb6fb6c3b98757cc0211a0f",
+  "amountSat": 400
+}

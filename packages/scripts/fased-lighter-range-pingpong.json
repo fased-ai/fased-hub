@@ -1,0 +1,16 @@
+{
+  "id": "fased-lighter-range-pingpong",
+  "name": "Lighter Zero-Fee Range Ping-Pong",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0cda476e982aa2b4b30df60822eb82b12a64549ad68c7becea789e98f195eddd5be015174ddcd309d8a52ba8a005213b77fdd4c3d25a3d1f60ed2299283cee0f",
+  "description": "Symmetric short-window mean reversion harvesting bid/ask bounces inside quiet sessions.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const up = bbUpper(close, 14, 1.5);\nconst lo = bbLower(close, 14, 1.5);\nconst bull = close < lo && rsi(close, 7) < 30;\nconst bear = close > up && rsi(close, 7) > 70;\nplot(\"Upper\", up, \"warn\", \"overlay\");\nplot(\"Lower\", lo, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "38c2123a933e6086c8f7509d7f9ccf7bee041a26df9e0240402fe3211bdf6ad18c989903e417157509e6e08de706f74cec0db65a7df5b150c3434c382c326b0d",
+  "amountSat": 400
+}

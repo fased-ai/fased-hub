@@ -1,0 +1,16 @@
+{
+  "id": "fased-indices-overnight-drift",
+  "name": "Index Equilibrium Accumulation Drift",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e6ff8d536363d0ca27aa7f1fca0f536dfe25337dbe9fef0edd29f1f09bfff531018e437c17ba80dba03e9fc64621b2e49cb659a6beb22c17428498a7a20cf103",
+  "description": "Systematic trend-aligned accumulation entering pullbacks near 10-bar midline in bull indices.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const e100 = sma(close, 100);\nconst mid10 = (highest(high, 10) + lowest(low, 10)) / 2;\nconst bull = close > e100 && low <= mid10 && close > mid10;\nconst ex = crossunder(close, e100);\nplot(\"SMA 100\", e100, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "49ce884684ce61c4b15ed08ceafa1c081efb27de7c734632196daa68ac0980ecf50c3f20406fdeef54d3f83124e2f78e023932551536763cf1ed290860a5e00a",
+  "amountSat": 400
+}

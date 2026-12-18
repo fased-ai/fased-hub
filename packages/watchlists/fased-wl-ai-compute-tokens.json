@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-ai-compute-tokens",
+  "name": "AI & Decentralized Compute Tokens",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "70fc5e4fbd153174b37ee7a95cab0253cedddf87cd4dd1849488451939e4f97ed972e5619121e75a9f86382be009ce4de8a2f053d1f8fb702db30679f562a408",
+  "description": "Leading crypto AI, GPU compute, and agent infrastructure tokens.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"binance\"],\"symbols\":[\"TAO\",\"RENDER\",\"FET\",\"NEAR\",\"VIRTUAL\",\"AI16Z\",\"WLD\",\"AKT\"]}",
+  "signatureHex": "e6ea5bb8cbbf286ab84094763176a55e1c8e538f3542b5c0583231bc5c641a3dfe8569b55b83f7aa5e107383986a5faabd6f8399e7fc97035b616edcd52e4707",
+  "amountSat": 100
+}

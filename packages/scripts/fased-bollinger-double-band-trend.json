@@ -1,0 +1,16 @@
+{
+  "id": "fased-bollinger-double-band-trend",
+  "name": "Double Bollinger Band Walk",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "082b300521a5ca6ca14bfc9e5b55827aea56f7f82a625712dd18098d30623172a0d251b7e38711ec2982edf5cccbd2b22cc68da8f3b234c2378fb3c000b9e502",
+  "description": "Kathy Lien 1-sigma and 2-sigma Bollinger zones signaling persistent trend continuation.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const up1 = bbUpper(close, 20, 1.0);\nconst lo1 = bbLower(close, 20, 1.0);\nconst bull = close > up1 && shift(close, 1) > shift(up1, 1) && shift(close, 2) <= shift(up1, 2);\nconst bear = close < lo1 && shift(close, 1) < shift(lo1, 1) && shift(close, 2) >= shift(lo1, 2);\nplot(\"BB +1s\", up1, \"accent\", \"overlay\");\nplot(\"BB -1s\", lo1, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "b0685584e5362719ddfb9de31f1bc1384bd305c5c7459685db1475ea79e21a160d32f8287d652f60300888718fefe10900d0c990e3244474121161920e8c4e0e",
+  "amountSat": 400
+}

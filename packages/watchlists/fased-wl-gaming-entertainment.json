@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-gaming-entertainment",
+  "name": "Web3 Gaming & Consumer",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b86645a7a953dffced8dfdeeab00ce23b2a40e1a3d561466e15b6f3f364a4a5af803468ff42d9472fd044fbc0250f103d36e2b1e8f5d4129f77e0bd8eafcab0b",
+  "description": "Liquid consumer, gaming, and metaverse tokens.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"binance\"],\"symbols\":[\"IMX\",\"BEAM\",\"GALA\",\"AXS\",\"SAND\",\"PRIME\",\"SUPER\"]}",
+  "signatureHex": "3cc28a25fe759d18d1cf56209673d9d1aef2aeab0f631267620a2884b1ff62aa11a0c339838215f1c6d8fbac0e84989472341c473251c6886ec14740eff7c006",
+  "amountSat": 100
+}

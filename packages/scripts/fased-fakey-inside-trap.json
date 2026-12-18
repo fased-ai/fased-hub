@@ -1,0 +1,16 @@
+{
+  "id": "fased-fakey-inside-trap",
+  "name": "Fakey False-Break Trap",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "162458eb87a6a1abf6fa6224f2799827bf43357344168dbdd17349d8bb5d741a938445ac0c7f2f3a19f32452edd9eff9930f4b53f2953f0807d12c92c1ac2508",
+  "description": "Nial Fuller Fakey pattern catching false breaks of an inside bar snapping opposite.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const wasIn = shift(high, 1) < shift(high, 2) && shift(low, 1) > shift(low, 2);\nconst bull = wasIn && low < shift(low, 1) && close > shift(high, 1);\nconst bear = wasIn && high > shift(high, 1) && close < shift(low, 1);\nplot(\"EMA 21\", ema(close, 21), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "077bd6a76a5c589fb8575d6bc9b4448f75d84296049a4f7b749e4c34668492010144a65e6160d71d6b7b7689b2aad2fe9dba68c3c2ce3348879e3ab3a785ff0d",
+  "amountSat": 400
+}

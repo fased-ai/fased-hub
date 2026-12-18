@@ -1,0 +1,16 @@
+{
+  "id": "fased-buy-pressure-thrust",
+  "name": "Buy-Volume Share Thrust",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "46d43a3b198f6f0164745cd1f6253d0ebd776b8c054a0c02bd47b7797579a2dec6abf072844c075a7b511d81e816b56e147810fa264ad3806f14dbbce648f60d",
+  "description": "Tracks smoothed buyVolume / total volume share surging past institutional accumulation thresholds.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const buyShare = ema(buyVolume / max(volume, 0.0001), 5);\nconst bull = crossover(buyShare, 0.62) && volumeRatio(20) > 1.1;\nconst bear = crossunder(buyShare, 0.38) && volumeRatio(20) > 1.1;\nplot(\"Buy Share\", buyShare, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0cc98bf70ecba8e34b74ecd7b697e61a5ca71693777a985011879ea6082bef1a53a8a1560c4321c85a486b0a036b7293155f104d12a5cc1eab93666a61c7fa0f",
+  "amountSat": 400
+}

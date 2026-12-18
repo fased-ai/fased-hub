@@ -1,0 +1,16 @@
+{
+  "id": "fased-vwap-trend-pullback",
+  "name": "VWAP Trend Pullback + Delta",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "12bb1c39297618f155c0234ff592377e32f8fe509c211f542d7ce30d26d298ad34e8850007c74c36c4b3e22d30761ed1f05290150507535f9573bba891590205",
+  "description": "Enters VWAP retests strictly when aggressive orderflow delta aligns with trend direction.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const v = vwap();\nconst bull = rising(v, 3) && low <= v && close > v && delta > 0;\nconst bear = falling(v, 3) && high >= v && close < v && delta < 0;\nplot(\"VWAP\", v, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f29d9d6b6f6250b5f9b5eec7bfcaabfe5ef24f3d2d7d923b32af6636adf458ff8d15494d37967c1488e8b6193db58788ecf7d28f2b2f45bedc7440ba60b0730b",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-tax-ledger-reviewer",
+  "name": "Multi-Rail Tax & Accounting Reviewer",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1b28298824aa766d38366e2060b9aba95c46747cc11c6aca46ad1bc5607d04c8b968ae7645f533971715be7186b5ec2a41dd6ff55607130ce8a76cccc2873005",
+  "description": "Helps organize spot swaps, perp realized PnL, funding, staking, and mining records for tax prep.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "# Multi-Rail Tax & Accounting Reviewer\n\nHelps organize spot swaps, perp realized PnL, funding, staking, and mining records for tax prep.\n\n1. Reconcile fills across Hyperliquid, Lighter, Solana, and WEN mining claims cleanly.\n2. Separate capital gain/loss disposals from income events (staking rewards, mining claims).\n3. Compare FIFO, LIFO, and HIFO lot-relief implications transparently.\n4. Flag missing cost-basis transfers across self-owned wallets to avoid phantom gains.\n5. Remind the user to confirm final jurisdiction filings with a qualified tax professional.\n",
+  "signatureHex": "ccdb991ff76d2243c0f40749afb0bca539d32d922ddeecbbdd4378c0d3fd966e6bb2e50ed19a997ee909e5bc3c5eb11dda2f4ccd77f5ace206bf79b0b0c6d70a",
+  "amountSat": 200
+}

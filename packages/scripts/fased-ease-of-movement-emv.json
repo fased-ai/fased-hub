@@ -1,0 +1,16 @@
+{
+  "id": "fased-ease-of-movement-emv",
+  "name": "Arms Ease of Movement (EMV)",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "49bd6f34c2c439c777dfbbf49fabfc408e5394cb2bede76a6ef9f1a7c235ea8d63aaa6a9b9d88df8805ba531c8e8e2861d0e9fffeabe4b3da66b79ffb052380f",
+  "description": "Measures how easily price advances on relatively light opposing volume.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const dist = hl2 - nz(shift(hl2, 1), 0);\nconst box = max(volume / max(sma(volume, 20), 1), 0.01) / max(high - low, 0.0001);\nconst emv = sma(dist / max(box, 0.0001), 14);\nconst bull = crossover(emv, 0);\nconst bear = crossunder(emv, 0);\nplot(\"EMV\", emv, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "6d0c45b2ab48d1f0be613dcf652d83d1fadeb5d92e2d0f7f1f14a9d8d69efd823024527021cd83074a5feff5d0fb7965b573c95cc6b29c73b65032ef0413e404",
+  "amountSat": 400
+}

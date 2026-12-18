@@ -1,0 +1,16 @@
+{
+  "id": "fased-pin-bar-rejection-wick",
+  "name": "Pin Bar Extreme Rejection",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "5c487f8735f291c76cb5a0f09c02b6cd8fab0bbdf170dc54d71fd4bf22919938ccb63e5bffecb6be0fcf4d6e781e4b415bc5d6fee8cfbf20440bff8ad1c1db06",
+  "description": "Detects high-ratio rejection hammers and shooting stars at Bollinger outer extremes.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const rng = max(high - low, 0.0001);\nconst body = abs(close - open);\nconst loWick = min(open, close) - low;\nconst hiWick = high - max(open, close);\nconst bullPin = loWick / rng > 0.62 && body / rng < 0.28 && low <= bbLower(close, 20, 1.8);\nconst bearPin = hiWick / rng > 0.62 && body / rng < 0.28 && high >= bbUpper(close, 20, 1.8);\nplot(\"BB Up\", bbUpper(close, 20, 1.8), \"warn\", \"overlay\");\nplot(\"BB Lo\", bbLower(close, 20, 1.8), \"accent\", \"overlay\");\nsignal(\"long\", bullPin);\nsignal(\"short\", bearPin);\n",
+  "signatureHex": "72e72838be829f94b300d6b4d6a672730fbcee77d2bc8cae87e1ce4538a570c8d029ba4ac99d66a37e71a991d284383525baaf33636b4778f33deb7463843a03",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-memecoin-perp-majors",
+  "name": "Major Meme Perpetuals",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2cd92aa3392aa5f4efa997175edb095933ca8a788727dab64ff744a004e399e809b325404946010481f9768abe9e6c385bdd7ccaf425cd0cc6a6ce9b97cefc08",
+  "description": "Deepest-liquidity meme perpetuals for volatility and liquidation-cascade setups.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"lighter\"],\"symbols\":[\"DOGE\",\"PEPE\",\"WIF\",\"BONK\",\"SHIB\",\"FLOKI\",\"PENGU\"]}",
+  "signatureHex": "d6f30837f9b28a5fd1a90fb10f0690de2d89803149340545ef84774c31ee89892a82d23a1fc150afc1f14ae298ba4081fcf48ec07937757fafca7958f287f006",
+  "amountSat": 100
+}

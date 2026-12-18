@@ -1,0 +1,16 @@
+{
+  "id": "fased-macro-faber-10m-taa",
+  "name": "Faber Tactical Asset Allocation",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0116349b3400df6d1220563433ffd70b9756ab9591cb50c5514d857f7db8f7f1efa6d4db0cb5eba85c49586df36d0393bb690d33523371f4555a26cbff534404",
+  "description": "Meb Faber classic 10-month (200-bar) trend rule separating risk-on holdings from cash.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const s200 = sma(close, 200);\nplot(\"TAA 200\", s200, \"accent\", \"overlay\");\nsignal(\"long\", crossover(close, s200));\nsignal(\"exit\", crossunder(close, s200));\n",
+  "signatureHex": "037b414f11b6e290e91c7a784e3ed8f0a46609c60f9b6fa2d597849b48e99837e2fada98c202bac92fbfaa9c799b9191815f570af6e5851458522d5e6cc1a80d",
+  "amountSat": 400
+}

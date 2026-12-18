@@ -1,0 +1,16 @@
+{
+  "id": "fased-engulfing-volume-filter",
+  "name": "Volume-Backed Engulfing Pattern",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "410ee793b063e880efd12a6fc4fdf9e4c101af0f295da53222c1256b36288fd4299c705384e94852bb145fd3bd19d3ab3c635be41faf2e2ea5854e0c21da6d0e",
+  "description": "Bullish and bearish engulfing candles filtered by above-average relative volume.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const bullEng = shift(close, 1) < shift(open, 1) && close > open && close > shift(open, 1) && open <= shift(close, 1);\nconst bearEng = shift(close, 1) > shift(open, 1) && close < open && close < shift(open, 1) && open >= shift(close, 1);\nconst rvol = volumeRatio(20);\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", bullEng && rvol >= 1.2);\nsignal(\"short\", bearEng && rvol >= 1.2);\n",
+  "signatureHex": "5315e7b844575734998ce57e3d99a268f38ccd4754639dd726b8b73bd3a7de413da6682be29b188c506bc7f525334a6eb1194f720787c850637f005c5d17480f",
+  "amountSat": 400
+}

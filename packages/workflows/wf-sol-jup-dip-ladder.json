@@ -1,0 +1,16 @@
+{
+  "id": "wf-sol-jup-dip-ladder",
+  "name": "Solana JUP Uptrend Dip Snipe",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "66033ec2d6a8f67390e90b74396ba2f5c557cd7b31f30e724705ff53099dce998f73bb46e68b7d55efb3905d59f3e6df4eed5854eec83f31b33590c64327260e",
+  "description": "Snipes oversold RSI(6) JUP dips inside positive trend regimes via Jupiter.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Solana JUP Uptrend Dip Snipe\",\"goalDomain\":\"trading\",\"goalObjective\":\"Snipes oversold RSI(6) JUP dips inside positive trend regimes via Jupiter.\",\"scheduleKind\":\"interval\",\"intervalSec\":900,\"execMode\":\"hybrid\",\"venue\":\"solana\",\"symbol\":\"JUP\",\"scheduleSpec\":{\"intervalSec\":900},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"15m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":900}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"JUP 1h Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"JUP\",\"interval\":\"1h\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Signal (solana-dex-dip-snipe)\",\"x\":480,\"y\":80,\"config\":{\"scriptId\":\"fased-solana-dex-dip-snipe\"}},{\"id\":\"n_gov\",\"kind\":\"ai_governor\",\"subtype\":\"llm_eval\",\"label\":\"Risk & Volatility Check\",\"x\":700,\"y\":80,\"config\":{\"policy\":\"Risk & Volatility Check\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"dca_buy\",\"label\":\"Jupiter Dip Entry\",\"x\":920,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"JUP\",\"orderType\":\"alo\",\"maxNotionalUsd\":300}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":1140,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_cond\",\"target\":\"n_gov\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_gov\",\"target\":\"n_act\",\"condition\":\"on_success\"},{\"id\":\"e5\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"solana\"],\"feeds\":[\"market_candle\"],\"scripts\":[\"fased-solana-dex-dip-snipe\"],\"ai\":\"optional\"},\"capabilities\":{\"usesAi\":true,\"deterministicOnly\":false,\"venues\":[\"solana\"],\"subtypes\":[\"dca_buy\",\"fasedscript\",\"interval\",\"llm_eval\",\"market_candle\",\"reflect_4gate\"],\"nodeCount\":6,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "730fd9305159e99b26b5f781f3a97fc7243d6a2a8c87b28f99b116ae2d970f9dadf0c50cc892346838f899cabb849ecf64725c47e569e09ba8e9f1e1d5f97909",
+  "amountSat": 550
+}

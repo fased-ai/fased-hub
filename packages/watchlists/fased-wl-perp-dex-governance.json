@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-perp-dex-governance",
+  "name": "Perpetual DEX & Trading Protocols",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e2c3fc19f47d4bcbd44ee08516ccf0ab2c980ce0aa165f2c411bb1de70ffcc62f00664148b99d5e60058f4d5c90157bb94d9b407dea4b39403f9a38e6fc3ae0a",
+  "description": "On-chain derivatives exchanges and trading infrastructure tokens.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"solana\"],\"symbols\":[\"HYPE\",\"DYDX\",\"GMX\",\"DRIFT\",\"JUP\",\"SNX\",\"AERO\"]}",
+  "signatureHex": "c7ffe60ad58b1829752f1c296b01a55de4f33703b307eea8b09c0bb09a55c2ccffbc98eec2c9584cb1b2a726fa6af629405cbcb7d3c12ed0bf0103201af6ca03",
+  "amountSat": 100
+}

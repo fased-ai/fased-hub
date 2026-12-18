@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-dead-cat-fade",
+  "name": "Weak Relief Rally Short Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "bfdde6fd150af846166e2478a46564301ed867b277516358c5b61f104ab6e897884d033f487870709f14b90b0b8802585a274b6cfff176af4db153939fd1840a",
+  "description": "Shorts failed bear-market relief bounces rejecting at the falling 20 EMA.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const e20 = ema(close, 20);\nconst e50 = ema(close, 50);\nconst bear = e20 < e50 && high >= e20 && close < e20 && close < open;\nconst ex = crossover(close, e20);\nplot(\"EMA 20\", e20, \"warn\", \"overlay\");\nplot(\"EMA 50\", e50, \"muted\", \"overlay\");\nsignal(\"short\", bear);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "e06df565502c95924e5507262c20151e85f17d4e486329d774268b04579b89fe6bbbd1f96648b20d93892fad1e5789c7f5ec12516deb73155b08ef61e2122f00",
+  "amountSat": 400
+}

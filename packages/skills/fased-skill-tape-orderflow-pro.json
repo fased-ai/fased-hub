@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-tape-orderflow-pro",
+  "name": "Intraday Tape & Delta Specialist",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "df4ee0ac1a0e6f8375276d94bdf0873450a71397eb32a8a60609d2991677cb20a31f754e566e3dc65ca783f7612338c5702bfd99acee230f3d2913a169a53809",
+  "description": "Real-time tape speed, absorption walls, and aggressive taker sweep interpretation.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "# Intraday Tape & Delta Specialist\n\nReal-time tape speed, absorption walls, and aggressive taker sweep interpretation.\n\n1. Separate passive limit absorption from genuine momentum ignition.\n2. Compare CVD slope against price highs/lows for exhaustion traps.\n3. Verify RVOL >= 1.5x before endorsing breakout continuation.\n4. Flag thin off-hours orderbooks where small market orders cause artificial slippage.\n5. Anchor invalidation strictly beyond the absorption cluster.\n",
+  "signatureHex": "944aeb8a54e0b838c7554b50e1442d85ac15cef748004edb8042713e22304c3370590bdb327a4aa4626a679f168b5b6d2fffcabd798eeb7dcbfa78839586640e",
+  "amountSat": 200
+}

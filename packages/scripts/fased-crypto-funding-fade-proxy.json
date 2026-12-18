@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-funding-fade-proxy",
+  "name": "Perp Overextension Funding Fade",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e8ccee34d6f8f74c7b7e9e537280c0e756fd6da812d4b7ffe16b57b830786ede44545a13dc8b6e4712be96bcf7cad6295506afda5d9db2ebece297110f779209",
+  "description": "Fades crowded multi-sigma perpetual extensions when momentum rolls over.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const z = zscore(close, 30);\nconst r = rsi(close, 14);\nconst bull = z <= -2.1 && rising(r, 1) && delta > 0;\nconst bear = z >= 2.1 && falling(r, 1) && delta < 0;\nplot(\"Perp Z-Score\", z, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "a8d44df9cb48e7b47f4062be48aa1d2442460e449295475617db74df8b9cca1170896eaa7f34e632c46cb3b3ed9af1282e6f81eab6275e16db6dcd07d1dbbe0c",
+  "amountSat": 400
+}

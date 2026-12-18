@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-gold-metals-strategist",
+  "name": "Gold, Silver & Metals Strategist",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "719e4f187f5f77006bb1f7d35eef2857ba482839d764b368caea3d645141f4367dcb2264daad81e9a4580fbcd99287a1d4896fa32cde4644d588900b3f6d5200",
+  "description": "Analyzes precious and industrial metals via real yields, USD trend, central bank demand, and Gold/Silver ratio.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "# Gold, Silver & Metals Strategist\n\nAnalyzes precious and industrial metals via real yields, USD trend, central bank demand, and Gold/Silver ratio.\n\n1. Assess real yield direction, USD momentum, and geopolitical safe-haven flows.\n2. Track Gold/Silver ratio extremes to spot Silver catch-up or exhaustion.\n3. Compare Copper cycle trend as a barometer for global manufacturing growth.\n4. Respect London fix and NY COMEX open liquidity windows for cleaner fills.\n5. Flag thin weekend HIP-3 commodity books and avoid over-leveraging Friday closes.\n",
+  "signatureHex": "c87caf5bb1e7186a379d0a890ea4b87ece4f89dce82206076bb4edf09c68ed2f7408a4605743656c1c7241938d7dd3b2b7d7995f372a528639755fc84b2bba0d",
+  "amountSat": 200
+}

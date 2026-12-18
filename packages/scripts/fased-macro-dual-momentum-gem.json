@@ -1,0 +1,16 @@
+{
+  "id": "fased-macro-dual-momentum-gem",
+  "name": "Antonacci Dual Momentum Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c5b789d65c34806be1e0257abf3ede03551093fbabd330d556e2e9d8283519aa98bf8fc17a83d6b756b877fb01c2f137762650a9f7918b7c67548a1c2c2a5109",
+  "description": "Requires both absolute positive return and strong medium-term trend before deploying capital.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const absMom = nz(roc(close, 60), 0);\nconst relMom = nz(roc(close, 20), 0);\nconst bull = absMom > 0 && crossover(relMom, 0);\nconst ex = absMom < 0;\nplot(\"Abs Mom 60\", absMom, \"accent\", \"subpane\");\nplot(\"Rel Mom 20\", relMom, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "8827e942d214e691c3aef16617dcf0176bf6099676861c7e0714fdc50cf733f6cc10a55e413228835b2c07783f3b0529d85bca691cfbc715b47c9ccfa56af303",
+  "amountSat": 400
+}

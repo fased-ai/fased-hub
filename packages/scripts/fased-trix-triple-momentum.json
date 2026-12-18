@@ -1,0 +1,16 @@
+{
+  "id": "fased-trix-triple-momentum",
+  "name": "TRIX Triple-Smoothed ROC",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f0a0f8bf4a3f9e7e4ad7e54a859b7c034b88dfc8fabef480f6838ae0331e1e4d577c89b6d7e09edb5f183409ff61d11036bc5b9a3437bc34ef8beb38c7190a09",
+  "description": "Rate-of-change of triple-smoothed EMA filtering out insignificant market cycles.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 15, 5, 40, 1);\nconst e3 = ema(ema(ema(close, len), len), len);\nconst trix = 100 * (e3 - shift(e3, 1)) / max(shift(e3, 1), 0.0001);\nconst sig = ema(trix, 9);\nconst bull = crossover(trix, sig);\nconst bear = crossunder(trix, sig);\nplot(\"TRIX\", trix, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "bc2435b362c7f1518badd8118b0f5dff5044683dece18ea88fdc6cd4a7e4067acdf62d47d256dc235003c504bab04ef11c0d19412aa35c6be87054451783ee07",
+  "amountSat": 400
+}

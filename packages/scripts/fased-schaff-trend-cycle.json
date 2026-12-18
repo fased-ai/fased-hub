@@ -1,0 +1,16 @@
+{
+  "id": "fased-schaff-trend-cycle",
+  "name": "Schaff Trend Cycle (STC)",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "769a0d2ed7e343a3981a15785bf2df1277b5368269bcebe83e04b5414cd2585eb285f8185e93445465ce3df260f1581bc32d2763979137e1dee45c4067ee0b02",
+  "description": "Stochastic normalization of MACD line to detect cycle turns faster than standard MACD.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const m = macdLine(close, 23, 50);\nconst lo = lowest(m, 10);\nconst hi = highest(m, 10);\nconst stc = ema(100 * (m - lo) / max(hi - lo, 0.0001), 3);\nconst bull = crossover(stc, 25);\nconst bear = crossunder(stc, 75);\nplot(\"STC\", stc, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "7ee9858bbd45197e62493a84aef9bebde8db533a2d5df5aa82efcc40c85ecbfd859f795ba745d66fca7e949e9bac9c3484c03d4e5e36ceed6266bd0d86e68f06",
+  "amountSat": 400
+}

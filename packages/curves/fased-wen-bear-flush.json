@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-bear-flush",
+  "name": "WEN Bear Flush Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7db28bcb65a9efab6d1d8d15ad61d451b6e8b0b4d6f02f56021cda74237c0a71f30c95c359acede98862d0e006a43a46166d74054f45f901da2bc61a7aee160e",
+  "description": "Aggressive 30/35/25/10/0 downside flush weighting for sharp liquidation breakdown sessions.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Bear Flush Curve\",\"preset\":\"bear-flush\",\"weights\":[30,35,25,10,0]}",
+  "signatureHex": "3d2677aa8498f39734c9321790e6cc70dd69352d4855a62b616766b85755dd8064a4df8f370bc3adcf4d0cad74ee2b8f2f2b7c5e414af93f03432a424386c10e",
+  "amountSat": 300
+}

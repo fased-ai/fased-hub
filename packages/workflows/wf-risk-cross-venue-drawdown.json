@@ -1,0 +1,16 @@
+{
+  "id": "wf-risk-cross-venue-drawdown",
+  "name": "Cross-Venue Drawdown Breaker",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f816547c87986120df8938fe4e5d9f50c2e2449103edcc4180261a948e9c8d2dc4d254c9674347f21f9d817ed004abd7dfe49efd85694651e1a16e78a4dd750f",
+  "description": "Halts automated entries across Hyperliquid, Lighter, and Solana when daily equity drawdown exceeds 3%.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Cross-Venue Drawdown Breaker\",\"goalDomain\":\"risk\",\"goalObjective\":\"Halts automated entries across Hyperliquid, Lighter, and Solana when daily equity drawdown exceeds 3%.\",\"scheduleKind\":\"interval\",\"intervalSec\":300,\"execMode\":\"standalone\",\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"scheduleSpec\":{\"intervalSec\":300},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"5m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":300}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"portfolio_exposure\",\"label\":\"BTC 5m Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"interval\":\"5m\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"threshold\",\"label\":\"Daily Loss > 3%\",\"x\":480,\"y\":80,\"config\":{\"rule\":\"Daily Loss > 3%\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"risk_action\",\"label\":\"Trigger Kill Switch\",\"x\":700,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"orderType\":\"alo\",\"maxNotionalUsd\":300}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":920,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e4\",\"source\":\"n_cond\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e5\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"hyperliquid\"],\"feeds\":[\"portfolio_exposure\"],\"scripts\":[],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"hyperliquid\"],\"subtypes\":[\"interval\",\"portfolio_exposure\",\"reflect_4gate\",\"risk_action\",\"threshold\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "d2d5409de2f8c9b9a87d5dc39b136f2691e8e730e5413b9d14d3897e4c8022024c9d785f9c2c7be0392a5c1f0b833af1b6e8386b85dd3d4a3b6e3bb7918fa604",
+  "amountSat": 550
+}

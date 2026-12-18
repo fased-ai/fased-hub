@@ -1,0 +1,16 @@
+{
+  "id": "fased-zl-ema-breakout",
+  "name": "Zero-Lag EMA Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "21510f0e57518771cd7d3da4033bda1635e783bc6540a1cc1d6a21a6e80fadf15ade697acea85dea5b32c1007a42cf104a9dd337a2cbe98e125c4c0806c56e05",
+  "description": "Lag-compensated EMA projection breaking above or below its signal envelope.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 20, 5, 80, 1);\nconst lag = input(\"lag\", 5, 1, 20, 1);\nconst proj = close + (close - nz(shift(close, lag), 0));\nconst zl = ema(proj, len);\nconst sig = ema(zl, 9);\nconst bull = crossover(zl, sig) && close > ema(close, 50);\nconst bear = crossunder(zl, sig) && close < ema(close, 50);\nplot(\"Zero-Lag EMA\", zl, \"accent\", \"overlay\");\nplot(\"Signal\", sig, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "d824db90adeb52f10fc297caf1e0cfcfdbab010894b65b707b8a47d21c6eb70d181e6c105096f09f6f06912a22119a734771c3d7c6ca710eb7a3f3c4a5e78606",
+  "amountSat": 400
+}

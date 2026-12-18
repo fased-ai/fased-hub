@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-pine-script-translator",
+  "name": "Pine Script & Python Strategy Translator",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "413aba81964803ec0ed6c28230e01544e73c427a9986a14385f138ed0d35ecb2ab81ac72e611ec788108919a392a86466097108ffcaf1d3c1712e6f5c3f56c01",
+  "description": "Converts TradingView Pine Script and Python strategy rules into clean causal Fased Strategy Scripts.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "# Pine Script & Python Strategy Translator\n\nConverts TradingView Pine Script and Python strategy rules into clean causal Fased Strategy Scripts.\n\n1. Map Pine indicators cleanly to native Fased builtins (ema, sma, rma, hma, supertrend, atr, rsi, adx, vwap, cvd, delta).\n2. Eliminate lookahead bias and repainting constructs (e.g., future security shifts).\n3. Convert Pine inputs into bounded `input(name, def, min, max, step)` declarations.\n4. Ensure `nz(series, scalar)` always uses finite scalar fallbacks.\n5. Output ready-to-compile code with clean `plot(...)` and `signal(...)` statements.\n",
+  "signatureHex": "5cea2e2fca02cc0ff7199143a6b535595de4ae5f6fbbf94a9b120592f77470ce0bec894936d0fa6b67d905ad465ffbe7d9924e971d0633040f1495a2d5ccef03",
+  "amountSat": 200
+}

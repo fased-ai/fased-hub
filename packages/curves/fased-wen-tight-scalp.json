@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-tight-scalp",
+  "name": "WEN Tight Range Scalp Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c51a4501399981136eb74d3e50ae7992fa5f3bf655018bbcdd0580cc3c5a9e8ec55c904317280e47af324e97d212e6a8ddf35659c8fa64521f8b4f1d70ef9e0b",
+  "description": "Focused 0/25/50/25/0 inner-three distribution eliminating outer tail drag in dead-flat hours.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Tight Range Scalp Curve\",\"preset\":\"tight-range\",\"weights\":[0,25,50,25,0]}",
+  "signatureHex": "e63d330f43051bab0ac85ce08131e4ef77dd50e974d0d34459830ed6def096ffeb8137b0b2e313fe8e132eacf70b5268c1b3c595dd84933f0414421865dc5f0a",
+  "amountSat": 300
+}

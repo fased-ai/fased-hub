@@ -1,0 +1,16 @@
+{
+  "id": "fased-mfi-volume-rsi-reversal",
+  "name": "Money Flow Index Volume Reversal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9a5af4e10ed1a1f815dbf2ec1e5bbb2c061b004d421e98d612cb5008acd256a4bf7a0b0b283d15d671c769269ad4dc0fcf6685dc76def281555913f1f8b69a0c",
+  "description": "Volume-weighted RSI catching exhausted buying (>82) and capitulation (<18).",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const m = mfi(14);\nconst bull = crossover(m, 20);\nconst bear = crossunder(m, 80);\nplot(\"MFI 14\", m, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "633fce6e97b32966e1e1d05680fb30435830dff8906565cb319ca82868b567f7ecb5e52f8ceaf44e200cef3e5dcbefd946cf2bc6223278f09ed1c6bee55b3f0f",
+  "amountSat": 400
+}

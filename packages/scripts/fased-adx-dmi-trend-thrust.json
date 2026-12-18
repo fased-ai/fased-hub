@@ -1,0 +1,16 @@
+{
+  "id": "fased-adx-dmi-trend-thrust",
+  "name": "ADX Trend Thrust",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "224a578a06d00163f6c8691ed015bd62cf69f091b7f2e9c9e05466089b0f01549c2f2a256c75c1e43a7c4172bc6e582de630d22af965bc544a722ef23332900e",
+  "description": "Strong ADX trend expansion paired with directional price breakout above or below 20-bar midpoint.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const adxLen = input(\"adxLen\", 14, 7, 30, 1);\nconst adxMin = input(\"adxMin\", 25, 15, 45, 1);\nconst a = adx(adxLen);\nconst mid = ema(close, 20);\nconst bull = a > adxMin && rising(a, 2) && close > mid && rising(mid, 2);\nconst bear = a > adxMin && rising(a, 2) && close < mid && falling(mid, 2);\nplot(\"ADX\", a, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "fc958efafed6c3cc268040140b073ccecd92482233d34b108b6d8cb0d1149a237379cdec45b3fc62551a154a605dd0dcb06297c921ef287758d6335a688ee003",
+  "amountSat": 400
+}

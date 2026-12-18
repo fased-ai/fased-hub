@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-growth-momentum-scout",
+  "name": "Stage-2 Growth & CANSLIM Scout",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "83c9d56c2728438698bf2926f348791209f0c7f8cff39727a9f5ebbac25aac51bcaa8f6f152fb499c51b4d129e2484fe1d7bc9fae7ff595375ae76cd53e98408",
+  "description": "Applies Minervini Stage-2, VCP tightening, and Pocket Pivot criteria to leading US equities.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "# Stage-2 Growth & CANSLIM Scout\n\nApplies Minervini Stage-2, VCP tightening, and Pocket Pivot criteria to leading US equities.\n\n1. Verify Stage-2 alignment (50 > 150 > 200 SMA) and relative strength near highs.\n2. Look for progressive volatility contraction (VCP) with drying volume on right side of base.\n3. Confirm institutional breakout sponsorship (RVOL >= 1.6x, strong closing range).\n4. Guard against late-stage climax runs extended >3 ATR above the 21 EMA.\n5. Enlist tight structural stops under the base pivot to maintain >=3:1 reward-to-risk.\n",
+  "signatureHex": "450ada41ccba5581f79d53c88421e2b628d7e1fa20259213b63e589678c11e3663c7cebb545135c1cab978667c3820493f00939b12d3e8a8d9654c74b31a2b0d",
+  "amountSat": 200
+}

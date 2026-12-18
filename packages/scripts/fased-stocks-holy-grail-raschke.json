@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-holy-grail-raschke",
+  "name": "Raschke Holy Grail Pullback",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d5ec60e38fe2a5fb63d205ccb2d007adfece151d4d3a6c03d6ba1534769a6a2b6aba679fea20536339d4e59e05571d1035a5810a4a28aabd9f9ec8c18126b808",
+  "description": "Linda Raschke high-probability pullback to 20 EMA whenever ADX(14) confirms strong trend (>28).",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const e20 = ema(close, 20);\nconst strong = adx(14) >= 28;\nconst bull = strong && rising(e20, 2) && low <= e20 && close > e20;\nconst bear = strong && falling(e20, 2) && high >= e20 && close < e20;\nplot(\"EMA 20\", e20, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "832ac1eaee13ab9f6a1feb3620f5684a94210b16104007ad8f2a7efaa5ac602a052e686a37efcc82ab8a3658512529a03aa035b0aa0bd998c91f6403a8f6e202",
+  "amountSat": 400
+}

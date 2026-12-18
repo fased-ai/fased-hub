@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-solana-high-beta-memes",
+  "name": "Solana High-Beta Community Tokens",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f89b003929c2953ce4fdf336257e51a0b1237ccf95d9d917eee2dda3161ee85bb388fc2b57f2bf8b828af0b15cba25dd3da7404df29447fbab08c87df3d45607",
+  "description": "High-RVOL liquid Solana community tokens for bounded momentum watch.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"solana\",\"hyperliquid\"],\"symbols\":[\"WIF\",\"BONK\",\"POPCAT\",\"PENGU\",\"FARTCOIN\",\"BOME\",\"MEW\"]}",
+  "signatureHex": "a6cc9fcfa8b11baddd5b225268ef673d84d38bb5d6558c1eb47d198c73c5b5b202fce382833f55cb911de385144b55c678b96dc11b42a61d010a964c9fdbe10a",
+  "amountSat": 100
+}

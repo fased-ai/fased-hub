@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-perp-grid-bounds",
+  "name": "Adaptive Perp Grid Bounds",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "253a3c9a31238c1ecf025a66ae6c94b4e95a6b86f697bdca9108f9f27a31e2032e03f7b374a8922ef9dcdfe5c04d0fe9d7aada8e717609fd0630dccc5423dd0e",
+  "description": "Defines dynamic upper/lower grid rails using 24-bar Keltner channels for range bots.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const ku = keltnerUpper(24, 2.0);\nconst kl = keltnerLower(24, 2.0);\nconst rangeOk = adx(14) < 24;\nconst bull = rangeOk && close <= kl;\nconst bear = rangeOk && close >= ku;\nplot(\"Grid Upper\", ku, \"warn\", \"overlay\");\nplot(\"Grid Lower\", kl, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "a40e2168e62f30923df4caedd06e95957ce2310cfeaf2f5803c363b38eeeb02382333708ec4c576664b38c95653c52c3b8d9de0c3473f7fa82440155a86d1d06",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-inside-bar-breakout",
+  "name": "Mother-Bar Inside Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c2ca76e80053ea8e50aeb0182d8a986637466aba21e4db03a32b39f0691f96952fb662cec0623c6ce50497f0d2e55890fc975934bc3a303b3cedbbed3084ad0f",
+  "description": "Enters directional breakouts following an inside-bar consolidation coil.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const inside = high < shift(high, 1) && low > shift(low, 1);\nconst bull = shift(inside, 1) && close > shift(high, 2) && close > ema(close, 20);\nconst bear = shift(inside, 1) && close < shift(low, 2) && close < ema(close, 20);\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "7d1fd8d281e46a6052235bb57fa3b7550a7732a1df1acf896652f22d19ea28bd94803a6e7fd16bd1ae6f02e73b769988c240ae0b02d59dd6fc05cb6f20bd7e02",
+  "amountSat": 400
+}

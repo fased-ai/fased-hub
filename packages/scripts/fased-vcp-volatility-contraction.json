@@ -1,0 +1,16 @@
+{
+  "id": "fased-vcp-volatility-contraction",
+  "name": "VCP Progressive Tightening",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "dea37f62b5bf31b2b1970a03173a0d2ea5f61fae27fda19a5cfc9db9315761dbd447556a49bcac37c6c119fa8535c941885b46a9a0ead8c7bc037fc3cc918a09",
+  "description": "Minervini-inspired volatility contraction where 5-bar ATR shrinks under 20-bar ATR before breakout.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const a5 = atr(5);\nconst a20 = atr(20);\nconst tight = a5 < a20 * 0.72 && close > sma(close, 50);\nconst pivot = shift(highest(high, 15), 1);\nconst bull = shift(tight, 1) && crossover(close, pivot) && volumeRatio(20) >= 1.5;\nconst bear = crossunder(close, ema(close, 21));\nplot(\"VCP Pivot\", pivot, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", bear);\n",
+  "signatureHex": "76954d0e761b170259b952e72cf0fc99af28e187670b6e99df1683ee245b76390a4ce517e79b5e38faa41833f868cd5084825b03311228d42fa3dc6d84fbe107",
+  "amountSat": 400
+}

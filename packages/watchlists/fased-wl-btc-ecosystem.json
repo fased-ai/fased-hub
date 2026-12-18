@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-btc-ecosystem",
+  "name": "Bitcoin & Wrapped BTC Ecosystem",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d8bd50f760db0e379a4dc79e1581d2dccb26ea3c5f9a0edeb53e9db1be2ee92ddb32fc9dad131dfe5c04f9ed91711f4dba5f46c684b067500b789c2f99b2390e",
+  "description": "Bitcoin spot/perp benchmarks, cbBTC, and Bitcoin-aligned assets.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"solana\",\"binance\"],\"symbols\":[\"BTC\",\"cbBTC\",\"STX\",\"ORDI\",\"RUNE\",\"WENSAT\"]}",
+  "signatureHex": "e635e6f1cb41370f7ac100a67706860e284ebf6df8dc415292833acb469fcbe5801303072d4865e73f5dea03cc9c5d6e3fb057427ea26211bc00423eb363090d",
+  "amountSat": 100
+}

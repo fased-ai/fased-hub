@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-rwa-tokenized-assets",
+  "name": "RWA & Tokenized Finance Pack",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1993d12bda64890228a5eb4a80c85087539cf93a8cb4db026c9b561242e7af42bf09b70ef8759454d3b4b34a9790b8acf70288ceb3be74d14a83e5bf0cf8210f",
+  "description": "Real-world asset tokenization and institutional DeFi protocols.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"binance\"],\"symbols\":[\"ONDO\",\"MKR\",\"AAVE\",\"LINK\",\"PENDLE\",\"ENA\",\"ETHFI\"]}",
+  "signatureHex": "4c9c97099cff5d516871a9813b68fdc0806bb12864a3cfd53f3afc02410ad5b9ebf60aad9b93933a0992a7605f8a97412d48d645ec299da14e54b49a14e33203",
+  "amountSat": 100
+}

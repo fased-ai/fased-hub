@@ -1,0 +1,16 @@
+{
+  "id": "fased-trade-flow-regime-score",
+  "name": "Composite Orderflow Regime Score",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fc718b4cea49f3c5dd55571b3df4c144e46084b93ee731b3cb5027258533a279b417e9430ea3a91f3357abbe80cd3d8cff2bce37b6f06050d328f6e8cb469608",
+  "description": "Synthesizes delta imbalance, RVOL, and clip-size Z-score into a unified institutional flow meter.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const imb = delta / max(volume, 0.0001);\nconst rv = clamp(volumeRatio(20) - 1, -1, 3);\nconst flowScore = ema(imb * 2 + (delta > 0 ? rv * 0.3 : -rv * 0.3), 5);\nconst bull = crossover(flowScore, 0.45);\nconst bear = crossunder(flowScore, -0.45);\nplot(\"Flow Score\", flowScore, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "89b98a8821cc7c087b13b6c8454f76d8d843502515354e39c077c828e4eba1ca7579da13c35f5db243b9baab7853b08bbb577f62b46a5a38102500c0644a7603",
+  "amountSat": 400
+}

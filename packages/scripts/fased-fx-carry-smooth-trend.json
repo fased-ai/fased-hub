@@ -1,0 +1,16 @@
+{
+  "id": "fased-fx-carry-smooth-trend",
+  "name": "FX Carry Low-Vol Trend Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "991958468c9e455baae2623f07b3b590e654fb06a26052ef4c7f14669dc1be11a0dfa3cbc9a756e2892e77a410182b3eaf11e7dcb366096c4bd85a53eb8a2c02",
+  "description": "Holds directional FX carry trends while realized volatility remains below stress thresholds.",
+  "category": "fx",
+  "verified4Gate": true,
+  "payload": "const calm = atr(14) < sma(atr(14), 50) * 1.3;\nconst e30 = ema(close, 30);\nplot(\"EMA 30\", e30, \"accent\", \"overlay\");\nsignal(\"long\", calm && crossover(close, e30));\nsignal(\"short\", calm && crossunder(close, e30));\nsignal(\"exit\", !calm);\n",
+  "signatureHex": "b3ff510ada58ff74b203173350a1fdae78ef8494fd91ae16a9321a058ab4b810f69a35fa2fa971d48c51ddde0b16d2045e3d3dcdf120db9a35bf515501d80700",
+  "amountSat": 400
+}

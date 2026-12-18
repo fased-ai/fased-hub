@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-red-to-green-flip",
+  "name": "Red-to-Green Intraday Reclaim",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1bf721b144b216ebff11f6cb72aad7ad36d3e75199d0d72203d74c6d13f16d0fc1bacc8f482f4fa70bac903d68c1edcf8c2a765e78aae9e0fab98fae934eb00c",
+  "description": "Classic US equity day-trading trigger reclaiming prior close from negative territory.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const prevC = shift(close, 1);\nconst bull = low < prevC && close > prevC && close > vwap() && volumeRatio(20) > 1.2;\nplot(\"Prior Close\", prevC, \"accent\", \"overlay\");\nsignal(\"long\", bull);\n",
+  "signatureHex": "c8733de117424dc7d577bd2106bc6fd973cfa7776201dd5d03023cca941ccc16062dec3e6326e0b863a86e59f8ec27649ab477d92b14eb352b00329f46d1340a",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "wf-lighter-btc-pingpong",
+  "name": "Lighter BTC Range Ping-Pong",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d9c3b351d9a1d28dc48b9dd3aaf150e343c388915099b58ed7026551b71c7cf0c4b375b8971491f28936f24bce969deda3a76134d83a8948a535fdc0f3664b07",
+  "description": "Harvests quiet BTC range oscillations on Lighter with symmetric maker fills.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Lighter BTC Range Ping-Pong\",\"goalDomain\":\"trading\",\"goalObjective\":\"Harvests quiet BTC range oscillations on Lighter with symmetric maker fills.\",\"scheduleKind\":\"interval\",\"intervalSec\":300,\"execMode\":\"standalone\",\"venue\":\"lighter\",\"symbol\":\"BTC\",\"scheduleSpec\":{\"intervalSec\":300},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"5m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":300}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"BTC 15m Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"lighter\",\"symbol\":\"BTC\",\"interval\":\"15m\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Signal (lighter-range-pingpong)\",\"x\":480,\"y\":80,\"config\":{\"scriptId\":\"fased-lighter-range-pingpong\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Guarded Execution\",\"x\":700,\"y\":80,\"config\":{\"venue\":\"lighter\",\"symbol\":\"BTC\",\"orderType\":\"alo\",\"maxNotionalUsd\":300}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":920,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e4\",\"source\":\"n_cond\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e5\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"lighter\"],\"feeds\":[\"market_candle\"],\"scripts\":[\"fased-lighter-range-pingpong\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"lighter\"],\"subtypes\":[\"fasedscript\",\"interval\",\"market_candle\",\"reflect_4gate\",\"trade_order\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "a8962d7e18f411cc97396e2afe07da470fc2b87c7a293f8d645ffcf75e5a05fe27b30b27d3dfb77a9104635c4fed0b22107cadc8191b3ee9bcce980f1c46730c",
+  "amountSat": 550
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-solana-dca-value-zone",
+  "name": "Solana Smart DCA Value Zone",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "3fa5322e8f654ac9eb064a2f9d4b71048daa609f9f3bb026e84eb8e1b64574aa0b2de1026e911bd33c134b41365158103f195aa3a0b4acc429bf7a9241e8ea00",
+  "description": "Highlights undervalued accumulation zones below both VWAP and 20-bar lower Bollinger Band.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "const v = vwap();\nconst lo = bbLower(close, 20, 1.5);\nconst buyZone = close < v && close <= lo && rsi(close, 14) < 40;\nplot(\"VWAP\", v, \"muted\", \"overlay\");\nplot(\"Value Band\", lo, \"accent\", \"overlay\");\nsignal(\"long\", buyZone);\n",
+  "signatureHex": "fcc8b44a6effa00aef320ded1dc826bc937647abf35d4e8b482d7a02988492c737db43b3836567bd4641d1e784349c8d85f61fed1b9b8953b5ca41a2d1a82d04",
+  "amountSat": 400
+}

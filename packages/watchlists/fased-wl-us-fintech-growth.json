@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-us-fintech-growth",
+  "name": "US High-Beta Growth & FinTech",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "450fa77822d70310b573cbced85102d2510937cf6b5ea87c36d17513c83e1f622cde3722c30af0a6a28843ece1e4c09762bbb41c7b80a76286be923237fa7f04",
+  "description": "Liquid high-volatility US software, AI, and fintech momentum stocks.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:PLTR\",\"xyz:NFLX\",\"xyz:UBER\",\"xyz:SHOP\",\"xyz:CRWD\",\"xyz:SNOW\",\"xyz:SOFI\"]}",
+  "signatureHex": "38b8af17aff6246441da0a1808f0766c2728850505454652973244b289735d946c20675a03a65b67f66ae5310334b8e4a61b165408e9495a12035ee26efcca02",
+  "amountSat": 100
+}

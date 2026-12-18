@@ -1,0 +1,16 @@
+{
+  "id": "fased-fx-ny-open-reversal",
+  "name": "NY Open Stop-Run Reversal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "80f7b9b34e49c008a40586917861b115a590f26e453ee04e4613d2d6c7504a0c77efc6ba4138caef5f95813d85518c25bf98efc6325ae27dc732391b07a72f01",
+  "description": "Fades false FX breakouts sweeping 12-bar liquidity right before session reversals.",
+  "category": "fx",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 12), 1);\nconst lo = shift(lowest(low, 12), 1);\nconst bull = low < lo && close > lo && rsi(close, 14) < 42;\nconst bear = high > hi && close < hi && rsi(close, 14) > 58;\nplot(\"12H\", hi, \"warn\", \"overlay\");\nplot(\"12L\", lo, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f5f3a74d0a32e66b48330775df105ff290c5de7c60406203bf6f83da7f60225244dfa6b475134db88e2e6299af164f0cc56bee783d7124819ebdf5280666d806",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-elder-impulse-system",
+  "name": "Elder Impulse System",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e5e8224eceeef03bdf625f51a93cd3338ec4a8ed77e5a740064d445cde23144d48dcfabdecfda75190b6f6a6e47a6eef3fc5519724b3b05dbe788eddfb4de30b",
+  "description": "Dr. Alexander Elder dual-condition impulse combining EMA-13 slope and MACD histogram momentum.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const e13 = ema(close, 13);\nconst mh = macdHist(close, 12, 26, 9);\nconst green = rising(e13, 1) && rising(mh, 1);\nconst red = falling(e13, 1) && falling(mh, 1);\nconst bull = green && !shift(green, 1);\nconst bear = red && !shift(red, 1);\nplot(\"EMA 13\", e13, \"accent\", \"overlay\");\nplot(\"MACD Hist\", mh, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "7c0f9c91a3d105a5b2671da6b580f7f5aa5549989926921d22da145db08d5622c482990f00ac53738d69f2ab23a597b0ac651eb1b71c15ce3de72cc64ee6a80a",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-macro-tsmom-12-1",
+  "name": "Moskowitz Time-Series Momentum",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "70fcbe69d8cc0192964e6399b9028e269ed7e13a4168dc7616f672e73dc48ce08b08dea0ddadf70bc67f33d196b8654edaf86fa4604e82904aeff5ef0195f100",
+  "description": "Academic TSMOM signal comparing long-horizon return minus recent 1-period reversal noise.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const tsmom = nz(roc(close, 90), 0) - nz(roc(close, 5), 0);\nconst sm = ema(tsmom, 10);\nplot(\"TSMOM\", sm, \"accent\", \"subpane\");\nsignal(\"long\", crossover(sm, 0));\nsignal(\"short\", crossunder(sm, 0));\n",
+  "signatureHex": "f07ba58fc1869c2e512dc91afecacd7b626e5975c5c7efbec8a9e1da2a240aa5043cd8ce0cbf027a9cda478c6d88ba5d34deecd09c8442a069782a4e83d8a305",
+  "amountSat": 400
+}

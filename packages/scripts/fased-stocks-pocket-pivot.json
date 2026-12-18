@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-pocket-pivot",
+  "name": "Pocket Pivot Volume Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ce1a474e5a57d98e22fd7e9a1c7732cdb29b1b5bec46023fbb54b09bdf8c82daab97744b5e405372f6a50f603c4bd012784d2332e26a78736444bc15da639208",
+  "description": "Kacher & Morales Pocket Pivot detecting institutional accumulation inside an equity base.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const dnVol = close < open ? volume : 0;\nconst maxDn10 = shift(highest(dnVol, 10), 1);\nconst bull = close > open && close > ema(close, 10) && volume > maxDn10 && close > sma(close, 50);\nconst ex = crossunder(close, ema(close, 21));\nplot(\"EMA 10\", ema(close, 10), \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "e68033cb6eca4753372bf221edd50baed9fb5ac554c065b7fea77146d02db1f0dca139d75ac9f03fc97020faa65fe0a40ec88df8a76346073bc1601cb514c506",
+  "amountSat": 400
+}

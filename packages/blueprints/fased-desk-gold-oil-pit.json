@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-gold-oil-pit",
+  "name": "Gold, Silver & Crude Oil Pit",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b45532239e03728d68a898b872c1d566a6275727acc9f1d861da0c8f7bad9eb81b3c7bd078b453ba01dc36cd7737fda714b40b1ee95c9f9bee3f3e6f8c570e00",
+  "description": "Dedicated commodities workspace combining Gold/Oil charts, EIA/macro calendar, and USD proxies.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"commodities\",\"symbol\":\"xyz:GOLD\",\"rule\":\"Gold, Silver & Crude Oil Pit: Dedicated commodities workspace combining Gold/Oil charts, EIA/macro calendar, and USD proxies.\",\"preset\":\"commodities_pit\",\"panes\":[\"chart_gold_1h\",\"chart_oil_1h\",\"macro_eia_calendar\",\"commodities_watchlist\",\"positions_cro\"]}",
+  "signatureHex": "15cfa4f34b214f54a65794e54eab9e475e6d050767fcb01bf4600d945a69d296a859c0b1138685e8b537c4e0a43baa4b8c8a2885a71325f546ad6ff1e3a74002",
+  "amountSat": 250
+}

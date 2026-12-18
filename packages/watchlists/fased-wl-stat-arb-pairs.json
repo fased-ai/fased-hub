@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-stat-arb-pairs",
+  "name": "Classic Cross-Asset Stat-Arb Pairs",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4182473874ada1e476f25281ed63684b09ce2e8c71bdba1f1a1d8d7cb5d4815de035902ffc8e92ea11594fda9c1925be0d11eda8ce75e9b0dec6d58973324a08",
+  "description": "Tightly linked pairs for ratio, beta-neutral, and spread mean reversion.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"BTC\",\"ETH\",\"SOL\",\"SUI\",\"xyz:GOLD\",\"xyz:SILVER\",\"xyz:NVDA\",\"xyz:AMD\"]}",
+  "signatureHex": "d82046f2b0b4e212541961d3896dbc0f9dda1eed9281ac25ada80dc8e4d7338a8862a1310c169bfd3d0cf3ff3a516d12ee7c90e61371ae8562d97e8e1c166a0f",
+  "amountSat": 100
+}

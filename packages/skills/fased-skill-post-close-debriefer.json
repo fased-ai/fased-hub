@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-post-close-debriefer",
+  "name": "Post-Close Daily Desk Debriefer",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "001f41f03623e597bb08c51e3a4bb1fca0a463c3d31669728d6830eceecb7959b2feec6d8410afc68d382c678e775dba7d90050ccd469098f0ab907e92090906",
+  "description": "End-of-day execution review comparing fills, slippage, premature breakevens, and rule adherence.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "# Post-Close Daily Desk Debriefer\n\nEnd-of-day execution review comparing fills, slippage, premature breakevens, and rule adherence.\n\n1. Tally net realized PnL, fees, funding drag, win rate, and average R-multiple.\n2. Highlight any Premature Breakeven leaks where trades stopped at BE before hitting target.\n3. Grade each trade A/B/C strictly on playbook compliance, separate from outcome.\n4. Identify the single highest-ROI behavior fix for tomorrow's session.\n5. Log concise summary bullet points ready for the Journal Ideas tab.\n",
+  "signatureHex": "0f322458d520fd77df929453832b1b93a46669aa620d0551fa36bcd9d27d363d0c42647a6a1d736fc039ed97cf1155f89d601e3115a8f9663f3102c3532c510f",
+  "amountSat": 200
+}

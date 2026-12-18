@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-inflation-hedge-basket",
+  "name": "Inflation & Debasement Hedge",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ceb4698751d283e9bd7b0ef6a9e45395cd2c0b923e348a6806caebe09d0b1812a40e06d7b7c09bc822fa812f66bd23fc19e1d12a10233036263b128b15fa2a04",
+  "description": "Hard-asset basket combining Bitcoin, Gold, Silver, Oil, and Copper.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"BTC\",\"xyz:GOLD\",\"xyz:SILVER\",\"xyz:OIL\",\"xyz:COPPER\"]}",
+  "signatureHex": "1130fc833db1843cd752460feeb58c4f9b5ceb4c39f5fa8d7404d32ea2ffdc5b078c4ed1b0616254f450eed8c0b920f8ffb3e1bf3165292f82e1e2aa8486820b",
+  "amountSat": 100
+}

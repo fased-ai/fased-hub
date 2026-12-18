@@ -1,0 +1,16 @@
+{
+  "id": "fased-demarker-exhaustion",
+  "name": "DeMarker High/Low Expansion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "67e0e48f0337adf1bb41f7925e7b9362b10287e69e99eed30efe5c272c6c5db99ffff00ad15e39563e7fb80ab80937ba055d941b495233aed5a2776fcfdd230d",
+  "description": "Compares rolling upper-high expansion against lower-low expansion for reversal zones.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 5, 30, 1);\nconst deMax = max(high - nz(shift(high, 1), 0), 0);\nconst deMin = max(nz(shift(low, 1), 0) - low, 0);\nconst dm = sma(deMax, len) / max(sma(deMax, len) + sma(deMin, len), 0.0001);\nconst bull = crossover(dm, 0.30);\nconst bear = crossunder(dm, 0.70);\nplot(\"DeMarker\", dm, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "912052fe4b90cc714d246d0da535aa1f50edd29f14212f861c5de85032e1750699245cf369aa1216d5d048258828e95d65b910b2250b7f25cdc225cb882d0b0e",
+  "amountSat": 400
+}

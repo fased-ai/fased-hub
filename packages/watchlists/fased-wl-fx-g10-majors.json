@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-fx-g10-majors",
+  "name": "FX G10 Major Currency Pairs",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "46beda295129f1e44549e818f7346a5df2dbdeb2b274111ed7f0d4b11f273ef5ceb65a1094bea6ed41fb0d9b2679f82f0fe48b8f8ce62945ce22f45c818fe000",
+  "description": "Most liquid G10 foreign exchange pairs for London and NY sessions.",
+  "category": "fx",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"EURUSD\",\"GBPUSD\",\"USDJPY\",\"USDCHF\",\"AUDUSD\",\"USDCAD\",\"NZDUSD\"]}",
+  "signatureHex": "c66c87a7c28483b28b9bd35b90d5847a090bb572ee1c320eb39ffae438ae793e10d1c4e63a66d24d8b624c4a3a22c848108aad8afcfac97e086289b403a0e600",
+  "amountSat": 100
+}

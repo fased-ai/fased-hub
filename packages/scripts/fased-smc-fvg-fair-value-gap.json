@@ -1,0 +1,16 @@
+{
+  "id": "fased-smc-fvg-fair-value-gap",
+  "name": "SMC Fair Value Gap (FVG)",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8c019dc7fe38790a4a0847c254d78e202d64e94fe469488d04a983bd722d59b75b315766037de186ef6e4275a4f37eebac7f7f4a27edc9590480b46df46b590f",
+  "description": "Detects 3-candle bullish and bearish Fair Value Gap displacement imbalances.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const minGap = atr(14) * 0.25;\nconst bullFvg = low > shift(high, 2) + minGap && shift(close, 1) > shift(open, 1);\nconst bearFvg = high < shift(low, 2) - minGap && shift(close, 1) < shift(open, 1);\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", bullFvg);\nsignal(\"short\", bearFvg);\n",
+  "signatureHex": "26bd5cb2fb37ce2c3cbf63d9335f1a58440783511271a11d8fa378b502fa280d3aae28c336f068bc3f6ddfde9d914d6d9565e1434f3021aff899adc3240aa401",
+  "amountSat": 400
+}

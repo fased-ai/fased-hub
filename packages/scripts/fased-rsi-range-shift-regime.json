@@ -1,0 +1,16 @@
+{
+  "id": "fased-rsi-range-shift-regime",
+  "name": "RSI 40-80 Bull Regime Shift",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "db6b4943b8fe4f89d4a793a3614b32aea5f1d210bd3729539a6d00bab6a73eee5a3fa97d05b56b340c69d0ffa0aaabe10deb58a0164995f7835a4d9b57a71304",
+  "description": "Constance Brown RSI regime filter buying 40-zone pullbacks in bull regimes and fading 60 in bear.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const r = rsi(close, 14);\nconst bullRegime = lowest(r, 30) > 35 && close > ema(close, 50);\nconst bearRegime = highest(r, 30) < 65 && close < ema(close, 50);\nconst bull = bullRegime && crossover(r, 45);\nconst bear = bearRegime && crossunder(r, 55);\nplot(\"RSI 14\", r, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "25497a5142e88a4a1b9ae93c1531922c40d74f91a1cca750716a4fd798ed74ff0460ae990b3c90acfad4168e0af8124d5581339a5449a2d50632cba6607e7202",
+  "amountSat": 400
+}

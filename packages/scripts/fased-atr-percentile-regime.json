@@ -1,0 +1,16 @@
+{
+  "id": "fased-atr-percentile-regime",
+  "name": "ATR Compression & Expansion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "cb5cfcf024e309b138c3476b41e4f0ebfd1c40344912332f3423fd8715b54b6e70428bb759f3ad1cd2ac3926501b3fe9511e875c541e0f5222f45d5212d50a05",
+  "description": "Compares current ATR(14) to its 60-bar min/max range to time volatility expansion breakouts.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const a = atr(14);\nconst lo = lowest(a, 60);\nconst hi = highest(a, 60);\nconst rank = 100 * (a - lo) / max(hi - lo, 0.0001);\nconst bull = shift(rank, 1) < 25 && rank >= 25 && close > ema(close, 20);\nconst bear = shift(rank, 1) < 25 && rank >= 25 && close < ema(close, 20);\nplot(\"ATR Rank\", rank, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "a49a01ca824d47f9bd4895b2271d30c747a86bb6114dc80a3729935de57410e50a4c4c9d2d91cf4549709d2775b67045658b96aea28c3f1f941f440c4ef5f70f",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-200d-mayer-band",
+  "name": "Mayer Multiple Valuation Band",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7d25436b6672450fd6f54821239a38c32efe35a42538a298a54a6d347e093ba8630aed61dcb66e1ee877be7aee3ec3eb2d451daa09b5b6e226ff5e976a4a1d0e",
+  "description": "Price divided by 200-bar SMA highlighting deep value (<0.85) and cycle heat (>2.1).",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const s200 = max(sma(close, 200), 0.0001);\nconst mayer = close / s200;\nconst bull = crossover(mayer, 0.90);\nconst bear = crossunder(mayer, 2.00);\nplot(\"Mayer Multiple\", mayer, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "2747bc5db07a6d1660477fa2f966ed8dced70688d2825e0a4384ac07d661d81c14884d6c5b404c7b4dee3934c08cfa69c846d81c06f2955eda78ced8b588b400",
+  "amountSat": 400
+}

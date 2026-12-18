@@ -1,0 +1,16 @@
+{
+  "id": "fased-ultimate-multi-tf-osc",
+  "name": "Ultimate 3-Horizon Oscillator",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7653df012bac651ad6396ece346f34db67dccf4347fd4cc429200916656eb0a6c0f1f2531088d9b364cf4b954425f29026babeb3351500e095e82fea7dde800b",
+  "description": "Larry Williams multi-horizon buying pressure across 7, 14, and 28 bars.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const prevC = nz(shift(close, 1), 0);\nconst bp = close - min(low, prevC);\nconst tr = max(max(high, prevC) - min(low, prevC), 0.0001);\nconst a7 = sma(bp, 7) / max(sma(tr, 7), 0.0001);\nconst a14 = sma(bp, 14) / max(sma(tr, 14), 0.0001);\nconst a28 = sma(bp, 28) / max(sma(tr, 28), 0.0001);\nconst uo = 100 * (4 * a7 + 2 * a14 + a28) / 7;\nconst bull = crossover(uo, 30);\nconst bear = crossunder(uo, 70);\nplot(\"Ultimate Osc\", uo, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0bc74c70c5c0375de07b3c08b0223ec28c63b5893fd94c5b662bde331108522be8b8d54ce687138659c28db76b225824cfa76ab286d4ea3470a5dcab4d2f7205",
+  "amountSat": 400
+}

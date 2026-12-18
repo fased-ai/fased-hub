@@ -1,0 +1,16 @@
+{
+  "id": "fased-ssl-hybrid-channel",
+  "name": "SSL High/Low Channel Flip",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b88790911b53e37111c7f316cb9f84eabafadb0da2f990d920d97b64d1d91a450255e4ac1dd082ff5f3e37cbb80cd913cb71726f86e3e88a1880dbc0ad9bae07",
+  "description": "SMA high and SMA low channel flip firing when price breaks cleanly out of the SSL envelope.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 10, 4, 40, 1);\nconst smaHi = sma(high, len);\nconst smaLo = sma(low, len);\nconst bull = crossover(close, smaHi);\nconst bear = crossunder(close, smaLo);\nplot(\"SSL High\", smaHi, \"accent\", \"overlay\");\nplot(\"SSL Low\", smaLo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "b74ecda47ad3e6da9a1d017feb031d337e00c445029e1dd9875ce7ad02e492ffd34bce92356f85b27eb242434cd59c468a82a0f705f8477bfdb386d0ec87a701",
+  "amountSat": 400
+}

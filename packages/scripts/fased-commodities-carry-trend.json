@@ -1,0 +1,16 @@
+{
+  "id": "fased-commodities-carry-trend",
+  "name": "Commodity Smooth Carry Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f41f1831bdb2dad3b299bbf680276b1637e6e2cc1252e7e08d08a36158ba6a1f0f62752e97d08d115b1a615b44dd77f6884b057715c92e0c862d1b201203190a",
+  "description": "Low-turnover trend filter keeping commodity positions aligned with multi-month drift.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const r = roc(close, 30);\nconst sig = sma(nz(r, 0), 10);\nconst bull = crossover(sig, 1.5);\nconst bear = crossunder(sig, -1.5);\nplot(\"30-Bar Drift %\", sig, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0636ede85ee8afc065fac57cbfbff6ae5874413857b8673c678bd05717b89cf8f113d46072957bd56f3c40d742a0d11a0709eab247433715440a0f596da2640e",
+  "amountSat": 400
+}

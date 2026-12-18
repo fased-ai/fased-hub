@@ -1,0 +1,16 @@
+{
+  "id": "fased-stoch-rsi-oversold-bounce",
+  "name": "Stochastic RSI Extreme Bounce",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "768d4a74a3a5a3d1bb6b1218211ef4c287926b41726aac0718513af9a3382ba110477b4edfdf48b61abbc87a23a043de177b9a2b62d106783a2b08f51dae4401",
+  "description": "Normalizes RSI into its own 14-bar range to catch sharp momentum inflections.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 5, 30, 1);\nconst r = rsi(close, len);\nconst lo = lowest(r, len);\nconst hi = highest(r, len);\nconst sRsi = 100 * (r - lo) / max(hi - lo, 0.0001);\nconst sig = sma(sRsi, 3);\nconst bull = crossover(sRsi, sig) && sRsi < 20;\nconst bear = crossunder(sRsi, sig) && sRsi > 80;\nplot(\"StochRSI\", sRsi, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "dc14d75826f6637321eddf47d0347d6f8a974a252322f5ed6d68e4d13dca4545640dab4a7d8350b9b5b3745ee1a2d7b9380718d3a87dff5f74d0aa6c8d1fad0b",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-news-catalyst-cockpit",
+  "name": "Breaking News Catalyst Cockpit",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b65672d0b52a83a2a25829753e08b59bc3a4683a2ff524e8bb60c17c1ab7c3bcbeac509b4e6a4172c0570b4c28ec02162804b64e28a5eb7aeee7617eb0b08807",
+  "description": "Fast event-driven cockpit placing deduplicated News Wire and 1-click translation beside instant charts.",
+  "category": "news",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"news\",\"symbol\":\"BTC\",\"rule\":\"Breaking News Catalyst Cockpit: Fast event-driven cockpit placing deduplicated News Wire and 1-click translation beside instant charts.\",\"preset\":\"news_cockpit\",\"panes\":[\"news_wire_translated\",\"macro_calendar_blackout\",\"chart_catalyst_1m\",\"watchlist_movers\",\"trade_ticket\"]}",
+  "signatureHex": "06c52793443bf9a6378d32a1bf2ad98b041e34be0be9ea91768ce2c66283d4aefd027a204f2a4bfbceb2ef9c1be9f47ef791a43cca43b286e46b4cc6de82d403",
+  "amountSat": 250
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-camarilla-h3-l3-fade",
+  "name": "Camarilla H3/L3 Mean Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b5c94c0e3e7d4a259b510d65e90238d9ba773c08e84d87067a002eaaf6f73baa28a4961c08de69c702f4526ed2d19739779264b731440372fd51dc71f5795c09",
+  "description": "Camarilla pivot levels fading H3 resistance and L3 support inside normal range days.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const rng = shift(highest(high, 24) - lowest(low, 24), 1);\nconst base = shift(sma(close, 24), 1);\nconst h3 = base + rng * 0.275;\nconst l3 = base - rng * 0.275;\nconst bull = low <= l3 && close > l3 && rsi(close, 14) < 42;\nconst bear = high >= h3 && close < h3 && rsi(close, 14) > 58;\nplot(\"Cam H3\", h3, \"warn\", \"overlay\");\nplot(\"Cam L3\", l3, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "1df75552242baf2da28656603f8dfde50f3dff61f6b8441de6ac8d8826e97db228c743f1816517dfc52c2134086ad23a224bb0df514e30b99c5b8b1f9957f802",
+  "amountSat": 400
+}

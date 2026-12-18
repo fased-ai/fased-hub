@@ -1,0 +1,16 @@
+{
+  "id": "fased-starc-atr-channel",
+  "name": "STARC ATR Safety Channel",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "21106490095bcca9093085e30f44572d0f9c466c845e41568a277ae6d4b9af8c0aea5337bd61f6a45d37722c12a428911422ed77b8b85a773355a641e5e71a09",
+  "description": "Manning Stoller SMA(6) ± 2*ATR(15) channel identifying low-risk pullback entries.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const mid = sma(close, 6);\nconst up = mid + atr(15) * 2.0;\nconst lo = mid - atr(15) * 2.0;\nconst bull = low <= lo && close > lo && close > ema(close, 50);\nconst bear = high >= up && close < up && close < ema(close, 50);\nplot(\"STARC Upper\", up, \"warn\", \"overlay\");\nplot(\"STARC Mid\", mid, \"muted\", \"overlay\");\nplot(\"STARC Lower\", lo, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "2af2a85a879dc290031e387af3ad0a4b81a5da288cdf08a652bf7b593d8129d9dc384e806b7a15fd610481541dbcfff4e93ab77297cfc4ac48a393b95cca730d",
+  "amountSat": 400
+}

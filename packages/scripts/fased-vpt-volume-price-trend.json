@@ -1,0 +1,16 @@
+{
+  "id": "fased-vpt-volume-price-trend",
+  "name": "Volume Price Trend (VPT)",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "782e9a8bad6f0f0cbf72354a4acf0ebad3dbca96257ef496f07906c6a61312bb9571ec3ea40c81e084f9670af5da3d613f268ddff353277651bd5c8445d11a06",
+  "description": "Cumulative percentage-weighted volume trend crossing its 20-bar signal average.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const step = volume * nz(roc(close, 1), 0) / 100;\nconst vpt = cum(step);\nconst sig = ema(vpt, 20);\nconst bull = crossover(vpt, sig);\nconst bear = crossunder(vpt, sig);\nplot(\"VPT\", vpt, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f3a581d7c8fb86e521ece7c1749e727c555b26258942b6684983900118ecbd14e76ea9bb38cb678c1ac837a0dd65e3ac23f57336e8f50f36fbd0d6c542eccf06",
+  "amountSat": 400
+}

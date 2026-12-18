@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-bollinger-lower-dip",
+  "name": "Uptrend Bollinger Lower Dip",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "75a8a8e497a21ed706a65f130f1707202c8195de2430e5febb84df5998b38608955325f51c33b8284234ce72167505079429c5d9dc6d4ba82a950130a1b07005",
+  "description": "Buys quick lower Bollinger Band tags strictly in stocks holding above 100 SMA.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const lo = bbLower(close, 20, 2.0);\nconst mid = bbBasis(close, 20);\nconst bull = close > sma(close, 100) && low <= lo && close > lo;\nconst ex = crossover(close, mid);\nplot(\"BB Lower\", lo, \"accent\", \"overlay\");\nplot(\"BB Mid\", mid, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "a11e0f3b37ce0279dc51ea5ad8b264b7507509c8b78c2edabe18600bccd6bc269ec64666852ff9e848ef5ed797b65b7cc926ffe48cfa5b34eaf51920f29bf203",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-mtf-confluence",
+  "name": "3-Horizon Crypto Confluence",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "bc0ebc291b193b628218942ba5cf7026df5520f40fdf0ff06df14f7ed1f3d79df793f50ddef3ba2b557269aaf15552dfe89bd42446fc84fca4bde830992c6e04",
+  "description": "Combines short (10), medium (30), and long (90) trend biases into a single -3..+3 score.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const s1 = close > ema(close, 10) ? 1 : -1;\nconst s2 = close > ema(close, 30) ? 1 : -1;\nconst s3 = close > ema(close, 90) ? 1 : -1;\nconst score = s1 + s2 + s3;\nconst bull = score == 3 && shift(score, 1) < 3;\nconst bear = score == -3 && shift(score, 1) > -3;\nplot(\"Confluence\", score, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e644b80cc6fe8096f719b27f05de557b594d683d2642fcb07b01b30eaa39b829f2b5ff0d1eaa620a7fb2d40a24cf3715fea4b85d2057e85313cf3e6fa0362207",
+  "amountSat": 400
+}

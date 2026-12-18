@@ -1,0 +1,16 @@
+{
+  "id": "fased-donchian-turtle-55-20",
+  "name": "Donchian System-2 55/20 Turtle",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e7f7c3bd80b2df0098ad5c38071a428e1089a7df7d59b56091cad2bb2ce4ee64a4d6256a3c01f2406864a8cec44e5da0cbf432a1a737fc71c5a25a0f5b8b650c",
+  "description": "Classic long-term Richard Dennis 55-bar breakout with 20-bar trailing exit channel.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const entHi = shift(highest(high, 55), 1);\nconst entLo = shift(lowest(low, 55), 1);\nconst exLo = shift(lowest(low, 20), 1);\nconst exHi = shift(highest(high, 20), 1);\nconst bull = crossover(close, entHi);\nconst bear = crossunder(close, entLo);\nconst ex = crossunder(close, exLo) || crossover(close, exHi);\nplot(\"55 High\", entHi, \"accent\", \"overlay\");\nplot(\"55 Low\", entLo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "73da1d5b30afeab8526423a83bcdc0e41092ad47b30c8b5895fc7e666e983858ae9b93550e8050b95e3b125188d375ab5305afdc14267440fd08a405798c5f0f",
+  "amountSat": 400
+}

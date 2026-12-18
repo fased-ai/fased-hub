@@ -1,0 +1,16 @@
+{
+  "id": "fased-silver-high-beta-surge",
+  "name": "Silver High-Beta Momentum",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "812dd01a9103fa423c4cb375e6690a5b08b3f6b6afa7f5479ebe08792e126eacf5ef36cde28bfeb45a43edb02df3c7a135034e0dc99abea6e9a9d2d14bf0c20a",
+  "description": "Captures explosive Silver momentum swings with volume ratio confirmation.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const h = hma(close, 16);\nconst bull = crossover(close, h) && rising(h, 2) && volumeRatio(20) > 1.3;\nconst bear = crossunder(close, h) && falling(h, 2) && volumeRatio(20) > 1.3;\nplot(\"HMA 16\", h, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0372099b647649d748b3cd3989a5daadeddffb650e1184340b20316e4b4849f19ab5cb02663a4f3e3d3b1f8e5ea4241182d5d34c69cd09a76f325b4ec25fa109",
+  "amountSat": 400
+}

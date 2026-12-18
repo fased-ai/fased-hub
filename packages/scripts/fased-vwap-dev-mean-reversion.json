@@ -1,0 +1,16 @@
+{
+  "id": "fased-vwap-dev-mean-reversion",
+  "name": "VWAP ±2 Sigma Fade Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2ab1dc7c66aab59d4b506ee255641774b92af1b8b504ae97e412edede0de640d5deaf2a95b851cac6f97673018222508e85e5e9c5b19fcfccddb81e866b8c40d",
+  "description": "Fades extreme 2-sigma deviations from VWAP back toward institutional fair value.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const v = vwap();\nconst sd = stddev(close - v, 20);\nconst up = v + sd * 2.0;\nconst lo = v - sd * 2.0;\nconst bull = low < lo && close > lo && delta > 0;\nconst bear = high > up && close < up && delta < 0;\nplot(\"VWAP\", v, \"muted\", \"overlay\");\nplot(\"VWAP +2s\", up, \"warn\", \"overlay\");\nplot(\"VWAP -2s\", lo, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "ece4d941a059ab75f2554bfa46cf800b71b855694da77284658350b912ea9df1e29a99ca88f390dc85266d292436b34e64b84f19b0c8994b8a9a16b180d6f304",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-privacy-sovereign",
+  "name": "Sovereign Privacy Assets",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1029659c8e91b94a467e35e989475097526103127936c57eb527caefb71919501ce3823cee6ecec463720a98ca0cf60cb42b4159fef573d71ed0808d46053406",
+  "description": "Leading privacy-focused monetary networks including Zcash (Zodl).",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"binance\",\"hyperliquid\"],\"symbols\":[\"ZEC\",\"XMR\",\"BTC\",\"SOL\"]}",
+  "signatureHex": "21e7002712c3e41138f41fe01cd76e43605162148d35f9f023e55dac06b3d7279f389d62478e1b666c2a12c22e288c7ac8a03f6a68eb822723ff7363f3f61202",
+  "amountSat": 100
+}

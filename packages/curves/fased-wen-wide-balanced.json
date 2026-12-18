@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-wide-balanced",
+  "name": "WEN Wide Balanced Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "acdc88e985bf5ce78617ec070650b4670a6b4b573dcac2ba3422f3b92dbe02a1db0705992b5c05af7de9f5120d0e1bb6af30cbb539969255d94961adeb2f4b05",
+  "description": "Equal 20/20/20/20/20 distribution across ranges A-E for steady all-regime mining participation.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Wide Balanced Curve\",\"preset\":\"wide\",\"weights\":[20,20,20,20,20]}",
+  "signatureHex": "4096f030934162f21c41fd6dab9668c0e62e69edf8d86ad2902b7f30814dda92f2758b1e985cee42bb1dda5a5cd3b52d4a0d9eb991404456d187438e9064df0b",
+  "amountSat": 300
+}

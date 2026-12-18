@@ -1,0 +1,16 @@
+{
+  "id": "fased-energy-zscore-reversion",
+  "name": "Energy Extreme Z-Score Snapback",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "892fa414a3b04c92ed889bc286869820df70a7444a96e30db88a8e3fa9cb411784050e50eca333b5828090dfbc42bc06b15ac5cd3fcb09a19b7399e111f28a07",
+  "description": "Statistical mean reversion for range-bound oil and refined products.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const z = zscore(close, 25);\nconst bull = crossover(z, -2.0);\nconst bear = crossunder(z, 2.0);\nplot(\"Z-Score 25\", z, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "23c35c06c8a76a8b8b83f0c70e20c7d99f2647495fe5f1c9681436fc9de09f0b23728119443dba0d5348ad8a94af2ec1a7b4a811706ba02e298bc33dd335160c",
+  "amountSat": 400
+}

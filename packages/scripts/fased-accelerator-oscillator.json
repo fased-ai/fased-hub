@@ -1,0 +1,16 @@
+{
+  "id": "fased-accelerator-oscillator",
+  "name": "Williams Accelerator Shift",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "363bcbe6daccf55b44898d1e9bd074018edc2acded014d110a57c7339be9faefa7ec95758e422fb993116f9bb8db6aec0c2e2acf523734b633f55c0eaf042b00",
+  "description": "Measures acceleration of Awesome Oscillator momentum before price turns.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const ao = sma(hl2, 5) - sma(hl2, 34);\nconst ac = ao - sma(ao, 5);\nconst bull = crossover(ac, 0) && ao > 0;\nconst bear = crossunder(ac, 0) && ao < 0;\nplot(\"AC\", ac, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "5da311b5827cca1cc2311a76d5df6b65289ae1a0f45f8a90fedaf4ec40276cd1180edb7332ec9ac1ee5fadfcab0cedd1abcaf6c229558a78524d9fed3065c302",
+  "amountSat": 400
+}

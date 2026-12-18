@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-solana-token-auditor",
+  "name": "Solana Token Safety & Liquidity Auditor",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0d5e914b80aa7ef3e1d2f08eec1878bb2bbfa35c24fd917a0ef133288b4fda98532c57e581d61bc1639b29cf5510e58a642efc347984350b93f621be552fe906",
+  "description": "Pre-trade due diligence on Solana mint/freeze authorities, LP depth, top-holder concentration, and rug risk.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "# Solana Token Safety & Liquidity Auditor\n\nPre-trade due diligence on Solana mint/freeze authorities, LP depth, top-holder concentration, and rug risk.\n\n1. Verify mint authority and freeze authority status before approving any unfamiliar SPL token.\n2. Inspect top-10 holder concentration and deployer wallet funding clusters.\n3. Measure actual 1% and 5% price impact on Jupiter to verify genuine pool depth.\n4. Distinguish organic multi-wallet volume from wash-traded single-cluster spikes.\n5. Enforce small bounded caps on unverified or freshly launched tokens.\n",
+  "signatureHex": "22b43ce3f988240afcd200bf5bd77d157063109e8a02aaa7c80ada6482a0fe1283de288ee8b77b6919095ed80d915ae7dfc17c3cdcbd55789a0f5ba1d36dae0a",
+  "amountSat": 200
+}

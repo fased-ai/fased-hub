@@ -1,0 +1,16 @@
+{
+  "id": "fased-morning-evening-star-shift",
+  "name": "Morning & Evening Star Shift",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8dcce30b4df8c2042892ed316efb6dbefbc7777e1f88f50293172d8549141851ab9b0f8fad895584bf3ab03d231cd71be2bc5fbcce52bc5f1a37045192bf3f0c",
+  "description": "3-candle reversal star pattern filtered by oversold/overbought RSI extremes.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const smallMid = abs(shift(close, 1) - shift(open, 1)) < atr(14) * 0.4;\nconst mStar = shift(close, 2) < shift(open, 2) && smallMid && close > open && close > shift(hl2, 2) && rsi(close, 14) < 48;\nconst eStar = shift(close, 2) > shift(open, 2) && smallMid && close < open && close < shift(hl2, 2) && rsi(close, 14) > 52;\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", mStar);\nsignal(\"short\", eStar);\n",
+  "signatureHex": "331cbb2d86dba93ae3766201eafbd5f663132546e879c8670f70f68c4c2209433d4c5167397cceacf33106d433412a52794a15fe78dcebefc7c4d0a2b126a107",
+  "amountSat": 400
+}

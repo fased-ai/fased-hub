@@ -1,0 +1,16 @@
+{
+  "id": "fased-three-bar-thrust",
+  "name": "Three-Bar Directional Thrust",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "be89368f93bddb0f31748bbfb84e2df88a8b6c03ef1194ca7f15768ffc49c0d47d29fdf2db7da5f99024cb513d12357c5c2d5537f42d156232b5c83307fde404",
+  "description": "Three Soldiers / Three Crows consecutive body expansion signaling sustained momentum.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const up1 = close > open && close > shift(close, 1);\nconst up2 = shift(close, 1) > shift(open, 1) && shift(close, 1) > shift(close, 2);\nconst up3 = shift(close, 2) > shift(open, 2);\nconst dn1 = close < open && close < shift(close, 1);\nconst dn2 = shift(close, 1) < shift(open, 1) && shift(close, 1) < shift(close, 2);\nconst dn3 = shift(close, 2) < shift(open, 2);\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", up1 && up2 && up3 && volumeRatio(20) > 1.1);\nsignal(\"short\", dn1 && dn2 && dn3 && volumeRatio(20) > 1.1);\n",
+  "signatureHex": "b61b45f8b71660279a7687e8022fb58974ebc9c364891b9a0d1dbdadc6410191cef18343441aeab293550d58e7dd419dc2014fc74c656670d3e959b2b6557709",
+  "amountSat": 400
+}
