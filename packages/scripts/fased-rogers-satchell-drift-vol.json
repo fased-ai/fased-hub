@@ -1,0 +1,16 @@
+{
+  "id": "fased-rogers-satchell-drift-vol",
+  "name": "Rogers-Satchell Drift Volatility",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0e7404f4c1679716701c0bd7452c62d9468cd461c5edaa41a0d3cdc9bd575b62fb7c5d901f6a388644c93f676e6c0aa690b031e381269b67f3219b8f8d149602",
+  "description": "Drift-independent volatility estimator suited for strongly trending crypto and tech equities.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 20, 5, 60, 1);\nconst u = log(max(high / max(open, 0.0001), 0.0001));\nconst d = log(max(low / max(open, 0.0001), 0.0001));\nconst c = log(max(close / max(open, 0.0001), 0.0001));\nconst rsVar = max(u * (u - c) + d * (d - c), 0.000001);\nconst rs = sqrt(sma(rsVar, len)) * 100;\nconst bull = crossover(close, ema(close, 20)) && rs < sma(rs, 40) * 1.3;\nconst bear = crossunder(close, ema(close, 20)) && rs < sma(rs, 40) * 1.3;\nplot(\"RS Vol %\", rs, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f8832e5e77631d054f0fc8fbc4ced9acc9aafb6f6f14855853ef3605a626012c87b228284b93ea4b17d8e10a3f589ff22284d6b1deeeb48d8c30410796b6ee09",
+  "amountSat": 400
+}

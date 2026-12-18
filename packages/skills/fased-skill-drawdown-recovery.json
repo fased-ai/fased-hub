@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-drawdown-recovery",
+  "name": "Drawdown Recovery & Capital Rebuild Coach",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9239576af800ea962191eb548c745e21ad0b5bbefb3c805cf8f856eecd8be07aa48787cfc9193e553cfc9640c752e17b9f6e95460918788cf85dc2280a85000f",
+  "description": "Structured step-down sizing protocol to recover safely from a drawdown without blowing up.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "# Drawdown Recovery & Capital Rebuild Coach\n\nStructured step-down sizing protocol to recover safely from a drawdown without blowing up.\n\n1. Cut base risk per trade by 50% immediately once drawdown crosses 5% from peak.\n2. Restrict trading strictly to A+ setups with proven positive expectancy in the Journal.\n3. Pause experimental scripts and high-beta meme coins until equity stabilizes.\n4. Step risk back up gradually only after reclaiming half the drawdown cleanly.\n5. Calculate exact recovery math so expectations stay realistic and calm.\n",
+  "signatureHex": "f87a89027f3543e9538e98a571efee23e18a7f6d1de89562c6686de22739fb2f41b62b0534432645bb37ee052d8fba55fb5acd93304a456c9e70650f10604507",
+  "amountSat": 200
+}

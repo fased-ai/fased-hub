@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-biotech-event-analyst",
+  "name": "Event-Driven & Catalyst Risk Reviewer",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "11da0dc89e69278711a6d419f47cceb0f9fb90543c12a0bfed2a498d856a6caced2636a9506be861e5e1f39cd85bc82881d308e4c79f7f78ae9643c4071ebd0c",
+  "description": "Evaluates binary corporate events, product launches, regulatory rulings, and M&A spreads.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "# Event-Driven & Catalyst Risk Reviewer\n\nEvaluates binary corporate events, product launches, regulatory rulings, and M&A spreads.\n\n1. Quantify asymmetric gap risk (downside can skip stop-loss orders on binary announcements).\n2. Compare options-implied move against historical catalyst distributions.\n3. Prefer post-announcement drift trading over gambling through binary coin-flips.\n4. Highlight liquidity droughts during halts and after-hours HIP-3 repricing.\n5. Enforce strict capped risk allocations on any event-driven exposure.\n",
+  "signatureHex": "97152f451f0cf93f89df0fdadd9ad8e1e85c702bae53d0ab45bf326f04beacf85ad8e62bb22397dcec7a432fcefb0a24e88248837fcf235fc42a0609fcefa600",
+  "amountSat": 200
+}

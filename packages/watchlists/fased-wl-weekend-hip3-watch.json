@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-weekend-hip3-watch",
+  "name": "24/7 Weekend HIP-3 Price Discovery",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "52da6d0b92622e441672bc381b3b9a64651642d7019f92f286a68de2f78947c1a965ec07b31a29775b19ca92a8fed0b5630283169229716ea1990029c73f7105",
+  "description": "Stocks, indices, and commodities trading continuously through weekends on Hyperliquid.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:SP500\",\"xyz:NDX\",\"xyz:NVDA\",\"xyz:TSLA\",\"xyz:GOLD\",\"xyz:OIL\",\"xyz:COIN\"]}",
+  "signatureHex": "4c86768dabcac8ecda0f1c16d7ca64e11d968265b543e66084bd1d3003e4b0b444206d74cc7fb5dfcc0564e4d31943f8bd1171ae1fb5c9ef310c7538848a4a0d",
+  "amountSat": 100
+}

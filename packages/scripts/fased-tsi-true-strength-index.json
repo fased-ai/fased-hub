@@ -1,0 +1,16 @@
+{
+  "id": "fased-tsi-true-strength-index",
+  "name": "True Strength Index (TSI)",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "5c676082df6a12bb7dfc1b2fb81a4c4d5afc21fcb007fe74227b70fd4ba6a2149f21b5a995a3622a965975a129c9c382664024c5cfec49212d60e72bb1fb8c07",
+  "description": "Double-smoothed price change normalized by double-smoothed absolute change.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const diff = nz(close - shift(close, 1), 0);\nconst num = ema(ema(diff, 25), 13);\nconst den = max(ema(ema(abs(diff), 25), 13), 0.0001);\nconst tsi = 100 * num / den;\nconst sig = ema(tsi, 7);\nconst bull = crossover(tsi, sig);\nconst bear = crossunder(tsi, sig);\nplot(\"TSI\", tsi, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "c14f9772b90a02b1b99ad5108dc5b1cc551c5aff80ce8402276def44bbeb25d0a7cee1bbcf20eedb0cd24ae2b2076efe395ec0c4bec7c2f33fd46812850ab908",
+  "amountSat": 400
+}

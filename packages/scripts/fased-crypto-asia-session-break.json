@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-asia-session-break",
+  "name": "Crypto Session Open Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fa0ed44fc1ce98b615e21eb0ed5d4d606fed8a215f9160aa66c991ecd52f160b0e0f451773ab8e99fdded37a9df72c97b753092340c96ef1176a472994986005",
+  "description": "Tracks 8-bar session range breakout aligned with VWAP and positive volume delta.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 8), 1);\nconst lo = shift(lowest(low, 8), 1);\nconst v = vwap();\nconst bull = crossover(close, hi) && close > v && delta > 0;\nconst bear = crossunder(close, lo) && close < v && delta < 0;\nplot(\"Session High\", hi, \"accent\", \"overlay\");\nplot(\"Session Low\", lo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "1675e9d272580da1ac69e11fdc6bc112d357dbe99076d95636d05d0d74297e5bfd340762fb2e6bb96cb59e78342eb4d6bfbf00d3a311122c2a2b7e825d4f2a02",
+  "amountSat": 400
+}

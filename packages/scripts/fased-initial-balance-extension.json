@@ -1,0 +1,16 @@
+{
+  "id": "fased-initial-balance-extension",
+  "name": "Initial Balance Range Extension",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "68c9ddb4186d8e4ec9abdbd10cc664800452fcf25eb7e28e8358eba1ab27be49184cfe16fe6d3502af23e10422b84d1851b2776b06c674767c5c254c17d8e101",
+  "description": "Auction Market Theory Initial Balance extension targeting 1.5x IB range expansion.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const ibHi = shift(highest(high, 8), 1);\nconst ibLo = shift(lowest(low, 8), 1);\nconst ibRng = ibHi - ibLo;\nconst bull = crossover(close, ibHi) && ibRng < atr(14) * 3.5;\nconst bear = crossunder(close, ibLo) && ibRng < atr(14) * 3.5;\nplot(\"IB High\", ibHi, \"accent\", \"overlay\");\nplot(\"IB Low\", ibLo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "6e38480d2745e0edbbb31e6631a647d0f418472eef2b50c599609da38d6356764a3bca74b597df53e937ee22b675b72ffa247675299a54542d7891c1adaf5609",
+  "amountSat": 400
+}

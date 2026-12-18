@@ -1,0 +1,16 @@
+{
+  "id": "fased-linreg-slope-momentum",
+  "name": "Slope Velocity Trend Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9e0704321fbf76723bad81a7ac92fa3a8f99d91889b51738223e905a901bf369cc515d21946010e034f6417beb060119b71f9f1f66bba440e4175ad35cfac002",
+  "description": "Normalized smoothed price slope measuring trend velocity and exhaustion turns.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 5, 40, 1);\nconst basis = ema(close, len);\nconst slope = (basis - shift(basis, 3)) / max(atr(14), 0.0001);\nconst bull = crossover(slope, 0.25);\nconst bear = crossunder(slope, -0.25);\nplot(\"Slope ATR\", slope, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "ec395aa325e90047f11420a44dc250dbe82279d7eecb73eff4137c3e753d3ca2da7d6b8675927d15956a033bae12f808a67e9aed389277f816d0f113a682260a",
+  "amountSat": 400
+}

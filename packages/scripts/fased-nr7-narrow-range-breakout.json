@@ -1,0 +1,16 @@
+{
+  "id": "fased-nr7-narrow-range-breakout",
+  "name": "Crabel NR7 Volatility Coil",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "09ee2a080a49d208430c173bf6604261b3dd3272a67147a8fd36a82c1d6672af7f822015a9d82c14576df25bec6e286bb142e48b07fcdd5d7b2255a3ec910308",
+  "description": "Toby Crabel 7-bar narrowest range volatility contraction preceding directional moves.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const rng = high - low;\nconst nr7 = rng <= lowest(rng, 7);\nconst bull = shift(nr7, 1) && close > shift(high, 1) && volumeRatio(20) > 1.2;\nconst bear = shift(nr7, 1) && close < shift(low, 1) && volumeRatio(20) > 1.2;\nplot(\"Range\", rng, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "a4e369eb8a3ed0ff28db257c1b6c487fd2e24edb293a1614f58b75370c32500a8c4a8df1f0a27f8e725c657738879cd5ef2bd94b5764e9102801c101f68df708",
+  "amountSat": 400
+}

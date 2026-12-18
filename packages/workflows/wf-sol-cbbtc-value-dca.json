@@ -1,0 +1,16 @@
+{
+  "id": "wf-sol-cbbtc-value-dca",
+  "name": "Solana cbBTC Smart Value DCA",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "3b245c412439cb30931b2569c26ab9e414041998f2bdbc918b118ac4d1db6e2b5c587e3839a192a79aab135727a78abcdf7096795ce8b210a6d698596f857403",
+  "description": "Accumulates wrapped Bitcoin (cbBTC) via Jupiter whenever price dips into value bands.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Solana cbBTC Smart Value DCA\",\"goalDomain\":\"trading\",\"goalObjective\":\"Accumulates wrapped Bitcoin (cbBTC) via Jupiter whenever price dips into value bands.\",\"scheduleKind\":\"interval\",\"intervalSec\":3600,\"execMode\":\"standalone\",\"venue\":\"solana\",\"symbol\":\"cbBTC\",\"scheduleSpec\":{\"intervalSec\":3600},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"60m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":3600}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"cbBTC 4h Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"cbBTC\",\"interval\":\"4h\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Signal (solana-dca-value-zone)\",\"x\":480,\"y\":80,\"config\":{\"scriptId\":\"fased-solana-dca-value-zone\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"dca_buy\",\"label\":\"Jupiter Smart DCA\",\"x\":700,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"cbBTC\",\"orderType\":\"alo\",\"maxNotionalUsd\":300}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":920,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e4\",\"source\":\"n_cond\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e5\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"solana\"],\"feeds\":[\"market_candle\"],\"scripts\":[\"fased-solana-dca-value-zone\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"solana\"],\"subtypes\":[\"dca_buy\",\"fasedscript\",\"interval\",\"market_candle\",\"reflect_4gate\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "e4c541cf2b1e1319fa5b20893d9a37eb03916f50ad0a8f1d53b5296143076f0775658539a3b120235ae5e3e91404e41a3b8de92780866d893972a59f71907809",
+  "amountSat": 550
+}

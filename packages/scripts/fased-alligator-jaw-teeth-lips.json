@@ -1,0 +1,16 @@
+{
+  "id": "fased-alligator-jaw-teeth-lips",
+  "name": "Williams Alligator Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "6c537bdcabd79bf1a8bfe26d412f163fd766098c3f39465733980019863af111fe1ef767feb254cf08e16ae31bb5dee24031dffb272431bdb67ac75058523604",
+  "description": "Classic Jaw (13), Teeth (8), and Lips (5) smoothed moving averages waking from sleep into trend.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const lips = rma(hl2, 5);\nconst teeth = rma(hl2, 8);\nconst jaw = rma(hl2, 13);\nconst bull = lips > teeth && teeth > jaw && crossover(close, lips);\nconst bear = lips < teeth && teeth < jaw && crossunder(close, lips);\nplot(\"Lips\", lips, \"accent\", \"overlay\");\nplot(\"Teeth\", teeth, \"warn\", \"overlay\");\nplot(\"Jaw\", jaw, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "d1c336a9384f0b88f319546abc13d08fe49dc7356aaac5cb808b170758e4e1f94b73eee2da2c98409045ecbfa69d16b0b5fec977c760f240ac7deff87404ec06",
+  "amountSat": 400
+}

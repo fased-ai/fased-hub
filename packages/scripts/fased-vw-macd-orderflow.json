@@ -1,0 +1,16 @@
+{
+  "id": "fased-vw-macd-orderflow",
+  "name": "Volume-Weighted MACD",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "705c8d2522b09ba90e2c9e6d16eab7ea4da8796083f146d178f804f238962273798b8a92a3766b7be3c393456b4ff2504c166ed189f7fdebfe91d8982b8b2806",
+  "description": "Replaces standard price EMAs inside MACD with VWMA(12) and VWMA(26).",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const line = vwma(close, 12) - vwma(close, 26);\nconst sig = ema(line, 9);\nconst bull = crossover(line, sig);\nconst bear = crossunder(line, sig);\nplot(\"VW-MACD\", line, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e7cfd54052334e784e7d8d42972f810f21ead18b707916e78695093efa068066849af448e11bd0116087192bf1d2738d73a5a7b0c80ad50d6173b325657c2b04",
+  "amountSat": 400
+}

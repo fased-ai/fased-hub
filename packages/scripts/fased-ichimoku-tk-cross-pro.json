@@ -1,0 +1,16 @@
+{
+  "id": "fased-ichimoku-tk-cross-pro",
+  "name": "Ichimoku TK Momentum Cross",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f0a45598b40b2aef052014dccb154f60c198ade20f41f0c6d39554257240aad3ea3d52714b707345563e6cf7c33a16e78944a0d408ecee995f215d3de1f63c07",
+  "description": "Ichimoku Tenkan-sen and Kijun-sen cross filtered by long-term 52-bar midpoint equilibrium.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const tLen = input(\"tenkanLen\", 9, 5, 20, 1);\nconst kLen = input(\"kijunLen\", 26, 15, 50, 1);\nconst tenkan = ichimokuTenkan(tLen);\nconst kijun = ichimokuKijun(kLen);\nconst mid52 = (highest(high, 52) + lowest(low, 52)) / 2;\nconst bull = crossover(tenkan, kijun) && close > mid52;\nconst bear = crossunder(tenkan, kijun) && close < mid52;\nplot(\"Tenkan\", tenkan, \"accent\", \"overlay\");\nplot(\"Kijun\", kijun, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f90caae6b1ec12762dccfdd290aeedee2dcb124e666dc5566bcd4821262672b1837237e41e1b6ca8a1a2d8a37ea4e355445d46d5e0dbf15ccd479e427e9a7a03",
+  "amountSat": 400
+}

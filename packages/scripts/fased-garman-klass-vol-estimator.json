@@ -1,0 +1,16 @@
+{
+  "id": "fased-garman-klass-vol-estimator",
+  "name": "Garman-Klass OHLC Volatility",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d2d49aad51ae48af9989fe195ea80bb8bf6ae36b21ba237c0a3de4f7e097a3b8b188cd7e8f1d1e5916814a50c956d2340e3c7526ba7ec6bf00164aff3f42d70a",
+  "description": "Efficient OHLC variance estimator weighing both intraday range and open-to-close body.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 20, 5, 60, 1);\nconst hl = log(max(high / max(low, 0.0001), 1.0001));\nconst co = log(max(close / max(open, 0.0001), 0.0001));\nconst gkVar = max(0.5 * hl * hl - 0.3863 * co * co, 0.000001);\nconst gk = sqrt(sma(gkVar, len)) * 100;\nconst bull = gk < sma(gk, 50) * 0.85 && crossover(close, highest(high, 10));\nconst bear = gk < sma(gk, 50) * 0.85 && crossunder(close, lowest(low, 10));\nplot(\"GK Vol %\", gk, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "cf4cc3f2e1d75781e0d9b12f5560b1d6efd571e399d43ae187150927087cd09e05670a724d3e896718bbb5cfa95b519adbd3d1d6a6b01f25e747c7412ed18002",
+  "amountSat": 400
+}

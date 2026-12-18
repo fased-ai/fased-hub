@@ -1,0 +1,16 @@
+{
+  "id": "fased-quant-variance-ratio",
+  "name": "Variance Ratio Regime Classifier",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "11293b3b845cc94d1b2838f4c06d3f779e129c486dcc1b2666ab36278d73b43a207bd723c1ffc1801333ecf5babd7269cc9182a47e40c774983ab026c997ae0c",
+  "description": "Compares 4-bar return variance vs 4x 1-bar variance (>1 trending, <1 mean-reverting).",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const r1 = nz(roc(close, 1), 0);\nconst r4 = nz(roc(close, 4), 0);\nconst v1 = max(stddev(r1, 30), 0.01);\nconst v4 = stddev(r4, 30);\nconst vr = (v4 * v4) / max(4 * v1 * v1, 0.0001);\nplot(\"Variance Ratio\", vr, \"accent\", \"subpane\");\nsignal(\"long\", vr > 1.15 && crossover(close, ema(close, 20)));\nsignal(\"short\", vr > 1.15 && crossunder(close, ema(close, 20)));\n",
+  "signatureHex": "8bf83c27553d3689159f73683c8475d6f0cf90e7fc39a37ae1ffe2a9825d68b7f382e2fdff86e09f8f7fc348ffbde01da8cb4ff4d0294e9b72158bd5bf73460c",
+  "amountSat": 400
+}

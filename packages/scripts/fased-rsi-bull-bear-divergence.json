@@ -1,0 +1,16 @@
+{
+  "id": "fased-rsi-bull-bear-divergence",
+  "name": "RSI Price Divergence Detector",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "af1acf7e87617ec41ed3ceb40d8f37d6d6b502fb0543d7a57b7aed6c725e179f60f87b58619c38c79f3796a35b333d0815a949d16815436b40a4c002dd0de007",
+  "description": "Spots bullish and bearish RSI momentum divergences at rolling swing extremes.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"lookback\", 14, 5, 40, 1);\nconst r = rsi(close, 14);\nconst bull = low <= shift(lowest(low, len), 1) && r > shift(lowest(r, len), 1) && r < 40 && close > open;\nconst bear = high >= shift(highest(high, len), 1) && r < shift(highest(r, len), 1) && r > 60 && close < open;\nplot(\"RSI 14\", r, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "9c45f6e62d22af0949b325a7dfa92cf281f5385dfe790489325f7c989acf26045b951672b2739be6e185f0752518a6c805f167cb5ff3d9e813f9cfe92813f90a",
+  "amountSat": 400
+}

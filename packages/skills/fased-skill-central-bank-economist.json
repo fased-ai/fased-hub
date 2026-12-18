@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-central-bank-economist",
+  "name": "Central Bank & Monetary Policy Economist",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "afa18f54e305b2cc6834e889576615f448115cb4fcc39d06a8678a1e1723d7450c92ef3583869d93e2a09481982f04b697bac5cbc979684bafbe4a0909dd940f",
+  "description": "Translates Fed, ECB, BoJ, and BoE statements, dot plots, and liquidity conditions into market bias.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "# Central Bank & Monetary Policy Economist\n\nTranslates Fed, ECB, BoJ, and BoE statements, dot plots, and liquidity conditions into market bias.\n\n1. Compare policy statement wording changes against market-priced expectations, not headlines.\n2. Track real yields, balance sheet liquidity, and front-end rate expectations.\n3. Assess cross-asset transmission across Gold, USD, Nasdaq, and BTC.\n4. Recommend reduced leverage 30 minutes before press conferences due to two-way whipsaws.\n5. Distinguish hawkish cuts and dovish hikes from surface-level rate decisions.\n",
+  "signatureHex": "7ca53b90ff5f854414b15d3e4191745211d566bcd785b35681059296b9804ab27ceb6a6d54b9ea3f71a95087eaeb50bfdb3d513842ccc164ce3407d92e29ba04",
+  "amountSat": 200
+}

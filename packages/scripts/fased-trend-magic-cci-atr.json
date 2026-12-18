@@ -1,0 +1,16 @@
+{
+  "id": "fased-trend-magic-cci-atr",
+  "name": "Trend Magic CCI + ATR",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "eb0a167f12c810a6755bebfd00f0c4b5962e401a1a4446dc61faba2cc3a80af0940329fbfc87f602d1a34f82006ae580435bccf673038b3fff317e6707daae0f",
+  "description": "CCI polarity combined with ATR trailing envelopes to separate impulsive trends from pullbacks.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const cciLen = input(\"cciLen\", 20, 10, 50, 1);\nconst atrMult = input(\"atrMult\", 1.5, 0.5, 4.0, 0.1);\nconst c = cci(cciLen);\nconst a = atr(14);\nconst bullBand = low - a * atrMult;\nconst bearBand = high + a * atrMult;\nconst bull = crossover(c, 0) && close > ema(close, 20);\nconst bear = crossunder(c, 0) && close < ema(close, 20);\nplot(\"Support ATR\", bullBand, \"accent\", \"overlay\");\nplot(\"Resist ATR\", bearBand, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e805aa7a387c8c7a0596ab6f85ea4d1a3680156e6200a71e491ffbe9180a13fcbea10b5f8b25b8f65276a957f94d48ba70fc0ba0b2008bb6c2b84854400ca20f",
+  "amountSat": 400
+}

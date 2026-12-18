@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-news-triage-editor",
+  "name": "News Signal vs Noise Triage Editor",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b8915727280e10e165a505239ae9be362a0cfecb5e516f87df7a3ae941ac77cd101e9654a7cbac8507cf919f40d6a0f92300b6fa345e56ce3e8302294d58e105",
+  "description": "Filters breaking headlines into actionable market catalysts vs recycled clickbait noise.",
+  "category": "news",
+  "verified4Gate": true,
+  "payload": "# News Signal vs Noise Triage Editor\n\nFilters breaking headlines into actionable market catalysts vs recycled clickbait noise.\n\n1. Classify every story into Tier-1 Market Mover, Tier-2 Sector Catalyst, or Tier-3 Noise.\n2. Identify the first-mover primary source and strip syndicated duplicate rewrites.\n3. Check whether price already moved (priced-in check) before proposing any reaction.\n4. Map affected tickers across Crypto, HIP-3 Stocks, Gold/Oil, and Prediction Markets.\n5. Deliver a 3-bullet executive brief in under 5 seconds of reading time.\n",
+  "signatureHex": "2342b4990d45b37d0a93047b5e2f41da4e367ff884cb54c7b3db640459df9bd252d0b2f5d05ac8d49993010ac752563adf7744d0d277f7f138b2a20deb28d004",
+  "amountSat": 200
+}

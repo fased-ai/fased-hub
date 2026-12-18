@@ -1,0 +1,16 @@
+{
+  "id": "wf-sol-jto-breakout-swap",
+  "name": "Solana JTO Base Breakout Swap",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4364b18d0c45f7f2c6e551ca3915dc2e3afe041389ea06108d75e4decebc9c5bceeb01cc15366491ae946abe5cf9c5cfe64477e876c058d1857d9f80bec4e009",
+  "description": "Executes bounded Jupiter swaps on Jito Darvas Box volume breakouts.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Solana JTO Base Breakout Swap\",\"goalDomain\":\"trading\",\"goalObjective\":\"Executes bounded Jupiter swaps on Jito Darvas Box volume breakouts.\",\"scheduleKind\":\"interval\",\"intervalSec\":1800,\"execMode\":\"hybrid\",\"venue\":\"solana\",\"symbol\":\"JTO\",\"scheduleSpec\":{\"intervalSec\":1800},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"30m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":1800}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"JTO 4h Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"JTO\",\"interval\":\"4h\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Signal (darvas-box-breakout)\",\"x\":480,\"y\":80,\"config\":{\"scriptId\":\"fased-darvas-box-breakout\"}},{\"id\":\"n_gov\",\"kind\":\"ai_governor\",\"subtype\":\"llm_eval\",\"label\":\"Risk & Volatility Check\",\"x\":700,\"y\":80,\"config\":{\"policy\":\"Risk & Volatility Check\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Guarded Execution\",\"x\":920,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"JTO\",\"orderType\":\"alo\",\"maxNotionalUsd\":300}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":1140,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_cond\",\"target\":\"n_gov\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_gov\",\"target\":\"n_act\",\"condition\":\"on_success\"},{\"id\":\"e5\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"solana\"],\"feeds\":[\"market_candle\"],\"scripts\":[\"fased-darvas-box-breakout\"],\"ai\":\"optional\"},\"capabilities\":{\"usesAi\":true,\"deterministicOnly\":false,\"venues\":[\"solana\"],\"subtypes\":[\"fasedscript\",\"interval\",\"llm_eval\",\"market_candle\",\"reflect_4gate\",\"trade_order\"],\"nodeCount\":6,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "bd4e13e331f840138889d8d8dd7371aa2367921aa286b94214359a663f04d127b6e8d8893131acc641ba5f57f1aaf32f887e01859f8cff8ff957b4d02a9eaa0a",
+  "amountSat": 550
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-ai-copilot-ops",
+  "name": "AI Copilot & Workflow Studio",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "870b51f89ae688a949c49d352fdaf6c6260fbe23ded9b2b1b2c58eaa828174ff6a6fcee3e0b021059c1acae7e029bfbd0377e1f67dbec3b3cf1f75d00300c102",
+  "description": "Split-screen AI Chat + Visual Workflow DAG canvas + live chart for conversational automation.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"quant\",\"symbol\":\"BTC\",\"rule\":\"AI Copilot & Workflow Studio: Split-screen AI Chat + Visual Workflow DAG canvas + live chart for conversational automation.\",\"preset\":\"ai_copilot_ops\",\"panes\":[\"ai_chat_copilot\",\"tasks_dag_canvas\",\"chart_context_live\",\"notifications_inbox\",\"wallet_caps_summary\"]}",
+  "signatureHex": "eda3dd384ef2fb19aebf0a39260db6d88c5cf686a5f61e9873c41f6e2dbb73012b9446c3943235fce9c3e50d2c4734eff826da3a00a420134828d691d04cba0a",
+  "amountSat": 250
+}

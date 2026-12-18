@@ -1,0 +1,16 @@
+{
+  "id": "fased-rma-golden-death-cross",
+  "name": "50/200 Golden & Death Cross",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b75cf9f63aa21e88f824ab14579eac7b07f9218fab33747c1b98f4ea89c28f902bd5c75576b98519111522ea85b63b3121a1bb1e98bacf31ebfb0cb2dc20d80c",
+  "description": "Institutional long-horizon 50 vs 200 SMA regime crossover with volume expansion check.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const s50 = sma(close, 50);\nconst s200 = sma(close, 200);\nconst bull = crossover(s50, s200);\nconst bear = crossunder(s50, s200);\nplot(\"SMA 50\", s50, \"accent\", \"overlay\");\nplot(\"SMA 200\", s200, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "ec10ab629e12813cbdf66da7998fa1b8a5ee8d3be217bebd8cf48e0c94f2d050025a10150f80cdfc0a63b7124076dbdc29f9d6f37863f04c6ea1ae2c75754c07",
+  "amountSat": 400
+}

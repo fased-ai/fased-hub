@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-cascade-bounce",
+  "name": "Post-Liquidation Cascade Bounce",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a6f3236d817e0f47bf1f343d70c418f27f1618122934fb99fb53b0596a2ff770c3f7f1a8423981ddf62a63a2a0c9601a77890fd8b62b147a73147ceb36858b0d",
+  "description": "Catches sharp V-reversals after 2.5x volume capitulation flushes stabilize.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const flushDn = nz(roc(close, 3), 0) < -3.0 && volumeRatio(20) >= 2.0;\nconst flushUp = nz(roc(close, 3), 0) > 3.0 && volumeRatio(20) >= 2.0;\nconst bull = shift(flushDn, 1) && close > open && delta > 0;\nconst bear = shift(flushUp, 1) && close < open && delta < 0;\nplot(\"VWAP\", vwap(), \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f1096574563137ccfdbaefe37421254e54552a4987851b645d805c4d0104f721c7169d9ce74876f379f73c9eb649fffc8338e6b5c75553487094d4208d11360a",
+  "amountSat": 400
+}

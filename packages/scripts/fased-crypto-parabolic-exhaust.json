@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-parabolic-exhaust",
+  "name": "Parabolic Exhaustion Reversal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "98f6b3a0437fa99966200a90430a5f0c83adf5f752103eab76f6880190aebc25b2364bd12d3f3167f8cae354ce72f47c3fafa678dc7c2627adc9ac8e035ccc0a",
+  "description": "Flags extreme vertical crypto runs (>3 ATR above 20 EMA) reversing on heavy sell delta.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const e20 = ema(close, 20);\nconst ext = (close - e20) / max(atr(14), 0.0001);\nconst bear = ext > 3.0 && close < open && delta < 0;\nconst bull = ext < -3.0 && close > open && delta > 0;\nplot(\"ATR Extension\", ext, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "1eeb488f6e683095c264f7cae2b4e66dd3dfb6dfbb82b26b77ebbc47ae3e0f901423c7a7d7322578a5eaf3ddc110a8f585ce41ae09581451a08ff658eb0f0e01",
+  "amountSat": 400
+}

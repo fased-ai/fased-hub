@@ -1,0 +1,16 @@
+{
+  "id": "fased-hl-maker-alo-mean-rev",
+  "name": "Hyperliquid Alo Maker Mean Rev",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "677a6cf7a15da387fb3f0b7fa220983a3956195b1d7bfb0a238e0fa2f43fd48e1f8a9ee3eaef235a280fe0a2277026ecf8e45b9c4e9e0fc136ca9815863d0b0f",
+  "description": "Tight 1.6-sigma Bollinger reversion tuned for zero-slippage Hyperliquid Post-Only Alo fills.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const up = bbUpper(close, 20, 1.6);\nconst lo = bbLower(close, 20, 1.6);\nconst mid = bbBasis(close, 20);\nconst bull = low <= lo && close > lo && adx(14) < 28;\nconst bear = high >= up && close < up && adx(14) < 28;\nconst ex = crossover(close, mid) || crossunder(close, mid);\nplot(\"Alo Up\", up, \"warn\", \"overlay\");\nplot(\"Alo Lo\", lo, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "92d6cf90c84832c20a706e07f1fb84be556a3ff0dc06eb280196850a9881ee4b54833ec0ef27f7865045cff5b744ace57b0bedc2418e1556e8559ba18a176500",
+  "amountSat": 400
+}

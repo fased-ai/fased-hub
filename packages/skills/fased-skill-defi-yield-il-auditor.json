@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-defi-yield-il-auditor",
+  "name": "DeFi Yield & Impermanent Loss Auditor",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b9531cfefdebe6c9fe7f5615fcc444ed0d2cbd7a42b54c7505e7055d40f230cc00d98e45d8780d9ccfd4ae8d7e81ac98c913f7f43428f5b27377237728e89f03",
+  "description": "Evaluates LST yields, LP fee APR vs impermanent loss, smart-contract risk, and funding carry.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "# DeFi Yield & Impermanent Loss Auditor\n\nEvaluates LST yields, LP fee APR vs impermanent loss, smart-contract risk, and funding carry.\n\n1. Separate sustainable real fee yield from temporary inflationary token emissions.\n2. Model impermanent loss across ±25% and ±50% price moves vs projected LP fee income.\n3. Audit protocol TVL stability, oracle dependencies, and withdrawal queue depth.\n4. Compare risk-adjusted net APY against simple staked SOL or delta-neutral carry.\n5. Highlight single points of failure before deploying capital.\n",
+  "signatureHex": "6d8c44a543029ec9e4028d6bab4c71a573dc9f9e6eef143860c007880eda75b63076d239ceb6ce1936c71f9bcc78a3200e661a52cb82a7f3587a742060f0070e",
+  "amountSat": 200
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-darvas-box-breakout",
+  "name": "Darvas Box Range Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d93a9c54c076d81bc2c1df6130e30a6e0b2635653286a31d7ebed29adaa80ed59defdd6391158a9de360f8c684d4b1241944157dd16abc7fdc25c1a7e0f26c06",
+  "description": "Nicolas Darvas box top/bottom breakout confirmed by rising volume and trend filter.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const boxTop = shift(highest(high, 18), 1);\nconst boxBot = shift(lowest(low, 18), 1);\nconst bull = crossover(close, boxTop) && volumeRatio(20) >= 1.4 && close > sma(close, 50);\nconst bear = crossunder(close, boxBot) && volumeRatio(20) >= 1.4 && close < sma(close, 50);\nplot(\"Box Top\", boxTop, \"accent\", \"overlay\");\nplot(\"Box Bottom\", boxBot, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0cd82d8ed7dd80086f3d6a7443cf2a39c29e555383d9e3c5af35365a27f094f6a9e968f490f7875dfaea6e2e36ed543cd3855dc21f93c8d57c83620079702d0f",
+  "amountSat": 400
+}

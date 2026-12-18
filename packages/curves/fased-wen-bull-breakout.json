@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-bull-breakout",
+  "name": "WEN Bull Breakout Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "58f6b5ac222e4d2a93c4f8ba5455172eb0bd65a296fa5e5be466b2c75f093bf6c821bb413f2d6f2ef082bd7e25f5e449a21d714177607c32fb5fdae0b9e6cd0a",
+  "description": "Aggressive 0/10/25/35/30 upside expansion curve for strong upward BTC momentum runs.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Bull Breakout Curve\",\"preset\":\"bull-breakout\",\"weights\":[0,10,25,35,30]}",
+  "signatureHex": "4e11562bc31bb071376e47b0b2f83ab0e0370c5f5a29b50432651f2a2f55796d981cc253e29de0cf3ab724ec9f6435afecd139f858d37a1b8d12e96e087b0909",
+  "amountSat": 300
+}

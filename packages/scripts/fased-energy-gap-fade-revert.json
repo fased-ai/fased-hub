@@ -1,0 +1,16 @@
+{
+  "id": "fased-energy-gap-fade-revert",
+  "name": "Energy Gap Spike Mean Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9e6718beae381121e1edabb20eed2e8e23d9e5ef567775b1ab70f3fc06bab6d93eb358400f2162d143c9d614ebcc5dee08a2a4be1940d146cc8a67058ad3710b",
+  "description": "Fades extreme overnight energy supply-headline spikes reverting to 20-bar midline.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const z = zscore(close, 20);\nconst bear = z > 2.3 && close < open;\nconst bull = z < -2.3 && close > open;\nconst ex = abs(z) < 0.3;\nplot(\"Energy Z\", z, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "200f1768ea25eaf457a7ff7954c08a126d98c13832e1b6572423a98ab7420f1c2939ca637dce027640054d9d8bb102194ebd758d7ae48b1d2953120af62eec02",
+  "amountSat": 400
+}

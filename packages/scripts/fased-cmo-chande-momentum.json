@@ -1,0 +1,16 @@
+{
+  "id": "fased-cmo-chande-momentum",
+  "name": "Chande Momentum Oscillator",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "94739fcc545e8b9f19e939dd2ae9b34329a5afd2d0454f94764a5cc59d5000f27956108495d610a3d20467ef367e4cc1a67c878af6c5bbf48594b2c89972370a",
+  "description": "Balanced net up-vs-down bar momentum scaled from -100 to +100.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 5, 40, 1);\nconst chg = nz(close - shift(close, 1), 0);\nconst up = sma(max(chg, 0), len);\nconst dn = sma(max(-chg, 0), len);\nconst cmo = 100 * (up - dn) / max(up + dn, 0.0001);\nconst bull = crossover(cmo, -50);\nconst bear = crossunder(cmo, 50);\nplot(\"CMO\", cmo, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "47f3e43495df42136e208cdfa256670e2e1a84cb8ca9bb2747b0a5eafa039c971051fdb886f7c4878128f3d9d252559bbc84a6cf6371d369f856e2682d022f0a",
+  "amountSat": 400
+}

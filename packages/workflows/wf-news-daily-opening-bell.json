@@ -1,0 +1,16 @@
+{
+  "id": "wf-news-daily-opening-bell",
+  "name": "Daily Opening Bell AI Briefing",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "56930f90655cb89ab1217e334ac8c9abf4c889a6919a586043c6411ef524afe0b4a6d51b3835e99555b4dd925f5c4a5c7b86b11483919d1ae4c996735de65905",
+  "description": "Compiles overnight BTC, funding, HIP-3 pre-market gaps, and macro calendar into Telegram.",
+  "category": "news",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Daily Opening Bell AI Briefing\",\"goalDomain\":\"trading\",\"goalObjective\":\"Compiles overnight BTC, funding, HIP-3 pre-market gaps, and macro calendar into Telegram.\",\"scheduleKind\":\"cron\",\"intervalSec\":3600,\"execMode\":\"hybrid\",\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"scheduleSpec\":{\"intervalSec\":3600},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"cron\",\"label\":\"60m Schedule\",\"x\":40,\"y\":80,\"config\":{\"schedule\":\"*/15 * * * *\"}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"story_cluster\",\"label\":\"BTC 1h Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"interval\":\"1h\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"news_gate\",\"label\":\"Overnight Market Digest\",\"x\":480,\"y\":80,\"config\":{\"rule\":\"Overnight Market Digest\"}},{\"id\":\"n_gov\",\"kind\":\"ai_governor\",\"subtype\":\"llm_eval\",\"label\":\"Overnight Market Digest\",\"x\":700,\"y\":80,\"config\":{\"policy\":\"Overnight Market Digest\"}},{\"id\":\"n_notify\",\"kind\":\"notify\",\"subtype\":\"notify_alert\",\"label\":\"Send Morning Brief\",\"x\":920,\"y\":80,\"config\":{\"channels\":[\"inbox\",\"telegram\"],\"severity\":\"high\"}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":1140,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_cond\",\"target\":\"n_gov\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_gov\",\"target\":\"n_notify\",\"condition\":\"on_success\"},{\"id\":\"e5\",\"source\":\"n_notify\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"hyperliquid\"],\"feeds\":[\"story_cluster\"],\"scripts\":[],\"ai\":\"optional\"},\"capabilities\":{\"usesAi\":true,\"deterministicOnly\":false,\"venues\":[\"hyperliquid\"],\"subtypes\":[\"cron\",\"llm_eval\",\"news_gate\",\"notify_alert\",\"reflect_4gate\",\"story_cluster\"],\"nodeCount\":6,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "1dc9c4cc03032151cf13e13de4a4ba7c75f55b7bc0c26d1feb068f0097029c4f6f1f5fb9141258feac894ef566852c8670e7b6124ebb954336c1a586e607dd02",
+  "amountSat": 550
+}

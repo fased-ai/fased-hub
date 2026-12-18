@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-parabolic-short",
+  "name": "Climax Blow-Off Reversal Short",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "5bf55835910add94f8b0c3e11f289c9e9a9414852c1bd494fa11f380804c8d70745156969f9ed3b11ee1914026a000d18be2e73180e6b0735b4a13746d2c1b0e",
+  "description": "Fades exhausted parabolic equity spikes >3.2 ATR above 20 EMA closing near bar low.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const e20 = ema(close, 20);\nconst ext = (close - e20) / max(atr(14), 0.0001);\nconst bear = ext >= 3.2 && close < hl2 && rsi(close, 14) > 78;\nplot(\"EMA 20\", e20, \"muted\", \"overlay\");\nsignal(\"short\", bear);\n",
+  "signatureHex": "6c08495c9b477225980ecfa8aacd7af7ad5e4948a3ba4438c77cabfdbc64b51514a28d2989173a0c9381eff1d0edaeb7ce4794c9be15b65aa292f82bd0083405",
+  "amountSat": 400
+}

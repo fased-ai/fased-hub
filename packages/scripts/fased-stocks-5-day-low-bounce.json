@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-5-day-low-bounce",
+  "name": "5-Bar Low Equity Mean Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "917b5968d2abc0b7886aa4e2d64c3b02276fa3e7c7973a7bc3259502848e8ff09c207acace60f18fc78a7b7420ce8d1614c4d11c5aa2ac219c7a988d116d5a01",
+  "description": "Buys quality uptrend stocks (>100 SMA) sweeping a fresh 5-bar low and snapping back.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const bull = close > sma(close, 100) && low <= shift(lowest(low, 5), 1) && close > open;\nconst ex = close > shift(high, 1);\nplot(\"SMA 100\", sma(close, 100), \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "ef36870a2defac3deb9f0ef2d2e20870989db87144f4adeca077e287d10dec3d1fa07eeca67e36b370719c35e9b45df4ff458519a3613eb969eb0eda5fbe160c",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-pivot-classic-breakout",
+  "name": "Classic Pivot Point Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "aa2b61ea532e257dbe63824cf7c0813a4dae42bf31dd946930fd6111a62e3b26f53a2efc97c57743f841fcadfafa7fea3000561ffe8fe7b698cdb7f29210ea02",
+  "description": "Computes rolling Floor Trader Pivot, R1, and S1 levels for intraday breakout entries.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const pHi = shift(highest(high, 24), 1);\nconst pLo = shift(lowest(low, 24), 1);\nconst pCl = shift(close, 1);\nconst pp = (pHi + pLo + pCl) / 3;\nconst r1 = 2 * pp - pLo;\nconst s1 = 2 * pp - pHi;\nconst bull = crossover(close, r1);\nconst bear = crossunder(close, s1);\nplot(\"PP\", pp, \"muted\", \"overlay\");\nplot(\"R1\", r1, \"accent\", \"overlay\");\nplot(\"S1\", s1, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "d18865420130b69d817a0c37bb09e5820224b64fb182e65ff6455a04f92a9647875cec9c41b56c2f626979c9190600fdc586354d97bcc835d809c48a675b6704",
+  "amountSat": 400
+}

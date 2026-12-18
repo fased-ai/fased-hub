@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-crypto-l1-bluechips",
+  "name": "Crypto Layer-1 Blue Chips",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "22b6864ef5875afc9d6f5f88a328b0301085c1788cb27d0b72f0fdf1cf0b81f93bcd32b9d2f2b59f0bf8bf2a051d25c5ec03c6c00d50cc9b443ccf9f01149e02",
+  "description": "Highest-liquidity Layer-1 blockchain perpetuals across Hyperliquid and Lighter.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"lighter\",\"binance\"],\"symbols\":[\"BTC\",\"ETH\",\"SOL\",\"BNB\",\"AVAX\",\"SUI\",\"NEAR\",\"ATOM\",\"TON\"]}",
+  "signatureHex": "474bc1df7bd16bc229b56e0669c996b3ffe21f6d69aac53e5ede7992dc438966f23296cf88b4c3e864e5206d51bd68853917ae5840338969fbef04c90d0a200c",
+  "amountSat": 100
+}

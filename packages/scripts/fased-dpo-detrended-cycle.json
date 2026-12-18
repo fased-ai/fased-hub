@@ -1,0 +1,16 @@
+{
+  "id": "fased-dpo-detrended-cycle",
+  "name": "Detrended Price Cycle Oscillator",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9143200ca2fd38c87d64dd8711630c3b35f1c48b625f66ea384438850a9bc514d86c867e029f963d231e3a2af9304c001a8412a5dc64af96a6e08067a67c2801",
+  "description": "Strips long-term trend from price to isolate short-term cyclic peaks and troughs.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 20, 8, 60, 1);\nconst dpo = close - sma(close, len);\nconst z = zscore(dpo, len);\nconst bull = crossover(z, -1.5);\nconst bear = crossunder(z, 1.5);\nplot(\"DPO Z\", z, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "cbe6813fefdfbef9d72f4043881d42400bd3fa25a074a1ab1f434f4c43236abf88a933104344208a27ca7026b1a01c238689f2887d977ef7d307904ed88e5605",
+  "amountSat": 400
+}

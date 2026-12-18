@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-mean-rev-ibs",
+  "name": "Internal Bar Strength (IBS) Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ac9fe507a3b161a14a9be2f750e09e6e912b0b606b1186e652997f6ef7edf0d2553d474e6db3d10985d42d098d8bf2f3083a8a858af43d39645a2b707a343600",
+  "description": "Quantitative equity IBS edge: buy low close-location (<0.15) in uptrends, exit high (>0.85).",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const ibs = (close - low) / max(high - low, 0.0001);\nconst bull = close > sma(close, 100) && ibs < 0.15;\nconst ex = ibs > 0.85;\nplot(\"IBS\", ibs, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "137993cc8dc7ddcca8207414c2f4f298e3f0c21e799c970526cc83491a29d90b7ae7e8ef88ac4a0e2fddfedca8ab8350bebed0ec0672b297c4da850894744608",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-obv-divergence-reversal",
+  "name": "OBV Swing Divergence Reversal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "5607a141854e4573ae2312c648fd02909f604db4b83d9eb275eaaebb7653ea80bba1298ae9df9285ac54f560b3dd01f9b5ed493036ed0c9f8df4437ffc899a03",
+  "description": "Identifies stealth accumulation or distribution when OBV diverges from price swings.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const o = obv();\nconst bull = low <= shift(lowest(low, 15), 1) && o > shift(lowest(o, 15), 1) && close > open;\nconst bear = high >= shift(highest(high, 15), 1) && o < shift(highest(o, 15), 1) && close < open;\nplot(\"OBV\", o, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "02095779650390ab2004c314a66d13e439e18d5201a328c6c6582137edd97ad23874d1b1e1f868ae588662a8fc9275ea38ab397ef8d349303b26cb10139c2602",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-macd-hist-divergence",
+  "name": "MACD Histogram Divergence",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b7d5686a9adc421240c0e36b98a2df251699a65e725bed761e5808f967ec16f5033ff541e95b9e4c3aa2cf2782395a9e78d5b4554b545383f25ae90d8dbd3c06",
+  "description": "Detects weakening momentum when price prints a new extreme against shrinking MACD histogram.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const mh = macdHist(close, 12, 26, 9);\nconst bull = low <= shift(lowest(low, 16), 1) && mh > shift(lowest(mh, 16), 1) && mh < 0 && rising(mh, 1);\nconst bear = high >= shift(highest(high, 16), 1) && mh < shift(highest(mh, 16), 1) && mh > 0 && falling(mh, 1);\nplot(\"MACD Hist\", mh, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "ddbe2b719001a8d86b11f93a79fd92f9b278a8a2b503b8de241ebae1dd2a4b38443d9717b47ee6624bb328ac7d38045630cde3cc96b77b5b1d5bd6632f82890a",
+  "amountSat": 400
+}

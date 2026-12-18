@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-global-equity-indices",
+  "name": "Global Equity Index Benchmarks",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "58e2ca115427e34bde5551fd520596a0f11ff79e479c13e5633a6d6fe5fe1ac42159e2700430c0aab29cb3408cf3e561cc067f2c0e8bba003a924e8ec627f105",
+  "description": "Major US and international equity indices for macro regime tracking.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:SP500\",\"xyz:NDX\",\"xyz:DJI\",\"xyz:RUT\",\"xyz:DAX\",\"xyz:NIKKEI\"]}",
+  "signatureHex": "94104c7f856c0d8ca5d820450e20f3dd1f20b545f86ff0000a64b29be3bd8f8d22ab624651d140977071992e239b602dc5208abb3600b20809670d393d12af02",
+  "amountSat": 100
+}

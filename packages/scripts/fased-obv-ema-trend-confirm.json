@@ -1,0 +1,16 @@
+{
+  "id": "fased-obv-ema-trend-confirm",
+  "name": "OBV EMA Accumulation Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "38e6e6524d565dc2e6a3c34b624eefe7df0b7f5a88810696b60f1d67cde490511c47ebd5658bbcf450355ebaaafae4914f6ff029ba9daf4c18f823e6c9ecbd07",
+  "description": "On-Balance Volume crossing its 21-bar EMA to confirm genuine volume sponsorship.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const o = obv();\nconst oSig = ema(o, 21);\nconst bull = crossover(o, oSig) && close > ema(close, 21);\nconst bear = crossunder(o, oSig) && close < ema(close, 21);\nplot(\"OBV\", o, \"accent\", \"subpane\");\nplot(\"OBV EMA\", oSig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f3c4ee948c7169b610f54e4fce668360bb846056d905f8e493d30e0febcdbcd890d2b3a3126e06c51361f28f001ad5aede505c8d3daa6b74cce108087810d70c",
+  "amountSat": 400
+}

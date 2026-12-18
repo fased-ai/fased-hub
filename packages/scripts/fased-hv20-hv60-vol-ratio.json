@@ -1,0 +1,16 @@
+{
+  "id": "fased-hv20-hv60-vol-ratio",
+  "name": "HV20 / HV60 Volatility Regime Ratio",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "de14ec7a2e4fa97b22bce554a6738bed9962f81f11c1e0a2d8b472454e74fc829292196306418f9fa5261463714b5f4f45d76de701a949e0244a8d9a43b20f05",
+  "description": "Identifies volatility compression (ratio < 0.7) vs panic expansion (ratio > 1.4).",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const ret = nz(roc(close, 1), 0);\nconst hv20 = stddev(ret, 20);\nconst hv60 = max(stddev(ret, 60), 0.0001);\nconst ratio = hv20 / hv60;\nconst bull = shift(ratio, 1) < 0.75 && ratio >= 0.75 && close > ema(close, 20);\nconst bear = shift(ratio, 1) < 0.75 && ratio >= 0.75 && close < ema(close, 20);\nplot(\"HV20/HV60\", ratio, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "247a1b604b1603563c648aac38b3db74031050d9bd89158bfdcca7fd0ceaeba7c5173d8dd71728624bbbe2d90302193995656004c5efc8ade83ddba430baee04",
+  "amountSat": 400
+}

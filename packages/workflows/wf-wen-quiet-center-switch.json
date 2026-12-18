@@ -1,0 +1,16 @@
+{
+  "id": "wf-wen-quiet-center-switch",
+  "name": "WEN Low-Vol Center Curve Alert",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "97921424cef6f42aa95e7dc993e05cc8cf53879e426e58c4ce382c9476da3209c48daeb2d3baf246a2b531e2a556fc07e12e659d87fb75651d4cb1751d31ad03",
+  "description": "Alerts when BTC enters tight low-volatility chop suited for the Center Sniper WEN curve.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"WEN Low-Vol Center Curve Alert\",\"goalDomain\":\"trading\",\"goalObjective\":\"Alerts when BTC enters tight low-volatility chop suited for the Center Sniper WEN curve.\",\"scheduleKind\":\"interval\",\"intervalSec\":600,\"execMode\":\"standalone\",\"venue\":\"solana\",\"symbol\":\"BTC\",\"scheduleSpec\":{\"intervalSec\":600},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"10m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":600}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"BTC 10m Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"BTC\",\"interval\":\"10m\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Signal (choppiness-index-filte)\",\"x\":480,\"y\":80,\"config\":{\"scriptId\":\"fased-choppiness-index-filter\"}},{\"id\":\"n_notify\",\"kind\":\"notify\",\"subtype\":\"notify_alert\",\"label\":\"Suggest Center Curve\",\"x\":700,\"y\":80,\"config\":{\"channels\":[\"inbox\",\"telegram\"],\"severity\":\"high\"}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":920,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e4\",\"source\":\"n_cond\",\"target\":\"n_notify\",\"condition\":\"on_signal\"},{\"id\":\"e5\",\"source\":\"n_notify\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"solana\"],\"feeds\":[\"market_candle\"],\"scripts\":[\"fased-choppiness-index-filter\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"solana\"],\"subtypes\":[\"fasedscript\",\"interval\",\"market_candle\",\"notify_alert\",\"reflect_4gate\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "44e6a16edbaaa63854c285a84a21e074d2c7582250a5b55baecdfb7c9f24456564779588b492260df4cd846bc0f6de9c0a91c7e318cb2a0d0e60eac28bd2900f",
+  "amountSat": 550
+}

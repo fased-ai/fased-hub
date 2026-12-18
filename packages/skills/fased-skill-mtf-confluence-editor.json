@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-mtf-confluence-editor",
+  "name": "Multi-Timeframe Confluence Summarizer",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "106e13b935528bcf9d269e73d68606d94e895bcc307fdbcd28bd2707bb7308ebef6453dc11c610a0bae6c36cfb5b108ee6b6fcce16febd24c2a0e2f2dc306b09",
+  "description": "Synthesizes 15m, 1H, 4H, and Daily trend, key levels, and orderflow into one unified trade map.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "# Multi-Timeframe Confluence Summarizer\n\nSynthesizes 15m, 1H, 4H, and Daily trend, key levels, and orderflow into one unified trade map.\n\n1. Start top-down: Daily bias -> 4H structure -> 1H key levels -> 15m execution trigger.\n2. Clearly highlight timeframe conflicts (e.g., Daily bull vs 15m overbought).\n3. List exact nearest support, resistance, VWAP, and volume POC prices.\n4. State both the bullish trigger scenario and the bearish invalidation scenario.\n5. Keep output crisp, scannable, and directly actionable on the chart.\n",
+  "signatureHex": "bb785aa8665b431f80a9f5cb55cdf12e85ec5f8b23a6305643c034fdc75ecc9ff2fda8ff1dfac25f38c8e0a51e512cbb633f3aea598bdc69cdf0aa6b29589100",
+  "amountSat": 200
+}

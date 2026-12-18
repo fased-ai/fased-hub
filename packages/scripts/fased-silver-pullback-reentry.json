@@ -1,0 +1,16 @@
+{
+  "id": "fased-silver-pullback-reentry",
+  "name": "Silver Trend Dip Re-Entry",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "18f2bde69e0983d963e796aa6d5f3985b81e43550f779ecf6c59c4c39637d941978af44e2210d38beda721956296d7903f136fe5c104b4006320d7205be98604",
+  "description": "Enters sharp Silver pullbacks when RSI(7) resets below 35 inside a macro uptrend.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const up = close > ema(close, 50);\nconst r7 = rsi(close, 7);\nconst bull = up && crossover(r7, 35);\nconst bear = !up && crossunder(r7, 65);\nplot(\"RSI 7\", r7, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "9c92f6c528e705e3a7a32e1c09c92dde0e12c51c7a33ad48c5ca101a5aad7203380d41be13a18a0a12db665b7191e4f9c6b68274821a9e4bb2ca59dc3f5b010b",
+  "amountSat": 400
+}

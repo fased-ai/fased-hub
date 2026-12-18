@@ -1,0 +1,16 @@
+{
+  "id": "fased-bollinger-pctb-reversion",
+  "name": "Bollinger %B Extreme Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8b34cb2f6ccd7f28110abd8e0186220268236fbc7171dd6b2e225688f2c6bff176237273225cf10f1c09cbce9572ce0e09d0bb9886f81398dbc7271420454f04",
+  "description": "Tracks exact price location inside Bollinger Bands and signals re-entry from outer excursions.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 20, 10, 50, 1);\nconst up = bbUpper(close, len, 2.0);\nconst lo = bbLower(close, len, 2.0);\nconst pctB = (close - lo) / max(up - lo, 0.0001);\nconst bull = crossover(pctB, 0.05);\nconst bear = crossunder(pctB, 0.95);\nplot(\"%B\", pctB, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "5f8c588d1bf021e670bd81645b51eab687070e4271b876b65be78cdd8e5d088fe475d8586e658eeb187f4d63d6d46eceddf483076f7d4a49e957e0c9f1bacd01",
+  "amountSat": 400
+}

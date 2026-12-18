@@ -1,0 +1,16 @@
+{
+  "id": "fased-quant-risk-parity-weight",
+  "name": "Inverse-Volatility Weight Signal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "dfa04d8a980b4054252548ff896b85b7faf6e9c66f77f910a63f7cd77d7ff4818c3857d89af243f5e4962dc19e34d65311490545dea502caeb17ea5e1b62830b",
+  "description": "Outputs normalized inverse-ATR sizing weight (0..1) for multi-asset risk parity books.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const rv = atr(20) / max(close, 0.0001) * 100;\nconst w = clamp(1.5 / max(rv, 0.25), 0.1, 1.0);\nplot(\"Parity Weight\", w, \"accent\", \"subpane\");\nsignal(\"long\", w > 0.5 && crossover(close, ema(close, 30)));\nsignal(\"exit\", crossunder(close, ema(close, 30)));\n",
+  "signatureHex": "91a592360743aad22194a326a0f5347b42bce854ef273f53f0fe2e3115ef548add85a1451db0c77a07682d8f691fde34160cf828e4b418d0ed40b1eb657d7202",
+  "amountSat": 400
+}

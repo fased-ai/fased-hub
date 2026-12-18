@@ -1,0 +1,16 @@
+{
+  "id": "fased-vol-shock-circuit-detector",
+  "name": "3-Sigma Volatility Shock Guard",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "93cf8b1db02c719c4851fc71e588f5bf8bc86ded1d0c0f56cd8b4699ddd9be3a5aff30d4b7ba6c99860c87fc63f83bdfb2dec78fc95bf9e2e11f84fbb051f803",
+  "description": "Flags abnormal 3-sigma single-bar moves to trigger protective de-risking or mean-reversion alerts.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const ret = nz(roc(close, 1), 0);\nconst z = zscore(ret, 30);\nconst shockUp = z >= 3.0;\nconst shockDn = z <= -3.0;\nplot(\"Return Z-Score\", z, \"warn\", \"subpane\");\nsignal(\"long\", shockDn);\nsignal(\"short\", shockUp);\n",
+  "signatureHex": "87c85bfcec5297e1761c85895b8f60b62c1d5eac1b0ac195190987edcf22cef354f9541eb1dffa2f0dbea8acc1963fc61b175646af9e156951b9a8834f538a0c",
+  "amountSat": 400
+}

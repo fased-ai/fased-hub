@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-fx-g10-carry",
+  "name": "FX G10 & Carry Trade Strategist",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4e6482ea53cfb72d6842c13a2e4634ae278e1ce641310941c294af3fe7dd0fce904ba05a0212518210c320cbf186605b5e539f85a3b8f7c788490d5c7cba1a02",
+  "description": "Evaluates rate differentials, central bank divergence, and London/NY session liquidity flows.",
+  "category": "fx",
+  "verified4Gate": true,
+  "payload": "# FX G10 & Carry Trade Strategist\n\nEvaluates rate differentials, central bank divergence, and London/NY session liquidity flows.\n\n1. Rank currencies by central bank policy divergence and 2-year yield spreads.\n2. Verify volatility regime is calm before endorsing carry exposure (high vol unwinds carry).\n3. Align intraday setups with Tokyo range, London sweep, and NY continuation sessions.\n4. Watch JPY and CHF safe-haven flows as cross-asset risk-off early warnings.\n5. Specify exact macro event risks on the week's calendar.\n",
+  "signatureHex": "4a6db1c2d103bcb7d40a79fd5a34b24d8d575dcfcef3ba66acb472a46a690457f35f7fce220f75357ced3f4bcaac515ccd2746335fc79e162cc130a8882a6301",
+  "amountSat": 200
+}

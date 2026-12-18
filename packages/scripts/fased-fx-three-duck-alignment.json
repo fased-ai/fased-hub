@@ -1,0 +1,16 @@
+{
+  "id": "fased-fx-three-duck-alignment",
+  "name": "FX 3-Duck Multi-SMA Alignment",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "70306ef59529eb03c2894cd48bb6bd0c79b2bc5d371fd46116fc8fa00a18c64b8b5b562153ecce418f35678ce596bd05db6d0f3c48be0ecdb612356c15d4b900",
+  "description": "Andy Perry classic 3-horizon SMA(60) multi-timeframe alignment proxy for FX trends.",
+  "category": "fx",
+  "verified4Gate": true,
+  "payload": "const s15 = sma(close, 15);\nconst s60 = sma(close, 60);\nconst s180 = sma(close, 180);\nconst bull = close > s15 && s15 > s60 && s60 > s180 && crossover(close, shift(highest(high, 5), 1));\nconst bear = close < s15 && s15 < s60 && s60 < s180 && crossunder(close, shift(lowest(low, 5), 1));\nplot(\"SMA 60\", s60, \"accent\", \"overlay\");\nplot(\"SMA 180\", s180, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "997bc45ae4b90c9e4b4f47abfd39fa1fe808d2c736458f0963e0ac6c61e214da02dbe748abdef36efb7b4b361965b1710da05e4b2c700c97e63eb56b394ca40b",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-quant-autocorr-momentum",
+  "name": "Return Persistence Regime Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "030096dd9fff926d86b65793f7df4eb595c2760a5619e0a19ed363ded057a531129f74ac07caa7fecef85e906f4e1550cc45d921ffe345a197c3f13ec20db20d",
+  "description": "Measures whether consecutive returns share sign (trending) vs alternate (choppy).",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const r = nz(roc(close, 1), 0);\nconst sameSign = (r * nz(shift(r, 1), 0)) > 0 ? 1 : -1;\nconst persist = sma(sameSign, 20);\nplot(\"Persistence\", persist, \"accent\", \"subpane\");\nsignal(\"long\", persist > 0.15 && crossover(close, ema(close, 20)));\nsignal(\"short\", persist > 0.15 && crossunder(close, ema(close, 20)));\n",
+  "signatureHex": "a83dc3e93e48c277a2c2843891ba2541fa87e0757d4fdf4c90e7e40a6a3c807e18c4585a95a2f337e70188ab71109bc5213bb5bc0b4cb145d32fc273258eaf05",
+  "amountSat": 400
+}

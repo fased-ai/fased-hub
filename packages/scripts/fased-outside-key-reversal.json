@@ -1,0 +1,16 @@
+{
+  "id": "fased-outside-key-reversal",
+  "name": "Outside Bar Key Reversal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ee035938bdf9e59d7fdf456248116ad91e112cb53d6d71b4d6cf77c72570720f6d249727048e41efd066d483dcf55e427d6fa27b53265949e8eddb43cb6bc806",
+  "description": "Wide outside bar sweeping both prior extremes and closing decisively in reversal direction.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const outside = high > shift(high, 1) && low < shift(low, 1);\nconst bull = outside && close > shift(high, 1) && rsi(close, 14) < 48;\nconst bear = outside && close < shift(low, 1) && rsi(close, 14) > 52;\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "9867f728b068bd3f15d015aab7bce7b5ba776dffd2a24a855a4c0c83beaa5647f12b8b900afc5cf4e7b393c883437a080532f0c704586392448eb589d480de03",
+  "amountSat": 400
+}

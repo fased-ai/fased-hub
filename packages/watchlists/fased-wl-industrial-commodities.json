@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-industrial-commodities",
+  "name": "Industrial Metals & Macro Growth",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ab1d4d6931f92a150f50b49b59aee86b1970583cab7fbd924889d92493ce2fbaa63ece246100013b09653d77caab526a1b8b5a05ac85ca3a9f533f9785ccda0f",
+  "description": "Copper, aluminum, energy, and cyclical global growth barometers.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:COPPER\",\"xyz:OIL\",\"xyz:NATGAS\",\"xyz:GOLD\",\"xyz:SILVER\"]}",
+  "signatureHex": "414d8f3c6187e06c6e6e9342b177c55918450f35edb9a217a6073ef029d93dba291d07e0457f72e8f8dc51a1eb5bdbf63044df6760bb547b7833260332c1e300",
+  "amountSat": 100
+}

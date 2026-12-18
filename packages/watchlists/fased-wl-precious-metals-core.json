@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-precious-metals-core",
+  "name": "Precious Metals Safe-Haven Pack",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "57eb039ae682eb0eb90017a6122b741023957a2824ff5ffc2978692689f0ca7626fd8f7504b1b88b63510e9987c4e3ddaf8587ee9662ab6d81c7e7f802d40107",
+  "description": "Gold, Silver, Platinum, and safe-haven hedges for macro stress.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:GOLD\",\"xyz:SILVER\",\"xyz:PLATINUM\",\"xyz:COPPER\",\"BTC\"]}",
+  "signatureHex": "6851ed1b17da27259e1d6b5a4f450daee2abe8a4a8ed7bde8c4febb5a4593ba1a5646b519aff71ba4fe123375c76dc404629995fb6ce08828ad09d3fa0743e07",
+  "amountSat": 100
+}

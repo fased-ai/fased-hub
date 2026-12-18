@@ -1,0 +1,16 @@
+{
+  "id": "fased-rvol-breakout-ignition",
+  "name": "RVOL 2.5x Breakout Ignition",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "252286b4475fe85c0939a454c14d44acdb37c793fbb8328f8bf4ca09bd322b648c1b5e3961961f79a9a88aa516d7d6dc7af75779ce4742c82c3097d777c9c209",
+  "description": "High-conviction breakout requiring 2.5x relative volume and directional close.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const rvol = volumeRatio(20);\nconst hi = shift(highest(high, 20), 1);\nconst lo = shift(lowest(low, 20), 1);\nconst bull = rvol >= 2.2 && close > hi && delta > 0;\nconst bear = rvol >= 2.2 && close < lo && delta < 0;\nplot(\"RVOL\", rvol, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "b58ab4d82c433f80042e386d485cf2082bba6ab357b6932417564c2e1861b187b7c8df0ee9a8b83dd8b3be496f95d82a4805a8253476d666d69464247629e506",
+  "amountSat": 400
+}

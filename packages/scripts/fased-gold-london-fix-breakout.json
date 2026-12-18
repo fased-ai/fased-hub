@@ -1,0 +1,16 @@
+{
+  "id": "fased-gold-london-fix-breakout",
+  "name": "Gold Session Box Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "af895ad5606868659eca2f2cc0da132c39c842b9f5f8ed935b355b878dcf426f3f8b3431b7a10457a097b01d9b5623c35ff6bcf4b09c9a1d5a6adbf5e64aee01",
+  "description": "Trades tight 6-bar Gold session range expansions with VWAP directional bias.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 6), 1);\nconst lo = shift(lowest(low, 6), 1);\nconst v = vwap();\nplot(\"Box Hi\", hi, \"accent\", \"overlay\");\nplot(\"Box Lo\", lo, \"warn\", \"overlay\");\nsignal(\"long\", crossover(close, hi) && close > v);\nsignal(\"short\", crossunder(close, lo) && close < v);\n",
+  "signatureHex": "baaceb9406f71156de56d1b1fff2c19a067e529f57555068760ae68e4826b63319e294ada5a2172d6e7218b31750dab7bc38a74dc3cbbb922de3c0b5f89bed00",
+  "amountSat": 400
+}

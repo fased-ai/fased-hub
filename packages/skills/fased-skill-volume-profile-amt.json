@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-volume-profile-amt",
+  "name": "Auction Market Theory & Volume Profile Coach",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0d958800d984304ecaf2b9a818eaaf8506c6a620a83cd61255c64a51ea1f6e45253f202be4c2e2590f6fb3e64ca5a08a51cd20e0d932d462a5e2651af27b2c09",
+  "description": "POC, VAH/VAL value-area rotations, poor highs/lows, and single-print imbalance analysis.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "# Auction Market Theory & Volume Profile Coach\n\nPOC, VAH/VAL value-area rotations, poor highs/lows, and single-print imbalance analysis.\n\n1. Identify whether the session is balanced (inside prior Value Area) or imbalanced (trending).\n2. Apply the 80% Value Area rotation rule only after acceptance holds 2+ periods inside VA.\n3. Mark naked POCs, poor highs/lows, and unfilled single prints as magnetic targets.\n4. Distinguish responsive fading at VA edges from initiative breakouts backed by expanding delta.\n5. Specify clear acceptance vs rejection criteria before proposing any entry.\n",
+  "signatureHex": "6504603f5d1cf8937af99f38db797ec3fd7f8c463081c30e9044ba6175a9ce1c75050f889902aee829270e051e2e1e6677ec334b72f62f0330a71e397fe0aa0f",
+  "amountSat": 200
+}

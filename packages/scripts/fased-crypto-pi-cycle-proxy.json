@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-pi-cycle-proxy",
+  "name": "Pi Cycle Momentum Overheat",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b79677c05a209cfe92c74bdf421d02b61bc17724e587ee170aa2aeff5aeb215b0f8ff2cec30bac1ee5cec1bcf1c4de5fef5e3e3013d36739ffbabc4f946b890e",
+  "description": "Tracks 111-bar SMA vs 2x 350-bar (scaled 180-bar) trend baseline for macro blow-off warnings.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const sFast = sma(close, 55);\nconst sSlow = sma(close, 180) * 1.35;\nconst bear = crossover(sFast, sSlow);\nconst bull = crossunder(sFast, sma(close, 180) * 0.85);\nplot(\"Fast Cycle\", sFast, \"accent\", \"overlay\");\nplot(\"Overheat Band\", sSlow, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "b6a60485127c298a9824a06e931a826642e2fb6b5d58910d7374bbab1c8469f2b4ffd2c40efa41ebe5b72063221516167accc8b8d2c42683888a94730378cf05",
+  "amountSat": 400
+}

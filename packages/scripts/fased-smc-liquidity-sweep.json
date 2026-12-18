@@ -1,0 +1,16 @@
+{
+  "id": "fased-smc-liquidity-sweep",
+  "name": "SMC Liquidity Sweep Reversal",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "360152d54afe27ae73043a70e80d582bc1d9c6497f43f2bb557a88e24bf0ecd141450913f15d5a8b444b87c95711bfa1e6e8cd3961bbf32ce6e9f1dd36e5030f",
+  "description": "Captures stop-hunt wicks sweeping 15-bar liquidity pools and closing back inside structure.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 15), 1);\nconst lo = shift(lowest(low, 15), 1);\nconst bull = low < lo && close > lo && (min(open, close) - low) > abs(close - open);\nconst bear = high > hi && close < hi && (high - max(open, close)) > abs(close - open);\nplot(\"Liq High\", hi, \"warn\", \"overlay\");\nplot(\"Liq Low\", lo, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "211121d2f058a80af0330a44df5cad4919d1d4ab476ce3dfb8a69af3c39539fc9ce4005983e972627b80112a627d629126f7124ade20a49785a2e49634d6fb00",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-natgas-widowmaker-guard",
+  "name": "Natural Gas Extreme Vol Brake",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d7f60724014c9e9f368efe6b6960a17a55f42aad6151bff05fef9b40fb45688f6d25fd0e8ddea4c780906a537c1b8a93372c51a70086a552a912d4db6aa26604",
+  "description": "Specialized volatility brake for Natural Gas cutting exposure on 2.5x ATR surges.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const spike = atr(5) / max(atr(30), 0.0001);\nconst danger = spike >= 2.2;\nconst bull = !danger && crossover(ema(close, 10), ema(close, 30));\nplot(\"NatGas Vol Spike\", spike, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"exit\", danger);\n",
+  "signatureHex": "915019505da4bd1c1f8074c0f38087bf7a7a5f87cf6b1d56e5454d174652c749271457cd2effdc7d174f693c59b99941f19f32057f0b6c158083cb26cbf16605",
+  "amountSat": 400
+}

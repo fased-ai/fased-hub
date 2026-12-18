@@ -1,0 +1,16 @@
+{
+  "id": "fased-cvd-price-bear-bull-trap",
+  "name": "CVD Exhaustion Trap Detector",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "0931b934138413067589fc326f5cf50f2f262a0ec0dbb39eaf193a1fb2b0187ed670394ec72f449c8e4793062bd0c818142d73e7888b1d5fe1789f022c38f806",
+  "description": "Spots bull and bear traps where price prints a fresh 20-bar extreme while CVD refuses to confirm.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const pHi = shift(highest(high, 20), 1);\nconst pLo = shift(lowest(low, 20), 1);\nconst cHi = shift(highest(cvd, 20), 1);\nconst cLo = shift(lowest(cvd, 20), 1);\nconst bearTrap = low < pLo && cvd > cLo && close > open;\nconst bullTrap = high > pHi && cvd < cHi && close < open;\nplot(\"CVD\", cvd, \"accent\", \"subpane\");\nsignal(\"long\", bearTrap);\nsignal(\"short\", bullTrap);\n",
+  "signatureHex": "591c26d2cc10103455db1161b09593488af8acf5e0f74b6fb1c7f9e06d2699e629f410243eb3118a73039257d60c41dcb50a39f2f055ad0d3a2ddbaf3006db03",
+  "amountSat": 400
+}

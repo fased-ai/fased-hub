@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-minimalist-laptop",
+  "name": "Minimalist 13-Inch Focus Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "92d05ad35c4eb769f13b662e5e55502f9f542b85c9d248fcc525369a420b8ebe21be60354a6ab830db11c5588849b98a9c0497b92b7635a8a877f85db0545707",
+  "description": "Ultra-clean single chart + slim order ticket + collapsible positions bar for distraction-free focus.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"trend\",\"symbol\":\"BTC\",\"rule\":\"Minimalist 13-Inch Focus Desk: Ultra-clean single chart + slim order ticket + collapsible positions bar for distraction-free focus.\",\"preset\":\"minimal_laptop\",\"panes\":[\"chart_clean_focus\",\"trade_ticket_slim\",\"positions_collapsible\"]}",
+  "signatureHex": "77a79a19b5756e6e3f354a892a2e91b808d2eb918ac1d7e7bf1a9d8e1dcf48d683256895080d030bd2d1e1b225b06dfefc52b2ae3dcc33a241beaff33667c600",
+  "amountSat": 250
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-bop-balance-of-power",
+  "name": "Balance of Power (BOP)",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7cb522d361b2593e77336a049dbd1d02cde53c32890461955179a9801e2a212d12a2f52d0d5fc626ff0c60556394ddce6a70e7cf024f7061fa5a090a84aaae0d",
+  "description": "Smoothed (Close - Open) / (High - Low) ratio tracking net buyer vs seller candle control.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 5, 40, 1);\nconst bop = sma((close - open) / max(high - low, 0.0001), len);\nconst bull = crossover(bop, 0.1);\nconst bear = crossunder(bop, -0.1);\nplot(\"BOP\", bop, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "985e827ee44bac938cab10a70594b421fb33ac050d71492a6b73b9993f9511492f8156e6816292396009fa890dadbb47f620299313da35d26e811f2eb5afad07",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-cci-extreme-fade",
+  "name": "CCI ±200 Extreme Reversion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fb0dbf62fb6f4727395faa6e539b819b6fdf13f7220e1dfc4f9b084a9c45b6dfff852ff8349c5a00b133df2b8aa951736fd5b2c65f0321923351b53ae677f006",
+  "description": "Contrarian snapback when CCI reverses back inside the ±200 statistical outlier threshold.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 20, 10, 50, 1);\nconst c = cci(len);\nconst bull = crossover(c, -200);\nconst bear = crossunder(c, 200);\nplot(\"CCI 20\", c, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "88de42e7b1274db603cc0398a6022b5d278c18eb16f71028dac0097e3fd2b9b52dbee1846bc14e9a51211f8255d7ddc71486fff81a8c6e5d1cef65740c5b7508",
+  "amountSat": 400
+}

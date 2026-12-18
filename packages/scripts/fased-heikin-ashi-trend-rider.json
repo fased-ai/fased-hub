@@ -1,0 +1,16 @@
+{
+  "id": "fased-heikin-ashi-trend-rider",
+  "name": "Heikin-Ashi Smooth Trend Rider",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ebefac21daeefb2f5e817327719125906c93aaeca4397c9eee5b10d9de3071b77180062dbca23ec02aa87c8cc2ebfd37feb0d95380cd8b93bd6a8087af9a250b",
+  "description": "Smoothed synthetic Heikin-Ashi close vs open comparison to ride trends with minimal noise.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const haClose = ohlc4;\nconst haOpen = (nz(shift(open, 1), 0) + nz(shift(close, 1), 0)) / 2;\nconst haDiff = ema(haClose - haOpen, 3);\nconst bull = crossover(haDiff, 0) && close > ema(close, 34);\nconst bear = crossunder(haDiff, 0) && close < ema(close, 34);\nplot(\"HA Momentum\", haDiff, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "4e63b3e7eb983fee734b83000bacaad8170c7ce53eaf9e7754f80c6c409cc7ff96722b61f615a64e4ce06396e08f4b87b1476788812110f7e01b137ddfb9ca00",
+  "amountSat": 400
+}

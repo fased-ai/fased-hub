@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-whale-flow-investigator",
+  "name": "On-Chain Whale & Smart Money Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "13feb375f9375e5ca579cd470d85b1e1ed19578ea895a927b26b06da1b5f02c71425163f7d522bf45683787f9fa16813572bf5daeed8d717410c54959d53ea09",
+  "description": "Analyzes large wallet inflows, exchange deposits, and smart-money accumulation patterns.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "# On-Chain Whale & Smart Money Analyst\n\nAnalyzes large wallet inflows, exchange deposits, and smart-money accumulation patterns.\n\n1. Separate internal exchange cold-wallet shuffles from genuine whale deposits/withdrawals.\n2. Track persistent multi-day accumulation across fresh wallets rather than one-off transfers.\n3. Correlate large on-chain inflows with perpetual OI and funding shifts.\n4. Flag sudden insider/treasury outflows to CEX deposit addresses as distribution warnings.\n5. Maintain strict evidence discipline—cite observable on-chain facts, never speculation.\n",
+  "signatureHex": "2a84dbf43e831a0780cab6c293447cc72baf6c46181e481637d4239b8d1115326425acc3d9f47fad52a66b3f6233754ae8a3bcbdcb2d19b367b678670e6ee708",
+  "amountSat": 200
+}

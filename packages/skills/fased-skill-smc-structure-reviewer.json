@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-smc-structure-reviewer",
+  "name": "Market Structure & Liquidity Reviewer",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fc6f99e7e0b0a53730bc6834c206e94b440ed2cc7ca1c9738d37cfe87d99c3a14d25d8b574bbecece5d4335d438b86bf7f5458af5e0f5e192f4b2b819a987303",
+  "description": "BOS, CHoCH, Fair Value Gaps, Order Blocks, and stop-hunt sweep analysis across timeframes.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "# Market Structure & Liquidity Reviewer\n\nBOS, CHoCH, Fair Value Gaps, Order Blocks, and stop-hunt sweep analysis across timeframes.\n\n1. Establish HTF (Daily/4H) directional bias via confirmed Break of Structure before checking LTF.\n2. Identify obvious retail stop pools (equal highs, equal lows, prior session highs/lows).\n3. Prefer entries strictly after a liquidity sweep + displacement Fair Value Gap + CHoCH.\n4. Reject weak internal order blocks located in unfavorable premium/discount zones.\n5. Quote exact invalidation swing level and target opposing liquidity pool.\n",
+  "signatureHex": "2298f7c8fd5af074f017f98b1e073422e1880fcb74459bcaa80f4bfd6a17cb87c422232e782da9ad015d902f72a93e9cf30650d1de6abbffd8b2c86cb961d50c",
+  "amountSat": 200
+}

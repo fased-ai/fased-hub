@@ -1,0 +1,16 @@
+{
+  "id": "fased-atr-breakout-open-range",
+  "name": "Open ± ATR Expansion Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c9a3b81a9cdb74abdc38c2a794982b281ac0ac7ac75416cb116e8bb4ffec43d55bfab3a168f82e03c3110a27e9cae94f0224eb9867b991ea7748e8c877231200",
+  "description": "Larry Williams volatility breakout firing when price moves k*ATR away from bar open.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const k = input(\"kMult\", 0.75, 0.3, 2.0, 0.05);\nconst thresh = shift(atr(14), 1) * k;\nconst bull = close > open + thresh && volumeRatio(20) > 1.2;\nconst bear = close < open - thresh && volumeRatio(20) > 1.2;\nplot(\"Up Trigger\", open + thresh, \"accent\", \"overlay\");\nplot(\"Dn Trigger\", open - thresh, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "1dd242e7571c3ccb6f2686f592b613db73ea65a0d90fc8ec0d3787c1faf4ff96acf3a9a7fcbc2b743b92ded12066af27a270e7676bea49eaaa0c78551da14b09",
+  "amountSat": 400
+}

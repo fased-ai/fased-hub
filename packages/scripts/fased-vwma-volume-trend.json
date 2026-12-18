@@ -1,0 +1,16 @@
+{
+  "id": "fased-vwma-volume-trend",
+  "name": "VWMA Institutional Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "09fec9312bfbc541e746981de7fcc630567533ef747b9f7a97232c4bdeca267cc32d19bd7b6d54c167b0f553f396483e0ed4025467b3721d025b4ba73bdfa705",
+  "description": "Volume-weighted moving average divergence against plain SMA to surface institutional trend backing.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 20, 5, 100, 1);\nconst v = vwma(close, len);\nconst s = sma(close, len);\nconst bull = crossover(v, s) && close > v;\nconst bear = crossunder(v, s) && close < v;\nplot(\"VWMA\", v, \"accent\", \"overlay\");\nplot(\"SMA\", s, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "703963604c3254fdb4482af5fb8e35486bda23b326777caef95c14aadc28b945e030f1142554f4497c9744398bc5a7ba65b6498363a793f7bd354726da0c030c",
+  "amountSat": 400
+}

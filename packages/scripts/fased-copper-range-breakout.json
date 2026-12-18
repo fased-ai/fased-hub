@@ -1,0 +1,16 @@
+{
+  "id": "fased-copper-range-breakout",
+  "name": "Copper Consolidation Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "5c060024bcae6031e9e70c252a343e66955357aece51e478220228a5b950c82a663051024dbdc9146fba8e2b49b5cbdb03215e83608c06d9552ba326f84de305",
+  "description": "Catches Copper breaking out of 18-bar tight ranges with momentum confirmation.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 18), 1);\nconst lo = shift(lowest(low, 18), 1);\nconst bull = crossover(close, hi) && rsi(close, 14) > 55;\nconst bear = crossunder(close, lo) && rsi(close, 14) < 45;\nplot(\"18H\", hi, \"accent\", \"overlay\");\nplot(\"18L\", lo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0ad2633c9969168f96bd1c7610d81b6e2f68319348aee78f9fc5b033722a6b7cabfdfa4d931b242dce62a624d9d929b12eabad39fa2e9060e53291ff1cba2a07",
+  "amountSat": 400
+}

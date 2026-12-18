@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-hl-funding-oi-quant",
+  "name": "Hyperliquid Funding & OI Quant",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "bdf477c2e9a67230207f20082ac3158cca88a28d6b73d36473e9e3681158f600f30acf0b28d2c6d852e58a371857610eb89d4bd5ab919c045ad5deada5ecea0a",
+  "description": "Analyzes Hyperliquid funding extremes, Open Interest deltas, and HLP/crowd positioning.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "# Hyperliquid Funding & OI Quant\n\nAnalyzes Hyperliquid funding extremes, Open Interest deltas, and HLP/crowd positioning.\n\n1. Classify Price + OI quadrants (Long Build, Short Build, Short Cover, Long Unwind).\n2. Compare raw impact premium against the neutral funding deadzone before fading funding.\n3. Monitor AltOI / BtcOI ratio for frothy altcoin leverage bubbles.\n4. Check thin-OI symbols for ADL and slippage risk before sizing large orders.\n5. Prefer Post-Only Alo maker entries on calm funding-carry legs.\n",
+  "signatureHex": "1d0eaf7b210a65a8004a9ab0aa04be9dfa6cd959ff63a84b78680077f702589e3e0c7d1e597ce01b1c61d7c0c0165398d39dc2ab90e4fa469682fcc41b943a05",
+  "amountSat": 200
+}

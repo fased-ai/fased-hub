@@ -1,0 +1,16 @@
+{
+  "id": "fased-price-channel-midpoint",
+  "name": "Donchian Midpoint Equilibrium",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a65fd3c4d9db0298b6f8a9b7172ed7fe06050ea05ddd581d8296e705166131a6d374f7bc13295a8ded8ebb19f6f15bfd3e1c8b2de85545d7310bdd542a92c200",
+  "description": "Uses the 20-bar Donchian midpoint as an equilibrium pivot for clean trend flips.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 20, 8, 60, 1);\nconst mid = (highest(high, len) + lowest(low, len)) / 2;\nconst bull = crossover(close, mid) && volumeRatio(20) > 1.1;\nconst bear = crossunder(close, mid) && volumeRatio(20) > 1.1;\nplot(\"Donchian Mid\", mid, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "9f55616f4350de80c644fb807abcc7efdae836a7cf07014e0b2b9784a51948bd2ba3618e5fa7785d05f8ef023a53f69fd31ef8a8d0db4f4361c998c9434ddd0b",
+  "amountSat": 400
+}

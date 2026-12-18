@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-l2-rollups-modular",
+  "name": "Modular & Layer-2 Rollups",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4b6c85e1d7c96e8caae4f1b56377af2a791ea0b1024207a49fbb2259ff635488934a112e4153fd1db9859b8ea50c44a79e3d3e0a166a0fe3850f5c095ab90b09",
+  "description": "Leading Ethereum scaling rollups and data-availability networks.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"binance\"],\"symbols\":[\"ARB\",\"OP\",\"STRK\",\"ZK\",\"MNT\",\"TIA\",\"IMX\",\"POL\"]}",
+  "signatureHex": "bdbd41707d8f10bc73b757ac9fdaa8dfd9250a9463cd861cf2148dbcd4f4eb5465951d237eee34923011915b4f06ab2e72b852c490a39354ecd70a0e8a3c610e",
+  "amountSat": 100
+}

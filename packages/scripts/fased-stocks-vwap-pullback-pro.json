@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-vwap-pullback-pro",
+  "name": "US Equity VWAP Pullback Pro",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b602191d67881063b6513129de4e7fbc3d781cf97b5c78b8ecd857bde7b1c0b8afb93f18ce1ae48d8b2a37b4cf6f90abfd54ca33e81e89cf19e63a8fe57c8405",
+  "description": "Intraday equity continuation entering first clean pullback to VWAP with rising trend.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const v = vwap();\nconst bull = close > v && shift(low, 1) <= shift(v, 1) && close > open && volumeRatio(20) > 1.1;\nconst bear = close < v && shift(high, 1) >= shift(v, 1) && close < open && volumeRatio(20) > 1.1;\nplot(\"VWAP\", v, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "3e8b3b2ef88529c1b75b561ef3e484c197a5c23e90a21e7ab7e5288cc8c8a376645aefe1e17a36253b7cd89107bd46f9f2a073e3370b3cd0088ea63302104007",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-stage4-breakdown",
+  "name": "Stage-4 Distribution Breakdown",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f8dfb8d94e7cde75666524be2d8e5fb83f606d0e1b32803939f7844419876e522d6c80dc93b18bfc949c3b959848b8614f8d8cd855481b26ebbd1cf4953e2d04",
+  "description": "Short-side structural breakdown when stock fails below falling 50 SMA on heavy volume.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const s50 = sma(close, 50);\nconst sup = shift(lowest(low, 20), 1);\nconst bear = falling(s50, 3) && close < s50 && crossunder(close, sup) && volumeRatio(20) >= 1.4;\nconst ex = crossover(close, ema(close, 20));\nplot(\"SMA 50\", s50, \"warn\", \"overlay\");\nsignal(\"short\", bear);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "03d31593ee08a0b3978a126ee85a6af7bd18e854cfe453de2de7607aa7401f1d4ed6c69a823cba0c5b5f13fe1393c192daca210e1790441dc06422ba78dd7003",
+  "amountSat": 400
+}

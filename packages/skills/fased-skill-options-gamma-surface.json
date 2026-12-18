@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-options-gamma-surface",
+  "name": "Options Gamma & Vol Surface Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a83b5545e6b37ed0cac8bac4d2e192550327a588120f85eb196897c617a751592ea1449b8f383deecd493e20f726bd7a611f653d0ac6ce7ee502555d474b4600",
+  "description": "Interprets Call/Put Walls, Gamma Flip levels, Max Pain, and IV30/IV60 term structure.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "# Options Gamma & Vol Surface Analyst\n\nInterprets Call/Put Walls, Gamma Flip levels, Max Pain, and IV30/IV60 term structure.\n\n1. Identify whether dealers are net Long Gamma (pinning/mean-reversion) or Short Gamma (trend acceleration).\n2. Map nearest Call Wall, Put Wall, and Zero-Gamma Flip relative to spot price.\n3. Check IV30/IV60 slope: backwardation signals near-term event panic.\n4. Use implied move cones to avoid setting unrealistic take-profit targets inside low-vol regimes.\n5. Watch major Friday/monthly expiry pinning and post-expiry unpinning flows.\n",
+  "signatureHex": "b83a0e133f55f4fae6cbc76f1793acebf68a9354a1ea28bb6148241df55cff7fcb86f13736d2bed3a903c1b92c3849e79f3ed45240340e64559998c10ace9d01",
+  "amountSat": 200
+}

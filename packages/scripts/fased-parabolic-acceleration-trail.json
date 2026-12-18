@@ -1,0 +1,16 @@
+{
+  "id": "fased-parabolic-acceleration-trail",
+  "name": "ATR Accelerating Trail Flip",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "814fcb78859fb1d6a19ac8897e38f178e678f3cf58ee2ca4bd4b7c6757fbe8085960f5fcf722877295916e4714f9c9f38416ff47318bfb4b4ebb1f7f947ad903",
+  "description": "Tightening ATR stop-and-reverse trail designed to lock profits as trends extend.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const mult = input(\"mult\", 2.2, 1.0, 4.5, 0.1);\nconst hiTrail = highest(close, 12) - atr(14) * mult;\nconst loTrail = lowest(close, 12) + atr(14) * mult;\nconst bull = crossover(close, loTrail);\nconst bear = crossunder(close, hiTrail);\nplot(\"Long Trail\", hiTrail, \"accent\", \"overlay\");\nplot(\"Short Trail\", loTrail, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "3708cdf352a26184734a6f37331974ecf89621171217c874cd8ce3999f863d18dbc99614958eb3a925d5e63eb95018fd8b6ecb33995bf6393d29611963bdaa07",
+  "amountSat": 400
+}

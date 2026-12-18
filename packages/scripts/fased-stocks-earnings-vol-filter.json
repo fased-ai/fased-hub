@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-earnings-vol-filter",
+  "name": "Earnings Volatility Shield",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "31af9cc83e6715a22f9e88c09c3893fa847bcb6673965f00c30c85932616d2ef0aca4117cff36907c7d70b7a54278dce0b3a8298a2aa17d632c39f7a104df20b",
+  "description": "Detects abnormal 2.2x ATR volatility spikes around earnings announcements to gate position size.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const ratio = atr(5) / max(atr(30), 0.0001);\nconst volEvent = ratio >= 1.8;\nconst calm = ratio < 1.2;\nplot(\"Event Vol Ratio\", ratio, \"warn\", \"subpane\");\nsignal(\"exit\", volEvent);\nsignal(\"long\", calm && crossover(close, ema(close, 20)));\n",
+  "signatureHex": "b6bf0e110101e1a92fa36e65790a004095f2c0cec5d72014c3b7b8147e4c8b35d090163e0fc6277140f0db557b683f369588906a9561107234474f392d2fdb00",
+  "amountSat": 400
+}

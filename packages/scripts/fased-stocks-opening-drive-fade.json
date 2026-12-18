@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-opening-drive-fade",
+  "name": "Exhausted Opening Drive Fade",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "05817018075a2df11e7546381e3326d048c8905c47cd59f78182b0e2a49861c202b5e2b8c7e7327137ab79163023e5dd738820fb9b5acf924d0f9fdb7a5ea204",
+  "description": "Fades overstretched opening thrusts reverting back toward VWAP fair value.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const v = vwap();\nconst dist = (close - v) / max(atr(14), 0.0001);\nconst bear = dist > 2.2 && close < open && rsi(close, 7) > 75;\nconst bull = dist < -2.2 && close > open && rsi(close, 7) < 25;\nplot(\"VWAP\", v, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f000c3f0994407701556ced7fbd5524ce27c6d228a735431bedbd804ea80af2f1aa8abfa226e835706f55d767701a144e4fb897fd1e837871845725f77c38201",
+  "amountSat": 400
+}

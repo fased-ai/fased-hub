@@ -1,0 +1,16 @@
+{
+  "id": "fased-metals-50ema-pullback",
+  "name": "Precious Metals 50 EMA Pullback",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ccc989dafe26baac4bb33d428547d6534c0d0f6b1de33df300d03004c8a5187c77165d80b737616416516d977c0aaa066100ab854da3401d799f046d9e422002",
+  "description": "Accumulates Gold and Silver on controlled pullbacks into rising 50 EMA support.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const e50 = ema(close, 50);\nconst bull = rising(e50, 3) && low <= e50 && close > e50 && close > open;\nconst bear = falling(e50, 3) && high >= e50 && close < e50 && close < open;\nplot(\"EMA 50\", e50, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "a21a67317d7642a8a737238fa257403029f81b252ea8bacd5fb623ed0db9f427f60c1961a18fb02bee5b00a191ee9e2a3b78e2111ffb842252ed5d4a334fcc01",
+  "amountSat": 400
+}

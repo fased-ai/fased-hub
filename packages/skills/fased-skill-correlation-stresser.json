@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-correlation-stresser",
+  "name": "Correlation & Beta Stress Tester",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f47adc917e229827e3bcee53f033d179b909e710a95abddf9ae029186ec99d4100fe7d3df8cecba71afd7a2bdd942bed1131c610d0249d0875ad15bec8c79907",
+  "description": "Tests multi-asset portfolios against 2020/2022/flash-crash correlation-to-1 regimes.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "# Correlation & Beta Stress Tester\n\nTests multi-asset portfolios against 2020/2022/flash-crash correlation-to-1 regimes.\n\n1. Stress-test current positions assuming cross-asset correlations spike to 0.85+.\n2. Estimate portfolio beta relative to BTC and S&P 500.\n3. Identify genuine diversifiers (Gold, USD cash, delta-neutral carry) vs fake diversification.\n4. Calculate expected peak-to-trough drawdown under a 3-sigma shock day.\n5. Propose exact position caps to keep tail drawdown inside owner tolerance.\n",
+  "signatureHex": "c442ef12b9b30663a3b7cbab5b3f5e9494c24ea651c8219b58129885230d5dee9fcdede7ffbdff200adb02fd26ee383a29eeb90bdcb9564c5ff6c74d14b05c07",
+  "amountSat": 200
+}

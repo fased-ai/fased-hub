@@ -1,0 +1,16 @@
+{
+  "id": "wf-sol-lst-rebalance-guard",
+  "name": "Solana LST / USDC Rebalance",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "511f93636c7a88c063e7d960a1fe4018e82633ecc3f6cbc18fe6fb34d6df27cae0e1417480f8766a5b952355bcad2df3d769178bdf9003180a92017aaf0f7d04",
+  "description": "Rotates Solana liquid staking exposure based on macro risk-on/off trend gates.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Solana LST / USDC Rebalance\",\"goalDomain\":\"trading\",\"goalObjective\":\"Rotates Solana liquid staking exposure based on macro risk-on/off trend gates.\",\"scheduleKind\":\"interval\",\"intervalSec\":3600,\"execMode\":\"standalone\",\"venue\":\"solana\",\"symbol\":\"JitoSOL\",\"scheduleSpec\":{\"intervalSec\":3600},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"60m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":3600}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"JitoSOL 1d Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"JitoSOL\",\"interval\":\"1d\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Signal (macro-risk-on-off-swit)\",\"x\":480,\"y\":80,\"config\":{\"scriptId\":\"fased-macro-risk-on-off-switch\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Guarded Execution\",\"x\":700,\"y\":80,\"config\":{\"venue\":\"solana\",\"symbol\":\"JitoSOL\",\"orderType\":\"alo\",\"maxNotionalUsd\":300}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":920,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e4\",\"source\":\"n_cond\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e5\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"solana\"],\"feeds\":[\"market_candle\"],\"scripts\":[\"fased-macro-risk-on-off-switch\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"solana\"],\"subtypes\":[\"fasedscript\",\"interval\",\"market_candle\",\"reflect_4gate\",\"trade_order\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "cb0cc13dbda4991e472c9b69944ef510e266abd078c7f26be3a47c5f8a47290fb6867d25ec669457f086528c38d69280aede14e0602c0a6b5e21727f5859e20f",
+  "amountSat": 550
+}

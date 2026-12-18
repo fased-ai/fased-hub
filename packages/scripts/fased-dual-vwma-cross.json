@@ -1,0 +1,16 @@
+{
+  "id": "fased-dual-vwma-cross",
+  "name": "Dual VWMA Institutional Cross",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8100637558a3481df0d15198b9772a5cfe0898550bf61363f44bb0c227d23eca77756e6dba919d35db9bd5bb61a2d9194e8e709532f8286464a9dceffa58f805",
+  "description": "Fast and slow volume-weighted averages surfacing volume-backed trend transitions.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const vFast = vwma(close, 12);\nconst vSlow = vwma(close, 36);\nconst bull = crossover(vFast, vSlow);\nconst bear = crossunder(vFast, vSlow);\nplot(\"VWMA 12\", vFast, \"accent\", \"overlay\");\nplot(\"VWMA 36\", vSlow, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "61bf18bf9f4a055a01dc09b0ab81dad80f3a7f4cebb1b77c27e0cf69b4a007ccf2b87b6fd45e0fc7af9f882eca93e7ba303c0ef50254ff003e4fa87f195c5609",
+  "amountSat": 400
+}

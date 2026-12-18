@@ -1,0 +1,16 @@
+{
+  "id": "fased-wyckoff-spring-upthrust",
+  "name": "Wyckoff Spring & Upthrust",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "cab0aaa8590fc6d02484dcfd54c0283e1d1ce240fb1a7e376259ff157e97b567936d7289827c8d02e7ef95646207eaedfcecfd067f7171d7f00fe7e4228c2604",
+  "description": "Classic Wyckoff liquidity sweep below support (Spring) or above resistance (Upthrust) with volume.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const sup = shift(lowest(low, 25), 1);\nconst res = shift(highest(high, 25), 1);\nconst spring = low < sup && close > sup && delta > 0 && volumeRatio(20) > 1.2;\nconst upthrust = high > res && close < res && delta < 0 && volumeRatio(20) > 1.2;\nplot(\"Resistance\", res, \"warn\", \"overlay\");\nplot(\"Support\", sup, \"accent\", \"overlay\");\nsignal(\"long\", spring);\nsignal(\"short\", upthrust);\n",
+  "signatureHex": "0b618b9bd8afcf039266dba29a35120b3ef6f5e698fbe6849514a53c879734b4811ad25d47bcc6cc7b72d5fcac1eb6d42cc7fe20584db4f78075309447fa5009",
+  "amountSat": 400
+}

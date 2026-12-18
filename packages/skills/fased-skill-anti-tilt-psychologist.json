@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-anti-tilt-psychologist",
+  "name": "Trading Psychology & Anti-Tilt Coach",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f765c9454f6cf3e42b31f2453dd6c5ea69c9d3856f056703b33078198f07363df09efc38eb959677ae63c1b16e59cac8c6da3457818e6b48a2b402bfa7e8d60e",
+  "description": "Prevents revenge trading, over-sizing after losses, and FOMO chasing using objective journal data.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "# Trading Psychology & Anti-Tilt Coach\n\nPrevents revenge trading, over-sizing after losses, and FOMO chasing using objective journal data.\n\n1. Detect behavioral tilt markers: rapid-fire entries after a loss, doubling size, widening stops.\n2. Contrast recent losing-streak emotional impulses against the user's written Playbook rules.\n3. Recommend an immediate cooldown window or switching to Paper mode after 3 consecutive stops.\n4. Reframe losses as probabilistic variance inside an edge rather than personal failures.\n5. Reinforce process adherence (A+ setup execution) over single-trade PnL.\n",
+  "signatureHex": "84776c09a33c5f4e24c1378eea37ed3ee328098b5f83ea274e1d8f3e33b7cafbad77042fa79ae275474d74f3631589d5ae874d681582ee33994a2788b23a7802",
+  "amountSat": 200
+}

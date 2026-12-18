@@ -1,0 +1,16 @@
+{
+  "id": "fased-kama-efficiency-trend",
+  "name": "Kaufman Efficiency Adaptive Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d00c75e0fccd112dee3a2c42a8cda690ee45e5ea41d893d96d8e7c15ff85548379541989e42b0e430e415d6d17f3692a950e97e57ee8ef29132d574a377c8102",
+  "description": "Adaptive trend signal combining Kaufman Efficiency Ratio regime filter with fast/slow EMA bias.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const erLen = input(\"erLen\", 10, 4, 30, 1);\nconst erMin = input(\"erMin\", 0.35, 0.1, 0.8, 0.05);\nconst netMove = abs(close - shift(close, erLen));\nconst stepAbs = abs(close - shift(close, 1));\nconst pathSum = sma(nz(stepAbs, 0), erLen) * erLen;\nconst er = netMove / max(pathSum, 0.0001);\nconst fast = ema(close, 10);\nconst slow = ema(close, 30);\nconst bull = er >= erMin && crossover(fast, slow);\nconst bear = er >= erMin && crossunder(fast, slow);\nplot(\"Efficiency Ratio\", er, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "f51612b9eab541af2413e383dbcd6b62506774355b7b6e688fe5ed7e2d70700d5f3a74831a42b1e4e61491954d381b8d4df044a8d2f6c49835e36a65b8362c01",
+  "amountSat": 400
+}

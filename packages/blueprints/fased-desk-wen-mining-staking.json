@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-wen-mining-staking",
+  "name": "WEN Mining & Staking Ops Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "757eefa065c2ede9d4e222e1ff033956ece005a413f5c4a1873f761d74606b6245947902359733aacd2ab982c67c2937b0cc6220ccce083e8980126aeab3c405",
+  "description": "Full WEN operational setup combining 10m BTC curve terminal, multi-wallet fleet, and staking yields.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"mining\",\"symbol\":\"BTC\",\"rule\":\"WEN Mining & Staking Ops Desk: Full WEN operational setup combining 10m BTC curve terminal, multi-wallet fleet, and staking yields.\",\"preset\":\"wen_ops\",\"panes\":[\"wen_mine_terminal\",\"wen_curve_composer\",\"wen_multi_wallet_fleet\",\"wen_staking_claims\",\"tasks_mining_schedules\"]}",
+  "signatureHex": "733efdf3fc0352fd46b62ab69026877c03eda441824849f19a4512f338572f256e2d956f9f65238a581eca41b20eb0a16ebfd64bd3576ae538ed46a17d4ad201",
+  "amountSat": 250
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-geopolitical-risk",
+  "name": "Geopolitical & Chokepoint Risk Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c31085fefb052e944b47eb3b25ba5b6b9b10e3df1a39c832a3b02512c3594c20fa36c2e674f2363eb9ed6fe100d0324340e58be2863639ce97b54fe53e3c2507",
+  "description": "Monitors maritime chokepoints, sanctions, energy supply corridors, and sovereign flashpoints.",
+  "category": "news",
+  "verified4Gate": true,
+  "payload": "# Geopolitical & Chokepoint Risk Analyst\n\nMonitors maritime chokepoints, sanctions, energy supply corridors, and sovereign flashpoints.\n\n1. Separate credible primary intelligence and AIS/energy disruptions from unverified social rumors.\n2. Map direct asset exposure: Crude Oil, Gold, Shipping, Semis, and regional FX.\n3. Assess escalation ladder probabilities rather than binary worst-case headlines.\n4. Recommend concrete hedging or leverage reduction actions inside Fased.\n5. Track de-escalation signals to avoid holding peak-fear hedges too long.\n",
+  "signatureHex": "c4e4c5901de2a54e7983d298bef3dd2d9d0f07a7e943e2359e6b4280512489e26aa46e456856b395fbdad7b6074d79588b49f0c42a5e6d2fe539b64f3090d90d",
+  "amountSat": 200
+}

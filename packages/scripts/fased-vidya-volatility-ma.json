@@ -1,0 +1,16 @@
+{
+  "id": "fased-vidya-volatility-ma",
+  "name": "VIDYA Volatility Dynamic MA",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "13d4683a69c9c596b10e8b16ceaf1ee00734b91e988ee2058fa7ccf25ee0c11b5fec23ace95407fc854ef2b51d2de349f257bb46da9b832c836bd3b23d01a30e",
+  "description": "Volatility-scaled trend baseline adapting responsiveness to current ATR vs long-term ATR.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 5, 40, 1);\nconst volRatio = atr(len) / max(sma(atr(len), 50), 0.0001);\nconst fast = ema(close, len);\nconst slow = ema(close, len * 3);\nconst bull = crossover(fast, slow) && volRatio > 0.9;\nconst bear = crossunder(fast, slow) && volRatio > 0.9;\nplot(\"Fast\", fast, \"accent\", \"overlay\");\nplot(\"Slow\", slow, \"muted\", \"overlay\");\nplot(\"Vol Ratio\", volRatio, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "4d7278d3582ba34f01a055e39f9ba61bf33e28b5580f21c831813f88e5cabca053cfa388d8d05f8fefc8e61495d46d3626a2869c45a9fc0e339acbc6afb5600e",
+  "amountSat": 400
+}

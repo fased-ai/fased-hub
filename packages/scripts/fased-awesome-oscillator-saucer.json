@@ -1,0 +1,16 @@
+{
+  "id": "fased-awesome-oscillator-saucer",
+  "name": "Awesome Oscillator Zero Cross",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fb564e946b542d1352d863acb3ee33180ed98dd617208a22cd50359fd2bd2412e5341c45e187ac17b3e3d0affe6c9804648275a09bc3d826034e3a318935c30b",
+  "description": "Bill Williams 5-bar vs 34-bar HL2 SMA difference capturing momentum shifts.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const ao = sma(hl2, 5) - sma(hl2, 34);\nconst bull = crossover(ao, 0);\nconst bear = crossunder(ao, 0);\nplot(\"AO\", ao, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "18afd613df70c6f0db8feeb3d01a33d7b1bc52d9cf3a3902f24757389087d26be3941ba1616a5e33e6a74a02e43cffc07ff86355275b2695291bce0e86a02d0b",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-marubozu-momentum-bar",
+  "name": "Full-Body Marubozu Ignition",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "66522d0a7bfff2ee97af6e64adcf68004c275210e4d7f5d1ceda83392902a12fdfaf3a7dc3355cfc8e7e0934a9c18b9c4f0dc36f53a2d294b08eb5d51045d709",
+  "description": "Detects full-conviction Marubozu candles (>80% body) signaling strong orderflow imbalance.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const bodyPct = abs(close - open) / max(high - low, 0.0001);\nconst wide = high - low > atr(14) * 1.1;\nconst bull = bodyPct > 0.80 && wide && close > open;\nconst bear = bodyPct > 0.80 && wide && close < open;\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e5e1d84479ae13d49b0050b4184c0f27f3fa296c3f84220f124358a33bffc815e0624b428b173266480592c1a1504e7b8975550b289d2ee19dc11320f51e3106",
+  "amountSat": 400
+}

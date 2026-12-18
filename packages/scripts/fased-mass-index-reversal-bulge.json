@@ -1,0 +1,16 @@
+{
+  "id": "fased-mass-index-reversal-bulge",
+  "name": "Mass Index Reversal Bulge",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "8878b099714df1bd61ee07916c2563d1d20378b6c0d468df45ee8ad03674a1786da1b29093f71d19bceab4b5f64fb44a6e474b7713640c22f7236e78a0605502",
+  "description": "Donald Dorsey range-expansion bulge detector signaling impending trend exhaustion.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const e1 = ema(high - low, 9);\nconst e2 = max(ema(e1, 9), 0.0001);\nconst mi = sma(e1 / e2, 25) * 25;\nconst bulge = shift(mi, 1) > 27 && mi < 26.5;\nconst bull = bulge && close < ema(close, 20);\nconst bear = bulge && close > ema(close, 20);\nplot(\"Mass Index\", mi, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "cd06696830228ee2000cf3135063b4d6eaffd3d1c3445c9f58c452af41e73da1fcb798d40c0b5212fc4b68f9a58af38a245cbb500fabbe20753a43506ead3a09",
+  "amountSat": 400
+}

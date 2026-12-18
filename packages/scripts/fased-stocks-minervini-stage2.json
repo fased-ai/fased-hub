@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-minervini-stage2",
+  "name": "Minervini Stage-2 Trend Template",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "17fb86771dad9af8cfa9f20500f86651b32a60309d35a932606a7636b060be6d7bb066eaed732c1ce893bc272fe08bbf97562cf458eadd7672d5117d3108e802",
+  "description": "Classic Mark Minervini Stage-2 checklist: Price > 50 > 150 > 200 SMA near 52-bar highs.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const s50 = sma(close, 50);\nconst s150 = sma(close, 150);\nconst s200 = sma(close, 200);\nconst hi = highest(high, 100);\nconst stage2 = close > s50 && s50 > s150 && s150 > s200 && close >= hi * 0.85;\nconst bull = stage2 && crossover(close, shift(highest(high, 10), 1));\nconst ex = crossunder(close, s50);\nplot(\"SMA 50\", s50, \"accent\", \"overlay\");\nplot(\"SMA 150\", s150, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "c32d644e5c47a5ad625a86b9a1d7317711c056965823ef5dd8988281237688003bc024dd88c2f681fea8bab776dd4d9b2079895563afb7a191b8dfbf83ba5205",
+  "amountSat": 400
+}

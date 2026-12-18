@@ -1,0 +1,16 @@
+{
+  "id": "fased-2b-sperandeo-reversal",
+  "name": "Sperandeo 2B Top/Bottom",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2d0e586314d695362397e6d726c1e893ac655d474092fedf56cfa7a074a64f5a118b4337f2f530e0bb15d68fb397a398520772f2c88a34e010318dc411517b05",
+  "description": "Victor Sperandeo 2B pattern fading failed retests of 20-bar swing highs and lows.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const hi20 = shift(highest(high, 20), 2);\nconst lo20 = shift(lowest(low, 20), 2);\nconst bear = shift(high, 1) > hi20 && close < hi20 && close < shift(low, 1);\nconst bull = shift(low, 1) < lo20 && close > lo20 && close > shift(high, 1);\nplot(\"Swing Hi\", hi20, \"warn\", \"overlay\");\nplot(\"Swing Lo\", lo20, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e1a2b51a297f0952058284c765a66db2cad77279c00e8f395e39f79eec90789a4ba6e6a43694b69a20b250fbe748abf39f3adeee47924cfe3d49867a00a03d00",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-crypto-equity-proxies",
+  "name": "Crypto-Linked US Equities",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c10d13c2a6ed50364cc316c0b013bc38dd63cf8119c03b04c031059f258d4c030e79e83849b110f57dbfc335196d523e18e5465851659426e2c24212dc467908",
+  "description": "Public stocks with strong correlation to Bitcoin and digital asset cycles.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:COIN\",\"xyz:MSTR\",\"xyz:HOOD\",\"xyz:MARA\",\"xyz:RIOT\",\"xyz:CLSK\",\"xyz:SQ\"]}",
+  "signatureHex": "a48abebf8db54e5a2bea95ad481f6709aa3f8c997dd26abfa0330a484be89863727ad04b4b32c93febe59c392ea311fca40d7fecfe83d1f89bb361a85e261706",
+  "amountSat": 100
+}

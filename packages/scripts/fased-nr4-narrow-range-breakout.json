@@ -1,0 +1,16 @@
+{
+  "id": "fased-nr4-narrow-range-breakout",
+  "name": "Crabel NR4 Narrow Range Break",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e621466b3aeaaee78ef262e805cba342e930e8850f1ace8b1024cc6c4a9c130a852bf6b2e9bba300e3efd739785130d9ea4afb3435ab5e96f058f0cceefdce04",
+  "description": "Toby Crabel 4-bar narrowest range coil firing on breakout of the compressed candle.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const rng = high - low;\nconst nr4 = rng <= lowest(rng, 4);\nconst bull = shift(nr4, 1) && close > shift(high, 1);\nconst bear = shift(nr4, 1) && close < shift(low, 1);\nplot(\"Bar Range\", rng, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "6e7cc8cc5f4ca3c1862711957b13fd64b84300ceff5f16a8161b8cb0202c0a1bc8fa5713938b322e78dd6ade29eb87caea982748c2ae88a2988845fc34bfdc07",
+  "amountSat": 400
+}

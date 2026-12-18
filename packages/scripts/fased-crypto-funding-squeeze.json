@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-funding-squeeze",
+  "name": "Short-Squeeze Delta Ignition",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "bcfe4967ee5ebb3cab3dc367567c2d1703c30172d3084e947d9cbe55787103ef1627dbb868f5cf3b55c9a6974918f4ed639e2a8d7e090b3baa6d2da0af0ad804",
+  "description": "Spots sudden short squeezes breaking 20-bar resistance on extreme positive delta and RVOL.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 20), 1);\nconst bull = crossover(close, hi) && delta > sma(abs(delta), 20) * 1.8 && volumeRatio(20) > 1.6;\nconst ex = crossunder(close, ema(close, 10));\nplot(\"Squeeze Level\", hi, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "1fd653e1ae0ea898bcd9cded570e49f88cf9344bf70184c2cce0c92b28514c2d8985967cfdfd2bec6d37c15d9decd481304b42f9fdda0d66e7220bc036410f09",
+  "amountSat": 400
+}

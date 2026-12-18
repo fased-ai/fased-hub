@@ -1,0 +1,16 @@
+{
+  "id": "fased-commodities-vol-target",
+  "name": "Vol-Scaled Commodity Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "1ecaf1bb0deda9550ba140bca61cb4cfe2ec7a3fb9497522657d544af231d32e63cfc5f4f5125a780b8c3a5b95131334e31025eb9a237a912d03c1342c02120a",
+  "description": "Volatility-targeted commodity trend scaling signals against 20-bar realized volatility.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const vol = max(stddev(nz(roc(close, 1), 0), 20), 0.1);\nconst trend = (close - ema(close, 40)) / max(atr(20), 0.0001);\nconst score = trend / vol;\nplot(\"Vol-Scaled Score\", score, \"accent\", \"subpane\");\nsignal(\"long\", crossover(score, 0.5));\nsignal(\"short\", crossunder(score, -0.5));\n",
+  "signatureHex": "a19951e6bdc3bd602b2acdd4d882877fb6cea5fe6aca50f63ae3d9c1e9fbbaf7d4f0d9f330fd4da524e53da0c0de3ffbc0aa7c88758c9e9ce887976cba9e7c0c",
+  "amountSat": 400
+}

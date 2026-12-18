@@ -1,0 +1,16 @@
+{
+  "id": "wf-lighter-eth-micro-scalp",
+  "name": "Lighter Ether Zero-Fee Scalper",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "978070f04577d8dbad3ae32f18f3c915c165d11a95bc8c8b21b3e800e00b97b05fb001132ac972bf09626be82bbf6c3b2481943e687d8cad68555ce9e6fb0201",
+  "description": "Fast zero-fee Ether maker scalper utilizing real-time orderflow delta imbalance.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Lighter Ether Zero-Fee Scalper\",\"goalDomain\":\"trading\",\"goalObjective\":\"Fast zero-fee Ether maker scalper utilizing real-time orderflow delta imbalance.\",\"scheduleKind\":\"interval\",\"intervalSec\":300,\"execMode\":\"standalone\",\"venue\":\"lighter\",\"symbol\":\"ETH\",\"scheduleSpec\":{\"intervalSec\":300},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"5m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":300}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"ETH 5m Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"lighter\",\"symbol\":\"ETH\",\"interval\":\"5m\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Signal (lighter-micro-imbalanc)\",\"x\":480,\"y\":80,\"config\":{\"scriptId\":\"fased-lighter-micro-imbalance\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Guarded Execution\",\"x\":700,\"y\":80,\"config\":{\"venue\":\"lighter\",\"symbol\":\"ETH\",\"orderType\":\"alo\",\"maxNotionalUsd\":300}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":920,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e4\",\"source\":\"n_cond\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e5\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"lighter\"],\"feeds\":[\"market_candle\"],\"scripts\":[\"fased-lighter-micro-imbalance\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"lighter\"],\"subtypes\":[\"fasedscript\",\"interval\",\"market_candle\",\"reflect_4gate\",\"trade_order\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "0196b5fc008bd95d3f95aeb4c960f2793cd564258420f78cacc902150b51e44432e6c4eb03efaeafff5df00be830b1b3295183583e8030707f8637746a8aa009",
+  "amountSat": 550
+}

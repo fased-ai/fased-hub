@@ -1,0 +1,16 @@
+{
+  "id": "wf-risk-margin-health-watch",
+  "name": "Perp Liquidation Distance Watch",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d901ec3a0cdea135197bc959fe6f28420d1a551683883062c8dcd9b7afc771770099bd450d21af1376492ac9e1f664c6449a3ece304affcbca5156b13e76ba07",
+  "description": "Monitors open perpetual liquidation buffers and alerts Telegram before margin reaches danger zones.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Perp Liquidation Distance Watch\",\"goalDomain\":\"risk\",\"goalObjective\":\"Monitors open perpetual liquidation buffers and alerts Telegram before margin reaches danger zones.\",\"scheduleKind\":\"interval\",\"intervalSec\":300,\"execMode\":\"standalone\",\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"scheduleSpec\":{\"intervalSec\":300},\"constraints\":{\"maxSpendUsd\":300,\"dailyLossCapUsd\":100,\"cooldownSec\":1800,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":5,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"5m Schedule\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":300}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"portfolio_exposure\",\"label\":\"BTC 5m Feed\",\"x\":260,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"interval\":\"5m\"}},{\"id\":\"n_cond\",\"kind\":\"condition\",\"subtype\":\"threshold\",\"label\":\"Liq Buffer < 12%\",\"x\":480,\"y\":80,\"config\":{\"rule\":\"Liq Buffer < 12%\"}},{\"id\":\"n_notify\",\"kind\":\"notify\",\"subtype\":\"notify_alert\",\"label\":\"Send Urgent Margin Alert\",\"x\":700,\"y\":80,\"config\":{\"channels\":[\"inbox\",\"telegram\"],\"severity\":\"high\"}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Audit & Log\",\"x\":920,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_cond\",\"condition\":\"on_success\"},{\"id\":\"e4\",\"source\":\"n_cond\",\"target\":\"n_notify\",\"condition\":\"on_signal\"},{\"id\":\"e5\",\"source\":\"n_notify\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"hyperliquid\"],\"feeds\":[\"portfolio_exposure\"],\"scripts\":[],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"hyperliquid\"],\"subtypes\":[\"interval\",\"notify_alert\",\"portfolio_exposure\",\"reflect_4gate\",\"threshold\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "6611300bb7715eff871aa8817e4a21adfb7747226764a59a3e9b0ffebc124cb5b37d0aa15e1c25882fa0203653293f6970b50c98f1e1d0486fd6dcce0c362108",
+  "amountSat": 550
+}

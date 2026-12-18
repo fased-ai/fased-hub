@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-sunday-stop-fade",
+  "name": "Stop-Hunt Wick Reclaim Fade",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "6ae876f3b65cc8193b39317ac0e14d45bc6e3dab6c7b2e6032aceb2eac710808d1031aa67a0f14449b44da1ecef6caa5b8d662c49c14e8d4daa8272eff2c8b0b",
+  "description": "Fades sharp thin-liquidity stop runs that immediately close back inside the 12-bar range.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const hi12 = shift(highest(high, 12), 1);\nconst lo12 = shift(lowest(low, 12), 1);\nconst bull = low < lo12 - atr(14) * 0.5 && close > lo12;\nconst bear = high > hi12 + atr(14) * 0.5 && close < hi12;\nplot(\"12 High\", hi12, \"warn\", \"overlay\");\nplot(\"12 Low\", lo12, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "62950e0beb0d1871acba38fd26de5dfea36510af712b7098a56aa4e507d7a48ecf2b9bc1f607ba6e06850621114889cb16e97542ca8ada7bd5b0b43cb0be280c",
+  "amountSat": 400
+}

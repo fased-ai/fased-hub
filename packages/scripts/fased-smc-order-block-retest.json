@@ -1,0 +1,16 @@
+{
+  "id": "fased-smc-order-block-retest",
+  "name": "SMC Order Block Retest",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e1edbdfb7b80ee0c6377e112412537ee87e24cca17cc177eb4b56203504ce937688a697bd9f9e2b15ea3926554a5c597e032c3c889c369ff3f2aae1c9990b109",
+  "description": "Tracks strong displacement origin candles and triggers when price retests the zone.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const impUp = close - open > atr(14) * 1.4 && volumeRatio(20) > 1.4;\nconst impDn = open - close > atr(14) * 1.4 && volumeRatio(20) > 1.4;\nconst obLo = valueWhen(impUp, low, 0);\nconst obHi = valueWhen(impDn, high, 0);\nconst bull = barsSince(impUp) >= 2 && barsSince(impUp) <= 20 && low <= obLo + atr(14) * 0.4 && close > open;\nconst bear = barsSince(impDn) >= 2 && barsSince(impDn) <= 20 && high >= obHi - atr(14) * 0.4 && close < open;\nplot(\"Bull OB\", obLo, \"accent\", \"overlay\");\nplot(\"Bear OB\", obHi, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "10ddc9cd7f30544a4f6a00a1f4b8df5bc7a04531eab8c2cd6dfae19ea87c22af4a706bd9f94f73da9d148f53230b05b04302b1f86f6c8d15cd258d7361fe8a01",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-commodities-turtle-break",
+  "name": "Classic Commodity 20/10 Turtle",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "829590aa7bbc7ccf501a955f4e52c86d4b735917bee4d42928587f7514bd931f4bb260262970cf302b23cb73878872d70df6c472ddf637ea69ed304e32bf9b02",
+  "description": "Original commodities futures 20-bar channel breakout with 10-bar trailing exit.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const hi20 = shift(highest(high, 20), 1);\nconst lo20 = shift(lowest(low, 20), 1);\nconst exLo = shift(lowest(low, 10), 1);\nconst exHi = shift(highest(high, 10), 1);\nplot(\"20H\", hi20, \"accent\", \"overlay\");\nplot(\"20L\", lo20, \"warn\", \"overlay\");\nsignal(\"long\", crossover(close, hi20));\nsignal(\"short\", crossunder(close, lo20));\nsignal(\"exit\", crossunder(close, exLo) || crossover(close, exHi));\n",
+  "signatureHex": "a3984c7d8278d0a22bcdd6d19123e884d01ff08896904d921cbe63bf3a435e8932b739d472dc66e404fd9823b826f89fa3b8c22a98cea57a8f10fb12c88bb509",
+  "amountSat": 400
+}

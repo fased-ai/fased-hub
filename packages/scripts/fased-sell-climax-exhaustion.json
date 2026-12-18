@@ -1,0 +1,16 @@
+{
+  "id": "fased-sell-climax-exhaustion",
+  "name": "Sell-Volume Climax Exhaustion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4adec5ff0a9faf05e5c80c522c09b6248151e7a8ff48e4c6dfe4f18cf9fb232a0317a0e071b78f858c6d08cbf6f06ef7dceb5aae2550b8ae694fd6a35390a80b",
+  "description": "Flags climactic sellVolume spikes with long lower wicks indicating forced liquidation exhaustion.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const sellRatio = sellVolume / max(sma(sellVolume, 20), 0.0001);\nconst buyRatio = buyVolume / max(sma(buyVolume, 20), 0.0001);\nconst lowerWick = (min(open, close) - low) / max(high - low, 0.0001);\nconst upperWick = (high - max(open, close)) / max(high - low, 0.0001);\nconst bull = sellRatio >= 2.2 && lowerWick > 0.45 && rsi(close, 14) < 35;\nconst bear = buyRatio >= 2.2 && upperWick > 0.45 && rsi(close, 14) > 65;\nplot(\"Sell Surge\", sellRatio, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "58e91138362160bee4a319ec0279bdac7b3e4a67a149816f531c76f9df343c61ffd1b92366fb3493f48ac8580bea090744fc674116b6d906c6d3b88dee681f02",
+  "amountSat": 400
+}

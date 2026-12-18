@@ -1,0 +1,16 @@
+{
+  "id": "fased-gap-window-support",
+  "name": "Gap Window Retest Bounce",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "6108d14f0de0881bdbaddc08e1b4752d85f90573c981c8b0c5bc07d9b7e454b76ea0ee67643f90eae8e9625c791b43e15aae349d0681a43f27e8393fc2abd609",
+  "description": "Tracks opening gaps and signals continuation when price holds the gap window.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const gapUp = open > shift(high, 1);\nconst gapDn = open < shift(low, 1);\nconst bull = shift(gapUp, 1) && low <= shift(open, 1) && close > shift(open, 1);\nconst bear = shift(gapDn, 1) && high >= shift(open, 1) && close < shift(open, 1);\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "00fd013ccd5dc94c80578e81043604ba1b101208da311cd02eb533ee92aeb4bae8b87f68178eb6e60e2202773f8ad03a82c1e272f827e6cdeb86376025e77f0c",
+  "amountSat": 400
+}

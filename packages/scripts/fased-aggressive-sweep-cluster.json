@@ -1,0 +1,16 @@
+{
+  "id": "fased-aggressive-sweep-cluster",
+  "name": "3-Bar Aggressive Delta Sweep",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a1bb26a48971eee63f86cc1574a97d432201137305b4d7410a064599f4656b7f77d825303e555e88fc6a95d3a9d97b5ff8b0ba8db282e30beb7a3a6266196202",
+  "description": "Detects three consecutive positive or negative delta bars with expanding volume.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const pos3 = delta > 0 && shift(delta, 1) > 0 && shift(delta, 2) > 0;\nconst neg3 = delta < 0 && shift(delta, 1) < 0 && shift(delta, 2) < 0;\nconst bull = pos3 && volumeRatio(20) > 1.3 && close > ema(close, 20);\nconst bear = neg3 && volumeRatio(20) > 1.3 && close < ema(close, 20);\nplot(\"Delta\", delta, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "3f88fff09860706cfb4f77014f598080886640c98920da7fd457b3a6d9bb41b0f877b05a16a8c2fba67c1bf2f135814a9b9b49c63c3ec4a8e7198c398264240f",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-turnaround-bounce",
+  "name": "3-Red-Bar Oversold Turnaround",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "59a627ffc59fce9f41df911e58f83b69ce1c8a03405083144bd95b486dd755b217fca30e2c4106f628d9b155162e09cac539fbab797461de2c2dddc234002300",
+  "description": "Classic equity swing bounce after three consecutive down closes inside an uptrend.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const red3 = close < open && shift(close, 1) < shift(open, 1) && shift(close, 2) < shift(open, 2);\nconst bull = close > sma(close, 100) && shift(red3, 1) && close > open;\nconst ex = close > shift(highest(high, 3), 1);\nplot(\"SMA 100\", sma(close, 100), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "b78487d35f60b0b0da0333b121cee89b0cb85ee77f4893b88455939db3ac2038de296e3bb9b8696884f835a37a9152b19b460d81ec862d0952e0c73d75766c00",
+  "amountSat": 400
+}

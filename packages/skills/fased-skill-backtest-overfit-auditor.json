@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-backtest-overfit-auditor",
+  "name": "Backtest Overfitting & Robustness Auditor",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "279387e9a355e7177798a5487f8a64d35d24c0369b99be0b1ab1156bf8d2994c93d6914d1c5a397c5f3cbbfad45c30b3b686b4ad8a8ba2909b6ea2ff7951f203",
+  "description": "Audits strategy backtests for curve fitting, regime bias, fee drag, and sample-size fragility.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "# Backtest Overfitting & Robustness Auditor\n\nAudits strategy backtests for curve fitting, regime bias, fee drag, and sample-size fragility.\n\n1. Check trade count sufficiency (warn if < 50 trades or concentrated in one lucky month).\n2. Test sensitivity across ±20% parameter perturbations to spot fragile cliff edges.\n3. Deduct realistic maker/taker fees, funding, and square-root slippage impact.\n4. Compute bootstrap worst-case drawdown and losing-streak expectations.\n5. Grade robustness A+ through F and block premature live deployment of overfit rules.\n",
+  "signatureHex": "6662abc45b95bda9ab264ad73cb85bd1eb3b02da1b90eb5dc6b4b8982a3851b8ca0895e34aa8d535a58ec4c8ef0d906380033ecb1138fb24537e2440178f9c03",
+  "amountSat": 200
+}

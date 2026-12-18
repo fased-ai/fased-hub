@@ -1,0 +1,16 @@
+{
+  "id": "fased-delta-vwap-confluence",
+  "name": "VWAP Reclaim + Delta Thrust",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "aec8a32cc9ae3dfd54cdd14775a0cf45406a995380df5e564cf02f19a03286a7fe1f7ef71b10e2057fe513448a064568895d77d5946b4960e19fe322d00ef70f",
+  "description": "Combines clean VWAP crossover with positive taker delta and >1.3x relative volume.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const v = vwap();\nconst bull = crossover(close, v) && delta > 0 && volumeRatio(20) >= 1.3;\nconst bear = crossunder(close, v) && delta < 0 && volumeRatio(20) >= 1.3;\nplot(\"VWAP\", v, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "0f765559d9f15fbbe9e7d554f86f11721a0943290273f9596963504b0e797807716a32bc694bc5fed2b8d946c170f7c49aae384c1f9a81e3b58d76b3fc726102",
+  "amountSat": 400
+}

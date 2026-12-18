@@ -1,0 +1,16 @@
+{
+  "id": "fased-wyckoff-effort-vs-result",
+  "name": "Wyckoff Effort vs Result VSA",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "874653e2c5de34532c50e6a1d436166b084b361fd9aa6f369864410022a990ea2bd6da00b059101ae4b34dfd61d97245f8a744774d50a1b3371f82f7ddb66402",
+  "description": "Volume Spread Analysis flagging high volume (effort) producing minimal price progress (result).",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const volZ = zscore(volume, 20);\nconst sprZ = zscore(high - low, 20);\nconst anomaly = volZ > 1.5 && sprZ < 0.2;\nconst bull = anomaly && close > hl2 && close < ema(close, 20);\nconst bear = anomaly && close < hl2 && close > ema(close, 20);\nplot(\"Vol Z\", volZ, \"accent\", \"subpane\");\nplot(\"Spread Z\", sprZ, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "661ef7f9095cf9c3b2db14a99769ce64225b39330dfaf87d8d61d620d8a4a22ae57e5c305f6b7b11fb3a2e6a50b35dda364fcaace1c91cd743e07ab08ecc3105",
+  "amountSat": 400
+}

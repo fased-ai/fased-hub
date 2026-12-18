@@ -1,0 +1,16 @@
+{
+  "id": "fased-crypto-weekend-coil-break",
+  "name": "Low-Vol Crypto Coil Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fb6742c308d799dc1239d63c7a920fddc71e646a39aaf40fb9406569f3ad96e469075d203483332ffe7cf01a088a2eae83ab87e904575b5cf41065957a62a70f",
+  "description": "Detects compressed weekend range volatility firing into Monday directional expansion.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const narrow = atr(8) < atr(30) * 0.72;\nconst hi = shift(highest(high, 12), 1);\nconst lo = shift(lowest(low, 12), 1);\nconst bull = shift(narrow, 1) && close > hi && volumeRatio(20) > 1.3;\nconst bear = shift(narrow, 1) && close < lo && volumeRatio(20) > 1.3;\nplot(\"Coil High\", hi, \"accent\", \"overlay\");\nplot(\"Coil Low\", lo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e2224587c3ea8fcea31470de04bb720e234c45ae53191a08d41a031ccc5d6857a08a7d16aa6ccdd3eeee8071f46ca63ecfea8b3e4050a038d73ed8aea1467602",
+  "amountSat": 400
+}

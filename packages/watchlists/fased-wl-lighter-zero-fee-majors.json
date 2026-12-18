@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-lighter-zero-fee-majors",
+  "name": "Lighter Zero-Fee Scalping Majors",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4fe6a7e1780ef754cacb29cac03b8b03d4c1704402deb54b1b731f283ea642634130c439b102baa70c94b633ad1e79dfb28bf1867db2534c66bce05d4d808a03",
+  "description": "Tightest-spread perpetual markets suited for Lighter zero-fee maker scalping.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"lighter\"],\"symbols\":[\"BTC\",\"ETH\",\"SOL\",\"HYPE\",\"DOGE\",\"SUI\",\"XRP\",\"AVAX\",\"ARB\",\"OP\"]}",
+  "signatureHex": "1bc23fbd2cb997a4da72453c0e5963e923b875b8413793eebdd57ac77e013b8858cf88e9c818ad3b1dd8fa43f7d45d0e7cf3fb91fa3060cfb6a1fae813883c01",
+  "amountSat": 100
+}

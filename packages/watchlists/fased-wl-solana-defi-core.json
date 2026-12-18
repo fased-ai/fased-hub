@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-solana-defi-core",
+  "name": "Solana DeFi & LST Ecosystem",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "3702bb01215f304b7f73ffd3eb554a6b39addc486810d737b437c56c54d6e52050837bd9e5f0d87d369a44de7ba57f86ff114e42447e2a1657f21ebafda77d07",
+  "description": "Core Solana DEX, lending, oracle, and liquid staking tokens on Jupiter.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"solana\",\"hyperliquid\"],\"symbols\":[\"SOL\",\"JUP\",\"RAY\",\"JTO\",\"KMNO\",\"DRIFT\",\"PYTH\",\"JitoSOL\",\"mSOL\"]}",
+  "signatureHex": "ce5ba740eb2bac4c017bce9145ec2d5011b73d014c51a7a5f1e2363c74fd449fd8b97e649487e7b9d2ceb07893fb1ea3bb5d0a721dd833c701a927c1ce213a0d",
+  "amountSat": 100
+}

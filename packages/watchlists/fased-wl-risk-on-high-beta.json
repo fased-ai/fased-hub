@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-risk-on-high-beta",
+  "name": "Risk-On High-Beta Momentum",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c134d8b3ab0637ec1856b6eb2e1f41b58e0378876376fb870bd8d4685c54ba1557378eb1658621e6b8cabfdfbe2ff01e5fafcee590908ebffc9a5c540bc80503",
+  "description": "High-beta risk barometers across crypto and US tech equities.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"SOL\",\"HYPE\",\"SUI\",\"DOGE\",\"xyz:NVDA\",\"xyz:TSLA\",\"xyz:PLTR\",\"xyz:MSTR\"]}",
+  "signatureHex": "7d963c15711709890bf8b508e6f211070f7bbc699f6d1d78336a396aeb94f31ddcd3b749f847051fc5d15ccd005588868f350aaf2f614c84f3abcbbf1362590c",
+  "amountSat": 100
+}

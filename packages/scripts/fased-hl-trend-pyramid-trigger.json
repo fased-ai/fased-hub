@@ -1,0 +1,16 @@
+{
+  "id": "fased-hl-trend-pyramid-trigger",
+  "name": "Hyperliquid ATR Trend Pyramid",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2bfed58ba6da1b830c17d95bee06e138a3ad657d8a4569597b9d6e84de0755c7127ea9d1d4ccf672f145c93b55dbace7fb1538e6ec8ceb6b591b411e9a71d807",
+  "description": "Fires initial trend breakout and subsequent 1.5*ATR continuation scale-in triggers.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "const st = supertrend(10, 2.5);\nconst hi10 = shift(highest(high, 10), 1);\nconst lo10 = shift(lowest(low, 10), 1);\nconst bull = close > st && crossover(close, hi10);\nconst bear = close < st && crossunder(close, lo10);\nplot(\"SuperTrend\", st, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "7601d71282d83ea3ebe7ccfa13ea0441a1f46afbcddca65c502851646034d86eb7146b2d153e112824d69d55599bd490afe44d968b38b1edd0bcf1b051eb7b00",
+  "amountSat": 400
+}

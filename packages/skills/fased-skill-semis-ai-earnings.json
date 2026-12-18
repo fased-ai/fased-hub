@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-semis-ai-earnings",
+  "name": "Semiconductors & AI Stocks Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "44a6a2c596771790d63d0dd791a4a06165715bdfb160da2d6f184fa8eb83c5246918eba47af0d9d48f4470b369b21744e79bc2efda3a109880238518d8be3f0c",
+  "description": "Evaluates NVDA, AMD, TSM, AVGO, and cloud capex cycles for HIP-3 equity perps.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "# Semiconductors & AI Stocks Analyst\n\nEvaluates NVDA, AMD, TSM, AVGO, and cloud capex cycles for HIP-3 equity perps.\n\n1. Focus on hyperscaler AI capex guidance, gross margin trajectory, and supply bottlenecks.\n2. Compare implied options earnings move vs realized 8-quarter post-earnings drift.\n3. Check relative strength against semiconductor index peers before picking leaders.\n4. Note HIP-3 after-hours spread widening right after 4:00 PM ET prints.\n5. Outline clear post-open VWAP confirmation rather than chasing initial print spikes.\n",
+  "signatureHex": "008cdf1a35d08595bbd1544e29e09bb2c0c1b17c559f3261c16a61a6a374a3b9defdc5c367bc5a0be28488a0254cf62d634d46728b7a5019ad8a0df5ee239e0f",
+  "amountSat": 200
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-gold-safe-haven-breakout",
+  "name": "Gold Safe-Haven Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "73981743788f9f64c2890aafadb830bfc5e4e6a77ebf980ebb0d1157d6440f1db95120f1e64fd1d7eb1733e1a53f5da08cf69277af6bceefdecafcf7e73a9d0a",
+  "description": "Captures sustained Gold macro breakouts confirmed by 20-bar channel and rising ADX.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 20), 1);\nconst lo = shift(lowest(low, 20), 1);\nconst bull = crossover(close, hi) && adx(14) > 20;\nconst bear = crossunder(close, lo) && adx(14) > 20;\nplot(\"Gold 20H\", hi, \"accent\", \"overlay\");\nplot(\"Gold 20L\", lo, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "abbbcdebacdd04d9c719066f750d9be382cb0784a26dbb8b91c2ac4df9181a4807db2f27424c3f0a985f86fe5be0167095f7ec8d61e6c6d5163846fdfe26ff0a",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-predictions-odds",
+  "name": "Prediction Markets Odds Desk",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "84ea146f33ecba6dd5a3602c8785ee859c16d5c09daee76b7000c01d185b42349a5418345d8a02ba13b7c1f4bc9d2c5e785c479790a064a6ecb642fff183e80c",
+  "description": "Dedicated Polymarket & Kalshi workspace for tracking probability shifts, spreads, and macro catalysts.",
+  "category": "predictions",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"predictions\",\"symbol\":\"FED-RATE\",\"rule\":\"Prediction Markets Odds Desk: Dedicated Polymarket & Kalshi workspace for tracking probability shifts, spreads, and macro catalysts.\",\"preset\":\"predictions_desk\",\"panes\":[\"predictions_scanner\",\"polymarket_kalshi_spreads\",\"news_wire_live\",\"macro_calendar\",\"tasks_alerts\"]}",
+  "signatureHex": "88b5bca3780f5414209c24b72f4662c1f5960d4f7ac94c7f4c2f3644251ad3a7654b58de38fbb26ec0e97b5d6220ae56d5493c457a2c61f2ccd8cb1979d0010a",
+  "amountSat": 250
+}

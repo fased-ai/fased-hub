@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-green-to-red-short",
+  "name": "Green-to-Red Breakdown Short",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "3f741c6b1de03b793d35ba8d7be62c88e06bdf4334fcc2cd4dd75a77bfc6343f5b5f0bce51c48f8a3f943dadd98b5fe6fa32f9960c0d381e9c691652e16d430c",
+  "description": "Intraday equity short trigger failing from green open down through prior close.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const prevC = shift(close, 1);\nconst bear = high > prevC && close < prevC && close < vwap() && volumeRatio(20) > 1.2;\nplot(\"Prior Close\", prevC, \"warn\", \"overlay\");\nsignal(\"short\", bear);\n",
+  "signatureHex": "bb1639cbd260cbfb37f7df064c057e383526f9917b9f650861df965ed80d7fe2232a587ab71138829cefc0b1c2a4ff0e00d9c99f958d91eb6355821d10ab9d04",
+  "amountSat": 400
+}

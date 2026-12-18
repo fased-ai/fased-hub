@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-earnings-week-vol",
+  "name": "Earnings & Catalyst Volatility Watch",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "01a26e6c63adc705becfd431874ad7dc860e766a5708ebab0be525ef0f722a10ca83aee242d7269b5edf541d4d2e335061d43a3d85873efdfebd39f8843f020c",
+  "description": "Frequent earnings-gap movers with liquid HIP-3 perpetual books.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:NVDA\",\"xyz:TSLA\",\"xyz:META\",\"xyz:AMZN\",\"xyz:AMD\",\"xyz:NFLX\",\"xyz:PLTR\",\"xyz:COIN\"]}",
+  "signatureHex": "d9d7440e32dc8660d77e54caa199d877dacfa646aae048a7234dfe363ff0fc12090d05eb9e8379717a91dbc92af19d513c1ec85889a24639a89f4aee701dcb05",
+  "amountSat": 100
+}

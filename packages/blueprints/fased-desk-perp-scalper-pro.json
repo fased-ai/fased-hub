@@ -1,0 +1,16 @@
+{
+  "id": "fased-desk-perp-scalper-pro",
+  "name": "Crypto Perp Scalper Pro",
+  "kind": "desk_blueprint",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b19b3be601fa896706c4725674f70880e817e4ebbc4e4de7f703f39bc6a5daef5cfa463bdf8c96c07eef8c47ef3a6ec30466884bcd29088ccbb1698ef7e6af0a",
+  "description": "High-speed scalping workspace pairing 1m/5m charts, DOM ladder, live tape, and 1-click ticket.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"category\":\"crypto\",\"symbol\":\"BTC\",\"rule\":\"Crypto Perp Scalper Pro: High-speed scalping workspace pairing 1m/5m charts, DOM ladder, live tape, and 1-click ticket.\",\"preset\":\"perp_scalper\",\"panes\":[\"chart_1m_orderflow\",\"orderbook_dom\",\"tape_liquidations\",\"trade_ticket_1click\",\"positions_dock\"]}",
+  "signatureHex": "196fe0df432831a545ddfb7f3534d874d2390445dc45bf84ea2ca36539512b23c6145a41714d88b737b79ddd515370bbc415b92c97f84bb3b295c375391f3a0f",
+  "amountSat": 250
+}

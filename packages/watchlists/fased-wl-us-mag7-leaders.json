@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-us-mag7-leaders",
+  "name": "US Magnificent 7 Tech Leaders",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "2c69912846a677987ad418dfea76a59187a2e806808da1d5580e07b92e9f77c99116cbe209c6febec8bc762de26431e270f98ae9c04f3ad7569005c343946109",
+  "description": "Core mega-cap US technology leaders on HIP-3 and equity reference feeds.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\",\"binance\"],\"symbols\":[\"xyz:AAPL\",\"xyz:MSFT\",\"xyz:NVDA\",\"xyz:AMZN\",\"xyz:GOOGL\",\"xyz:META\",\"xyz:TSLA\"]}",
+  "signatureHex": "b96cdff48ec53702d5fb80243ceeda5599036f9b4c3947ded26d73f62e93f81bd4366b7ac9b1e570b9e0d5904f461ccd4b7cd7d4d5dc76c0f6c80f8c6c672905",
+  "amountSat": 100
+}

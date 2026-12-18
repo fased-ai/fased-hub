@@ -1,0 +1,16 @@
+{
+  "id": "fased-quant-sortino-momentum",
+  "name": "Downside-Vol Sortino Momentum",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "f852b248ce96a0db5b8f0f8c741438f0d4f3c66277eaac155c1f4e9af9ef3c0e494f747f810cc405cecf685bd51149c2c69f7862f1619e56ecf082a040e2e90b",
+  "description": "Penalizes only negative return variance to identify asymmetric upside momentum trends.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const r = nz(roc(close, 1), 0);\nconst neg = min(r, 0);\nconst dnVol = max(sqrt(sma(neg * neg, 30)), 0.05);\nconst sortino = sma(r, 30) / dnVol;\nplot(\"Sortino\", sortino, \"accent\", \"subpane\");\nsignal(\"long\", crossover(sortino, 0.35));\nsignal(\"exit\", crossunder(sortino, 0));\n",
+  "signatureHex": "bda8d3ded3ef7faf23353f4fcd412d310f6e31ecc66e722ecd9a9a4cc04d00e78c151838e41cc4cc7789f48b02f09625c29b53a7d8c008bd0b4fa1038eab440a",
+  "amountSat": 400
+}

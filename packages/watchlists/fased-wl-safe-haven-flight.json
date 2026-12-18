@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-safe-haven-flight",
+  "name": "Safe-Haven Flight-to-Safety",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "c8639ef25fdab03ed9e0cb905ff9fd23d7b125532812c624bd367b517283b099108fdab07100e210d51d8449d0277d6d030f4625e6ce2978d36ba8e0597ba900",
+  "description": "Defensive assets monitored during geopolitical or credit stress spikes.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:GOLD\",\"xyz:SILVER\",\"BTC\",\"USDJPY\",\"USDCHF\"]}",
+  "signatureHex": "eb1eb3f306c6af49519f11fbacbb2e581b8334d0a7947d5236cb23713098d396925545b7dd7b8f91790a4e073cb780294050d5a1289d1b6b89e6643839af2200",
+  "amountSat": 100
+}

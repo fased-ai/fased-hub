@@ -1,0 +1,16 @@
+{
+  "id": "fased-fx-tokyo-range-breakout",
+  "name": "Tokyo Session Range Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fa741ddf5eb31dba074f1e16a7d7f55a13f947d26a67bc22185f77edc40c5fab7c68576765e166176d13c717b37af73ba4714ab3bb9efed5736d22644d814c03",
+  "description": "Captures clean London/NY breakouts out of a quiet 8-bar Asian FX range.",
+  "category": "fx",
+  "verified4Gate": true,
+  "payload": "const hi = shift(highest(high, 8), 1);\nconst lo = shift(lowest(low, 8), 1);\nconst tight = (hi - lo) < atr(14) * 2.5;\nplot(\"Asia Hi\", hi, \"accent\", \"overlay\");\nplot(\"Asia Lo\", lo, \"warn\", \"overlay\");\nsignal(\"long\", tight && crossover(close, hi));\nsignal(\"short\", tight && crossunder(close, lo));\n",
+  "signatureHex": "4bf7419c56314fa3d7420af19b5f48a40fb9ae5d29e4a7804a9b2fc2ed327d3be9715f4619dd02e1f90fa7cac9e6c90397d8c1bb76c6db3add0cd4c0e2a14f06",
+  "amountSat": 400
+}

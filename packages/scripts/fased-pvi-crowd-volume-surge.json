@@ -1,0 +1,16 @@
+{
+  "id": "fased-pvi-crowd-volume-surge",
+  "name": "Active-Volume Momentum Flow",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a53a8b6b61c839b07ea42fef85d6b3e665e53954e3c5dd4d2fff8a32ee8557ac4a811f0dd058760b84873a83b5c906ad653f80c767664a00be30506c01e32d00",
+  "description": "Tracks directional returns occurring specifically on expanding volume bars.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const active = volume > shift(volume, 1);\nconst ret = nz(roc(close, 1), 0);\nconst aFlow = cum(active ? ret : 0);\nconst sig = ema(aFlow, 25);\nconst bull = crossover(aFlow, sig);\nconst bear = crossunder(aFlow, sig);\nplot(\"Active Flow\", aFlow, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "866558a06646187c459016c55d80b5084221761e6325df212597c0ce8ace12b9f3eee54277391babf354d13915d5ca05b830824cb910b8e43a50bcc83fa1f502",
+  "amountSat": 400
+}

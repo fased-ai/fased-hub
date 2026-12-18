@@ -1,0 +1,16 @@
+{
+  "id": "fased-copper-macro-cycle-trend",
+  "name": "Dr. Copper Industrial Cycle Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9e5d182f55215c5b8069010bfd500c6756c23073d1093e9affc76371ea10e70d4b31720c777db952bfeb304ad53425e0c5db959b9b2b847341a37093e535c706",
+  "description": "Medium-term Copper breakout filter acting as a leading global growth proxy.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const e20 = ema(close, 20);\nconst e60 = ema(close, 60);\nconst bull = crossover(e20, e60);\nconst bear = crossunder(e20, e60);\nplot(\"EMA 20\", e20, \"accent\", \"overlay\");\nplot(\"EMA 60\", e60, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "5f0f06701beb22e1c81d0bc50caa0c6fc741f1dae728d4f41b3d0c0886bfff6cbe7998eb80f6dc341af01172f2dac819ab0ac7a9e2052e42d4d6c5a2b2971406",
+  "amountSat": 400
+}

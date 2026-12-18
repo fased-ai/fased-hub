@@ -1,0 +1,16 @@
+{
+  "id": "fased-macd-impulse-pullback",
+  "name": "MACD Zero-Held Pullback",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "fc1c8e373a3b25fa911a2ebb4cfba9056e9e560b497c09f18ef60678f8b5b21464bc1d8d06305c20669046bb3798b2350fdd3b519a3625d280fa086ebf7f1801",
+  "description": "Catches trend continuations when MACD signal stays positive while histogram curls up.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const ml = macdLine(close, 12, 26);\nconst mh = macdHist(close, 12, 26, 9);\nconst bull = ml > 0 && crossover(mh, 0);\nconst bear = ml < 0 && crossunder(mh, 0);\nplot(\"MACD Line\", ml, \"accent\", \"subpane\");\nplot(\"MACD Hist\", mh, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "5e7d23031e16e4df2513755a3fe22797f2547c8781d97b92af966ea18793ff2006211676dadd25d1e816c67a95ebb6f19ca63dce5dec71f3707090d4bc05ad08",
+  "amountSat": 400
+}

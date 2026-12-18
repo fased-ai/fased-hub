@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-high-tight-flag",
+  "name": "High-Tight Flag Leader Break",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b07c06e315431a478670491e4245e2eb2cdac947239321842b3ec3a70483d141bd00de436add3f57ab0521d6fbe0d27f76d11fcd9ad34af01ac347a68a44c90c",
+  "description": "Identifies strong upward thrust (+8% in 15 bars) consolidating tightly before fresh breakout.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const surge = nz(roc(close, 15), 0) >= 8.0;\nconst tight = atr(5) < atr(20) * 0.85;\nconst hi = shift(highest(high, 6), 1);\nconst bull = barsSince(surge) <= 10 && tight && crossover(close, hi);\nconst ex = crossunder(close, ema(close, 10));\nplot(\"Flag High\", hi, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "7e0f885a9e7920aa4102ab2cd8c5d0c7192fde5cad2fe8b84431aa24a66f157fd14236a6c4b3a04143373744f784f78c4c09d1a5b2497b0ce1d4b7575b9f9a0d",
+  "amountSat": 400
+}

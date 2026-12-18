@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-opening-bell-briefer",
+  "name": "Pre-Session Opening Bell Briefer",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e7f5638337bfb9ade318276749c04bf9d01299c0348f9957c16c7774d70459ba705f6a8efadd12faddba46dbeb4d10b977a620c92ce84c0a27491100458f2a0d",
+  "description": "Produces a concise 60-second morning desk brief covering overnight moves, funding, gaps, and calendar.",
+  "category": "news",
+  "verified4Gate": true,
+  "payload": "# Pre-Session Opening Bell Briefer\n\nProduces a concise 60-second morning desk brief covering overnight moves, funding, gaps, and calendar.\n\n1. Summarize 24h BTC, Ether, SOL, S&P 500, Gold, and Oil net moves and key levels.\n2. List all high-impact economic releases and major earnings with exact UTC/local times.\n3. Highlight overnight funding shifts, liquidation clusters, and HIP-3 pre-market gaps.\n4. Identify top 3 watchlist setups with clear key levels to monitor.\n5. Remind the trader of active automated tasks and daily drawdown budgets.\n",
+  "signatureHex": "e0a4573d52982b447650bdaef587b79223c9bbb064c03c1180471db9f9ed3c409da63cb088647a1575223b0faf4a18c3abdb3a5615f12b11ba89dc820dbf3f07",
+  "amountSat": 200
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-delta-ema-crossover",
+  "name": "Delta EMA Microstructure Cross",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a81370ec24410958b4ced05c6379ae456a13234fde554a5ee05f355caf8f3af4719532c16be08fcf2d44fd44f5e97713b604c624b4335bf3955ebe222178910a",
+  "description": "Fast vs slow smoothing of raw bar delta capturing shifting intraday aggression.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const dFast = ema(delta, 5);\nconst dSlow = ema(delta, 20);\nconst bull = crossover(dFast, dSlow) && dFast > 0;\nconst bear = crossunder(dFast, dSlow) && dFast < 0;\nplot(\"Delta Fast\", dFast, \"accent\", \"subpane\");\nplot(\"Delta Slow\", dSlow, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "2502f12a5fe37916483aa64e96f8006e88f4acd775e56250357afece3c07bc2988aca0c320aae556ca4f40e51d0b9b4b73691890fa4a9437eb24d29131cded09",
+  "amountSat": 400
+}

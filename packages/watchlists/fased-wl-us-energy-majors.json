@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-us-energy-majors",
+  "name": "Global Energy & Crude Benchmarks",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "df31fe3ee8bef25069162897ac1277e4465f32ad0d45a3e3dffa03bce761fcc276d42dc7c61bf9b41b908b3b81c671d6a46b2db9e524b1b355df240753649e03",
+  "description": "Crude oil, natural gas, and liquid energy proxies for macro desks.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:OIL\",\"xyz:BRENT\",\"xyz:NATGAS\",\"xyz:XOM\",\"xyz:CVX\",\"xyz:OXY\"]}",
+  "signatureHex": "dc9f9d111ed2cf6a3a5491a71a9f76dc7b9e8b9c5921a4e6b55283195fb25c2ede8f65f7ee83f3912e91780f0174e808e6dab7a5b1a67a68285dba49ebf04c01",
+  "amountSat": 100
+}

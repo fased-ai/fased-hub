@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-us-semiconductors-ai",
+  "name": "US Semiconductors & AI Compute",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ac9eb72ac9c6764a5979f50a6574274ae8d359ddfbbe4a8e12b4efdf4fe61519686fa158229ceeea23b035da0fc4838f1821d80cbe86d58f12e6fea300a8670d",
+  "description": "High-beta semiconductor and AI infrastructure leaders.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"xyz:NVDA\",\"xyz:AMD\",\"xyz:TSM\",\"xyz:AVGO\",\"xyz:MU\",\"xyz:INTC\",\"xyz:ARM\",\"xyz:SMCI\"]}",
+  "signatureHex": "e8d26ec97b3d1151836d3b067747c70ec2638681553ded369c97f2e950090961caa52fbd74376ce792b700d9edc72d945b59a503b71688745eb048fee87e260d",
+  "amountSat": 100
+}

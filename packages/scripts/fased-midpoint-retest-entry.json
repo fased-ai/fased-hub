@@ -1,0 +1,16 @@
+{
+  "id": "fased-midpoint-retest-entry",
+  "name": "50% Impulse Midpoint Retest",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d115d76fbd5a437341ddf160945a339d5049c866f7c9144dfb02176a2cdcbd1d03c1545b2ec6f2a7b78e98d93a3cd9d12be47a123e7cc9997f41b695d1000b00",
+  "description": "Buys or shorts 50% retests of high-volume expansion candles.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const bigUp = close - open > atr(14) * 1.5;\nconst bigDn = open - close > atr(14) * 1.5;\nconst bull = shift(bigUp, 1) && low <= shift(hl2, 1) && close > shift(hl2, 1);\nconst bear = shift(bigDn, 1) && high >= shift(hl2, 1) && close < shift(hl2, 1);\nplot(\"EMA 20\", ema(close, 20), \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "c30f8edaa894da355ebca808f9dfb1c4b46e5091720c48754bf1d3fc8e27265822615934f014d25ee9ada188ef8e402d8547494f1676fd20281d64d882c87f01",
+  "amountSat": 400
+}

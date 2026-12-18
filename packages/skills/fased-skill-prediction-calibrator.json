@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-prediction-calibrator",
+  "name": "Prediction Market Calibration Analyst",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "3e1ca700048e23fdcc8af2d5f28535e2e77284be3ff753e263b59bcf2f4aaf815cafa0e15ba9b928b6fc95af94a19be9f2b98a31eb814ba54e79cf9c319eaf07",
+  "description": "Applies superforecasting base rates, resolution-rule scrutiny, and Polymarket/Kalshi spread checks.",
+  "category": "predictions",
+  "verified4Gate": true,
+  "payload": "# Prediction Market Calibration Analyst\n\nApplies superforecasting base rates, resolution-rule scrutiny, and Polymarket/Kalshi spread checks.\n\n1. Start with historical base rates before adjusting for recent headlines.\n2. Audit exact UMA/exchange resolution wording, cutoff timestamps, and edge-case clauses.\n3. Compare Polymarket vs Kalshi implied probabilities for structural mispricing.\n4. Watch thin orderbook liquidity and time-value-of-money lockup on long-dated markets.\n5. Size strictly via fractional Kelly (<= 0.25x Kelly) to survive resolution tail risk.\n",
+  "signatureHex": "8fab5b6e48b0ddbe9664f3ae4ee5b6bd22a514d3d52557aed12f3bc89484535643587ffab4b9701e3a6c0b98d681eeb2f4b8d5a8df061fc6a033bf4a520e7f05",
+  "amountSat": 200
+}

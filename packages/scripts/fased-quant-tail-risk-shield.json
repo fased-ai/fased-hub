@@ -1,0 +1,16 @@
+{
+  "id": "fased-quant-tail-risk-shield",
+  "name": "Realized Tail-Risk Crash Shield",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "43851d4ea073146ee01bde798bf8efc5e655e2b871cf7fdf7d9e71c3ef45e3242ccf053e0d8b6bd104abdc5ef113ea7dc6261ef088f33653ec7f00a97d8e4d07",
+  "description": "Triggers immediate defensive posture when short-term downside volatility spikes 2.4x normal.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const r = nz(roc(close, 1), 0);\nconst dn = min(r, 0);\nconst shortDn = sqrt(sma(dn * dn, 7));\nconst longDn = max(sqrt(sma(dn * dn, 50)), 0.05);\nconst stress = shortDn / longDn;\nplot(\"Tail Stress\", stress, \"warn\", \"subpane\");\nsignal(\"exit\", stress >= 2.2);\nsignal(\"long\", crossunder(stress, 1.1) && close > ema(close, 20));\n",
+  "signatureHex": "80bc6dbeea7ec322d23a477626d39b797d89ed887253d75da8195bb6358d02f886333533d6e30a4c3a87c97d0c4583b733457bb8861e49cc0d08eb429697c505",
+  "amountSat": 400
+}

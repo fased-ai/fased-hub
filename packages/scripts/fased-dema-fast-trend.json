@@ -1,0 +1,16 @@
+{
+  "id": "fased-dema-fast-trend",
+  "name": "DEMA Fast Trend Cross",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "7358e68f2c28aaee4b805ac2b055adb0a5efd9b5407ad7aff84aeb08a95541e6bfce5b4405a1f5e7e7668c87d44af32276e49742fefd09bf918308df1867560f",
+  "description": "Low-lag Double Exponential Moving Average crossover with ATR filter for fast trend capture.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const fastLen = input(\"fastLen\", 12, 3, 50, 1);\nconst slowLen = input(\"slowLen\", 26, 10, 120, 1);\nconst dFast = dema(close, fastLen);\nconst dSlow = dema(close, slowLen);\nconst bull = crossover(dFast, dSlow) && adx(14) > 18;\nconst bear = crossunder(dFast, dSlow) && adx(14) > 18;\nplot(\"DEMA Fast\", dFast, \"accent\", \"overlay\");\nplot(\"DEMA Slow\", dSlow, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "e6ef685bb5c6d6345190ae4b06829ecc30e8a70c78bc198de91e0cdce3bd010d0f5c4d37a2a1e7ae125ae1cdabcb3c6dcb825e1ae0a0be63697742b23edfeb08",
+  "amountSat": 400
+}

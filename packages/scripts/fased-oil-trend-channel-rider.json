@@ -1,0 +1,16 @@
+{
+  "id": "fased-oil-trend-channel-rider",
+  "name": "Crude Oil Swing Trend Channel",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "df60b3ced279225ded9214cbd9d7213bb6c866cb800146a69dce452eb5d9e2b5c7fc368d23203ea93b2e8daf4619c15befb7fba01b4f641bef274d271b98010c",
+  "description": "Rides multi-week energy trends between 14-bar and 40-bar EMA structure.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const e14 = ema(close, 14);\nconst e40 = ema(close, 40);\nconst bull = crossover(e14, e40) && adx(14) > 18;\nconst bear = crossunder(e14, e40) && adx(14) > 18;\nplot(\"EMA 14\", e14, \"accent\", \"overlay\");\nplot(\"EMA 40\", e40, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "cae0cf1bfa3207268fa55d7e22476d5cc8c1b293537aa46682055727dc7d8319a2e879c7845075767a2a0b707c028593fc582c7d9a4b150ff7d0a6fbc64c7b0a",
+  "amountSat": 400
+}

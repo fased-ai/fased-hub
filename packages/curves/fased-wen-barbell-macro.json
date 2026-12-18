@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-barbell-macro",
+  "name": "WEN Macro Barbell Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "cf180c475793cb9fd733c6d28de3a9234cc511b28c74941312482219de7786a4d7375d7b45c3a178f44676c5ab0cbb334d28b4bf4a7e7d28ef0944aa20df2a08",
+  "description": "Defensive 35/15/0/15/35 barbell curve capturing two-way macro event breakouts (FOMC/NFP).",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Macro Barbell Curve\",\"preset\":\"barbell\",\"weights\":[35,15,0,15,35]}",
+  "signatureHex": "c309efee1ea56447cc67b1bf88c0ee9f66ff298cf492fb65d1e096bb066b6301c052eeb9ac673b024e312956c11442ef1d66d4256c898a454e44e7ce07e4d70e",
+  "amountSat": 300
+}

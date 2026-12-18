@@ -1,0 +1,16 @@
+{
+  "id": "fased-tape-speed-trades-zscore",
+  "name": "Tape Speed Intensity Z-Score",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "42139e9b9e47e2b104b5509a6c60c00a7d64b1335cf29dcb37ae1ecfbe2f2f7eb3fdcf9749c5a9223896d9bace59def93c0e19d11df197f25ac26adecfe0120c",
+  "description": "Monitors abnormal surges in bar trade count (`trades`) signaling news or breakout ignition.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const tz = zscore(trades, 30);\nconst bull = tz >= 2.0 && delta > 0 && close > open;\nconst bear = tz >= 2.0 && delta < 0 && close < open;\nplot(\"Trades Z\", tz, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "897d474fc4d8f3986e0fd4aa4e62c538796b83fcaa261de2a1b479dae1fc638a447f0b6f5386c11ad79a5464838f5ed18300b25680966611cf25cd0a6bfc7d0f",
+  "amountSat": 400
+}

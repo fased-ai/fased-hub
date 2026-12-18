@@ -1,0 +1,16 @@
+{
+  "id": "fased-cvd-bollinger-breakout",
+  "name": "CVD Bollinger Envelope Breakout",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "31a006f7dd21c266009ff112beca6dbca00af545836831eb75f1257805dce8913365f1d7bfe0f2df3eaf7f8e2d5d96edb7a12ddacbd0bcb4f844435e31ce6008",
+  "description": "Fires when Cumulative Volume Delta breaks outside its own 20-bar 2-sigma Bollinger band.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const up = bbUpper(cvd, 20, 2.0);\nconst lo = bbLower(cvd, 20, 2.0);\nconst bull = crossover(cvd, up);\nconst bear = crossunder(cvd, lo);\nplot(\"CVD\", cvd, \"accent\", \"subpane\");\nplot(\"CVD +2s\", up, \"muted\", \"subpane\");\nplot(\"CVD -2s\", lo, \"muted\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "17de01c03f17e0121048822280bd36883408ff76ec9961c61768d5fbbb9809e6e2fd8cd9105990f82a996211df85632a5e532be3d3e37a8a9282d982909a5503",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-quant-kaufman-er-regime",
+  "name": "Kaufman ER Noise-vs-Trend Meter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b6a0fb8a55472b3e8a6ca99b1d847355c7c3a65a933116fe238c65b3d594990f5303bda573d669c11a1f4c86b0a331bc44b26d1a86f10485c7f1856175814f02",
+  "description": "Quantifies directional efficiency (0 = pure noise, 1 = straight line) to gate strategies.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const net = abs(close - shift(close, 14));\nconst tot = max(sma(abs(nz(close - shift(close, 1), 0)), 14) * 14, 0.0001);\nconst er = net / tot;\nplot(\"Kaufman ER\", er, \"accent\", \"subpane\");\nsignal(\"long\", crossover(er, 0.45) && close > ema(close, 14));\nsignal(\"short\", crossover(er, 0.45) && close < ema(close, 14));\n",
+  "signatureHex": "fb0da55d5abfa972f4f1d695aa49a7a5a3cf96c17943a3a685849e7301fceecbd52a0dac89d082bfd588e813deba8278b1c401c84c57e583ddf3c90a7ea12a0b",
+  "amountSat": 400
+}

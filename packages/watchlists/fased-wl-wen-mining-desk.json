@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-wen-mining-desk",
+  "name": "WEN Mining & BTC Settlement Watch",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d9e702b1745da61e03a106e74ef28858119dee16b598f2794fcdd9fbadf6074bef1e9fda5800b1510a94f9102998574a60624f34bdb205a1587d65048f9f5307",
+  "description": "BTC settlement benchmarks alongside SOL gas and WENSAT reward assets.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"solana\",\"hyperliquid\"],\"symbols\":[\"BTC\",\"SOL\",\"cbBTC\",\"WENSAT\"]}",
+  "signatureHex": "168a51ed6158b092e1b358d7cde76ad52a70d2d97433f8734e9d79d9baa4b2ef161270e870dfe4835fb604a408b9515bfae06ffaeb3d11706a9bf633346f020f",
+  "amountSat": 100
+}

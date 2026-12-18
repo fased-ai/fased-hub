@@ -1,0 +1,16 @@
+{
+  "id": "fased-macro-risk-on-off-switch",
+  "name": "Macro Risk-On / Risk-Off Gate",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "d5a2a604ebc1568e63792f3965891c4fecb1feb93c8eb4204d2bc32942cc037e53563ba263b50fcd7ae870a9dda534db6ac7c1f93b0129160a9e165455b36d01",
+  "description": "Combines 100-bar trend and volatility stability into a clean binary portfolio risk switch.",
+  "category": "macro",
+  "verified4Gate": true,
+  "payload": "const trendOk = close > sma(close, 100);\nconst volOk = atr(14) < sma(atr(14), 60) * 1.45;\nconst riskOn = trendOk && volOk;\nplot(\"SMA 100\", sma(close, 100), \"accent\", \"overlay\");\nsignal(\"long\", riskOn && !shift(riskOn, 1));\nsignal(\"exit\", !riskOn && shift(riskOn, 1));\n",
+  "signatureHex": "6543f43e9fa61591441510782e97d1ed28d17a29b33c4d1113c8672d0526c69efe857e69979ade64d39b77bb8005fd7697648043da91f76da42ecd089419bf08",
+  "amountSat": 400
+}

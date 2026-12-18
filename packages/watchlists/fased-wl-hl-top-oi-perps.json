@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-hl-top-oi-perps",
+  "name": "Hyperliquid Top Open Interest",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "71e4c5ce5c51a1a95e1a161028a08bc1194c2effbadda1b98a0f8f083c2cae30049ed3a30c925ae4e45629804cfb50f6846eb5e0cda9f38b391d76a68bca0101",
+  "description": "Deepest liquidity and highest open interest perpetual markets on Hyperliquid.",
+  "category": "crypto",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"hyperliquid\"],\"symbols\":[\"BTC\",\"ETH\",\"SOL\",\"HYPE\",\"XRP\",\"DOGE\",\"SUI\",\"AVAX\",\"LINK\",\"AAVE\"]}",
+  "signatureHex": "3d2427ca012cd449d1fb6fd54516c6351b2280eebda80f174a58ca6b9a9f147ef16371b3347a747a9da2fcd844342998019d68fec521e4ad3ddf27858b59f60e",
+  "amountSat": 100
+}

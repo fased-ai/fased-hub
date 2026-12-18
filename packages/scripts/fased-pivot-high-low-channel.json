@@ -1,0 +1,16 @@
+{
+  "id": "fased-pivot-high-low-channel",
+  "name": "Fractal Pivot Channel",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ff34af6548b7811f5b4b9e4ab7a5a700a1a98b7b8379ce0b15af3856245aa50c760b4dae5dfda0256471cb47845471e38b154854ff045788487ac9bcd4ce2a02",
+  "description": "Builds dynamic structural levels from confirmed pivotHigh and pivotLow fractals.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "const ph = pivotHigh(high, 4, 4);\nconst pl = pivotLow(low, 4, 4);\nconst res = valueWhen(ph > 0, ph, 0);\nconst sup = valueWhen(pl > 0, pl, 0);\nconst bull = res > 0 && crossover(close, res);\nconst bear = sup > 0 && crossunder(close, sup);\nplot(\"Fractal Res\", res, \"warn\", \"overlay\");\nplot(\"Fractal Sup\", sup, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "493114a9cb6bd197688bf8b9e323133f56bf4badf1925a81dec21087352f2b5cd9f733829a79d0a7ffeb8b7b868b133c36404e103e7419ca0a64482d25a7810c",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-stocks-trend-channel-ride",
+  "name": "Rising Equity Keltner Rider",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "56bf24f63ce8d218d4d16666776279661f5f6d84a63d139fc519db83b4badd1b8a11050dacdc2608d45874b7c73556db8e426eb8caee18beb5133446ef7acf0e",
+  "description": "Systematically rides strong tech trends hugging the upper Keltner channel.",
+  "category": "equities",
+  "verified4Gate": true,
+  "payload": "const ku = keltnerUpper(20, 1.5);\nconst mid = ema(close, 20);\nconst bull = crossover(close, ku) && rising(mid, 2);\nconst ex = crossunder(close, mid);\nplot(\"Keltner Up\", ku, \"accent\", \"overlay\");\nplot(\"Midline\", mid, \"muted\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "d73779fb302b0824cba0f5d2f42bd69cba9b8ab5309eb3467853c8ab1612fb43fe4c47fdf5fa76367c16d1984c4a522b4606d33ef4a186e83ae5814d96b0510d",
+  "amountSat": 400
+}

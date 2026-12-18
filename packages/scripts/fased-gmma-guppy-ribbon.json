@@ -1,0 +1,16 @@
+{
+  "id": "fased-gmma-guppy-ribbon",
+  "name": "Guppy Multiple MA Ribbon",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a785a56ccad70c1fb1f5df5a8b05cac258739414082158bb26de1a2aad2e2f89a2dc03c07c5d6674cc86fae15bf6483137cb6916ba9b103ee0ad8c61a69f490b",
+  "description": "Short-term trader EMA cluster crossing long-term investor EMA cluster for sustained trend alignment.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const tFast = (ema(close, 5) + ema(close, 8) + ema(close, 12)) / 3;\nconst iSlow = (ema(close, 30) + ema(close, 45) + ema(close, 60)) / 3;\nconst bull = crossover(tFast, iSlow) && rising(iSlow, 2);\nconst bear = crossunder(tFast, iSlow) && falling(iSlow, 2);\nplot(\"Trader Cluster\", tFast, \"accent\", \"overlay\");\nplot(\"Investor Cluster\", iSlow, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "c8622c9e151a12eeaddf67e34272dd327e3c3e466713621e432bd7dfee8d07772f037723382f6f74b175fde6af828ce20bbb8d1ce7bcdc4d80035ef983a5670f",
+  "amountSat": 400
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-oil-vwap-institutional",
+  "name": "Crude Oil VWAP Trend Flow",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "77b3d8bebdee2000def645f97e27b26cee22f9451b1f81264604ffc0ddaa74b38fd33954cfb334e5de81ec5d756a076dfb997973be5a162188bd22ee9d52b005",
+  "description": "Institutional oil desk trigger combining VWAP trend with positive CMF money flow.",
+  "category": "commodities",
+  "verified4Gate": true,
+  "payload": "const v = vwap();\nconst c = cmf(20);\nplot(\"VWAP\", v, \"accent\", \"overlay\");\nsignal(\"long\", crossover(close, v) && c > 0.05);\nsignal(\"short\", crossunder(close, v) && c < -0.05);\n",
+  "signatureHex": "507ae44891a91a1872c3b1752d80b293d6b120d275e90522ced7b3c077eefe3be982219994a5d95d5d54d6ba838659e7c72d6f1ae5283e3c9013455c96ad010a",
+  "amountSat": 400
+}

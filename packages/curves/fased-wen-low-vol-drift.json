@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-low-vol-drift",
+  "name": "WEN Soft Center Drift Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "4ec186871df320250870f802a227588a9f7f4b21da28c0c5792d5a6ed5d37edf2ca8ce3b22e05c8962f5fb815053c413bfa060bef8692c8a7782d630e178070f",
+  "description": "Gentle 10/20/40/20/10 bell curve balancing center dominance with tail insurance.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Soft Center Drift Curve\",\"preset\":\"soft-center\",\"weights\":[10,20,40,20,10]}",
+  "signatureHex": "cd3afff4ca9015724b85657d8802487526b985bddcd4e1a02f934798b80b8c89a399daa4e19344ec410fba1809074ae4d030f3460c4fbbeac865c5143a474d02",
+  "amountSat": 300
+}

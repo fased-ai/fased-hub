@@ -1,0 +1,16 @@
+{
+  "id": "fased-wma-momentum-cross",
+  "name": "WMA Fast/Slow Momentum Cross",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e1416138856f8e916bcbe1d4071184cab74fa4d40011c01c6ca89710a95df58835fc6dda04eec8af7989dea9b58b364de89a794d195ead5498827cfd1b580206",
+  "description": "Linearly weighted moving average crossover emphasizing recent bars over stale history.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const fast = wma(close, 10);\nconst slow = wma(close, 30);\nconst bull = crossover(fast, slow) && rsi(close, 14) > 50;\nconst bear = crossunder(fast, slow) && rsi(close, 14) < 50;\nplot(\"WMA 10\", fast, \"accent\", \"overlay\");\nplot(\"WMA 30\", slow, \"warn\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "72288c082faad5ba3042ed6cd18f01e7c05853b18391e37c607bbdcee1256d7b6aafc5d24470ca916b73478bff1edc3c1d8bcdf52b1802e81c69b9b5114c330f",
+  "amountSat": 400
+}

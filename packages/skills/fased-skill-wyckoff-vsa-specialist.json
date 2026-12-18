@@ -1,0 +1,16 @@
+{
+  "id": "fased-skill-wyckoff-vsa-specialist",
+  "name": "Wyckoff Accumulation & VSA Specialist",
+  "kind": "skill",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "a864af65d94db8f5dd5986509b9a46f03723f0182d422976ad0dc9db5adf5626fb47060233e68add1eeb2e043ce02c123d6dddca276f63ca0f331efacf3c1c08",
+  "description": "Wyckoff phases A-E, Springs, Upthrusts, Selling Climaxes, and Effort-vs-Result analysis.",
+  "category": "structure",
+  "verified4Gate": true,
+  "payload": "# Wyckoff Accumulation & VSA Specialist\n\nWyckoff phases A-E, Springs, Upthrusts, Selling Climaxes, and Effort-vs-Result analysis.\n\n1. Classify current range phase (Selling Climax, Automatic Rally, Secondary Test, Spring, Sign of Strength).\n2. Audit Effort (volume) vs Result (candle spread & close location) at every range edge.\n3. Require drying supply on pullbacks (No Supply / Test) before calling Phase D markup.\n4. Spot UTAD (Upthrust After Distribution) traps when high volume fails to advance price.\n5. Never front-run Phase B chop without structural confirmation.\n",
+  "signatureHex": "500b66d93eb046e7baa0e25c721cdd6a7fa5c49cc3b6a285d85223d71010ceeaa24c128d12eaffbab3dd065b4b85682a43b66ef02bfddb09494c4bd130edc407",
+  "amountSat": 200
+}

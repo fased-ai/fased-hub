@@ -1,0 +1,16 @@
+{
+  "id": "fased-std-error-envelope",
+  "name": "Standard Deviation Trend Envelope",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ce4dbc1c60fa26c51f76f36a9291af062e13008e94888627d55c4e02d0d48bc6ed62e2a3aa3fddc388f421ffe33017ee4d4f428fdba6193e825d62350605a704",
+  "description": "EMA(21) bounded by 1.5x rolling standard deviation for trend-aligned pullbacks.",
+  "category": "volatility",
+  "verified4Gate": true,
+  "payload": "const mid = ema(close, 21);\nconst sd = stddev(close, 21) * 1.5;\nconst bull = low <= mid - sd && close > mid - sd && rising(mid, 2);\nconst bear = high >= mid + sd && close < mid + sd && falling(mid, 2);\nplot(\"Env Up\", mid + sd, \"warn\", \"overlay\");\nplot(\"Env Mid\", mid, \"muted\", \"overlay\");\nplot(\"Env Lo\", mid - sd, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "06b02ced9f8728f7205c86714792557f00aff8d5dc1ba4e7a2f128dffad12728abb86c090dbec6f1ee53242dfc64faed96dc7b79c2b16d9528c6d9e3ed0c3b0b",
+  "amountSat": 400
+}

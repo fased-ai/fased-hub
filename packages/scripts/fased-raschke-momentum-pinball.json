@@ -1,0 +1,16 @@
+{
+  "id": "fased-raschke-momentum-pinball",
+  "name": "Raschke Momentum Pinball",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "5a4b0845587ef9657c02a7c198c5f7339eb4f5e3e304b58bd8cf16433c96d395b6ba9d83c3b096822dc5d30534f9b5d7de6af30534a7999b149a8ed63bc5a206",
+  "description": "Linda Raschke 3-period RSI applied to 1-bar rate-of-change for ultra-responsive swing entries.",
+  "category": "momentum",
+  "verified4Gate": true,
+  "payload": "const chg = nz(roc(close, 1), 0);\nconst pin = rsi(chg, 3);\nconst bull = crossover(pin, 30) && close > ema(close, 50);\nconst bear = crossunder(pin, 70) && close < ema(close, 50);\nplot(\"Pinball RSI\", pin, \"accent\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "6991e2a1801227a1dcf30c99b6d9c92b73bb89036b008bad09f2c5beb96ebb0ffd5cb81f5030517e70e0447012dc7b04e684c0466c572e07a19d8814797d0701",
+  "amountSat": 400
+}

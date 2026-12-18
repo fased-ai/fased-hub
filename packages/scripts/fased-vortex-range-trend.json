@@ -1,0 +1,16 @@
+{
+  "id": "fased-vortex-range-trend",
+  "name": "Vortex Directional Range Trend",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e82f6eb4f77e8e944f198d437c2e84ccc69a1868afec4b10c9ff068a3d837fa1b5085cbf48aee14dab527d4f501a4e481d94a42a552d99e049ed7416ba22bd09",
+  "description": "Compares positive vs negative vortex movement normalized by true range for directional shifts.",
+  "category": "trend",
+  "verified4Gate": true,
+  "payload": "const len = input(\"len\", 14, 6, 40, 1);\nconst prevLo = nz(shift(low, 1), 0);\nconst prevHi = nz(shift(high, 1), 0);\nconst vmPlus = sma(abs(high - prevLo), len);\nconst vmMinus = sma(abs(low - prevHi), len);\nconst trSum = max(sma(atr(1), len), 0.0001);\nconst viPlus = vmPlus / trSum;\nconst viMinus = vmMinus / trSum;\nconst bull = crossover(viPlus, viMinus);\nconst bear = crossunder(viPlus, viMinus);\nplot(\"VI+\", viPlus, \"accent\", \"subpane\");\nplot(\"VI-\", viMinus, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "bc719aeab397a528fad1f4439edcc848d4660d48e01d730ceb5e302f6c32ab921795d7cb29864007956ba79b539debce3a2c8864c70d948b78e219a9b3c5d001",
+  "amountSat": 400
+}

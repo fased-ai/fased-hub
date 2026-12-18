@@ -1,0 +1,16 @@
+{
+  "id": "fased-wen-trend-down-skew",
+  "name": "WEN Trend-Down Skew Curve",
+  "kind": "wen_curve",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "11567c1250daebd440a6c438dda8e53ddfc65bdecfff46e702171175a30bdf31b8318b774a0df5a583002963817fc3323446e7ca3f4277ea9c263464b4315907",
+  "description": "Asymmetric 20/34/20/14/12 bearish weighting tilted toward lower-mid selloff drift sessions.",
+  "category": "mining",
+  "verified4Gate": true,
+  "payload": "{\"name\":\"WEN Trend-Down Skew Curve\",\"preset\":\"trend-down\",\"weights\":[20,34,20,14,12]}",
+  "signatureHex": "599a434c51db77dc296f03ffcf16423f033145ed7e494a2bc0f47b86e436f0c6d29be7cc24d8090fff3e63fe0ab218428e0c9f46a08a88348eaf527dbc9d360a",
+  "amountSat": 300
+}

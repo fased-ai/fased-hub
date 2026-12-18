@@ -1,0 +1,16 @@
+{
+  "id": "fased-solana-launch-momentum",
+  "name": "Solana Early Range Hold",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "98b893a1a86f199b7349cf0918de0107fafb92ecc1b0ca3723ba6fd9d00b00b1da2d318eb3a7fc1667b254517b0d5c166f0cdf6ce7ab8e1312542edf1ec3d00e",
+  "description": "Tracks fresh token strength holding above its 9 EMA with rising buy-volume share.",
+  "category": "solana",
+  "verified4Gate": true,
+  "payload": "const e9 = ema(close, 9);\nconst buyPct = buyVolume / max(volume, 0.0001);\nconst bull = crossover(close, e9) && buyPct > 0.58 && volumeRatio(10) > 1.2;\nconst ex = crossunder(close, e9);\nplot(\"EMA 9\", e9, \"accent\", \"overlay\");\nsignal(\"long\", bull);\nsignal(\"exit\", ex);\n",
+  "signatureHex": "be1c2933b0a8f2c18fa21f3eb6eb9f747094c9f9867d6b41d8b57a76c633302a69859450052612f9e0247364e521cd2ba0d8efc064293588a84e88d098d00d02",
+  "amountSat": 400
+}

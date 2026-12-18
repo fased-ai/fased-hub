@@ -1,0 +1,16 @@
+{
+  "id": "fased-nvi-smart-money-quiet-vol",
+  "name": "Quiet-Volume Smart Accumulation",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "45f8325798adbc3d109ed0d9ecc6589592ad5e922e51f5681038e4f7e7b1cd5aa143515d63730ba75dbe6df92a198dfa119709775421c93b09892ed7f8e10304",
+  "description": "Tracks directional returns occurring specifically on quiet lower-volume bars.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const quiet = volume < shift(volume, 1);\nconst ret = nz(roc(close, 1), 0);\nconst qFlow = cum(quiet ? ret : 0);\nconst sig = ema(qFlow, 25);\nconst bull = crossover(qFlow, sig);\nconst bear = crossunder(qFlow, sig);\nplot(\"Quiet Flow\", qFlow, \"accent\", \"subpane\");\nplot(\"Signal\", sig, \"warn\", \"subpane\");\nsignal(\"long\", bull);\nsignal(\"short\", bear);\n",
+  "signatureHex": "c4d77023e723696d36f93e4dd378b0dc477b0a1a3d702f425f64296cb09dad2c06aafa3b2f482704e8bcbc04b73bb17eb87c66b48efa8f75748b3b27f2dce203",
+  "amountSat": 400
+}

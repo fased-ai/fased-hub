@@ -1,0 +1,16 @@
+{
+  "id": "fased-quant-ou-mean-reversion",
+  "name": "Ornstein-Uhlenbeck Z-Score Mean Rev",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ea9cb05410ade52839549eac354682af095b9eb9109a485d608cc35cf93efcb0535d72a1b513a35b6439327d25377ede53098181ff5773fcb7cbeb01ad23e70d",
+  "description": "Computes log-price equilibrium Z-score to capture statistical mean reversion in stable regimes.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const lp = log(max(close, 0.0001));\nconst mu = sma(lp, 30);\nconst sd = max(stddev(lp, 30), 0.0001);\nconst z = (lp - mu) / sd;\nplot(\"OU Z-Score\", z, \"accent\", \"subpane\");\nsignal(\"long\", crossover(z, -2.0));\nsignal(\"short\", crossunder(z, 2.0));\nsignal(\"exit\", abs(z) < 0.25);\n",
+  "signatureHex": "61361665be82ffedc5b2ebaeaed9e3e4525e099bd1c0f53ccfe80660642f806cb9baf82133506a2d3e93c552320fa7fc33654110fe2ebb4f83120ee6a6cd7d0e",
+  "amountSat": 400
+}

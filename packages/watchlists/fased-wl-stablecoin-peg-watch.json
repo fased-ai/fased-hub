@@ -1,0 +1,16 @@
+{
+  "id": "fased-wl-stablecoin-peg-watch",
+  "name": "Stablecoin & Liquidity Peg Monitor",
+  "kind": "watchlist_pack",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "b17d2fa25615cf436a7e5c31ee07098cf677d08dbbe9fe382ce501d8d72f0a011259122c761acf5b44f135ed0e56a4658ab6da05ad212e67da7fc002ed4d9709",
+  "description": "Core USD stablecoins and wrapped assets watched for de-peg anomalies.",
+  "category": "risk",
+  "verified4Gate": true,
+  "payload": "{\"venues\":[\"binance\",\"solana\"],\"symbols\":[\"USDC\",\"USDT\",\"DAI\",\"USDe\",\"PYUSD\",\"cbBTC\",\"JitoSOL\"]}",
+  "signatureHex": "e3c979b37b1477a0c85b1e449a265d91ade0728daf8e1f40ed512f0c3397e817cde2d8cab2936708c27ee9644bfff7b7956c40d89bcd02e6a51fe9a10cf3b206",
+  "amountSat": 100
+}
