@@ -1,0 +1,16 @@
+{
+  "id": "fased-kalman-basis-tracker",
+  "name": "Kalman Innovation Spread Tracker",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "e81c0a8a99c7d9fa60f15865c84ee3cc51fd0e33ff1f0867cbd131a7b19b91c00220948429b5632f849fb5f259c9a3aa9e5fee0e58c14ca57740370f4619460e",
+  "description": "Recursive-style Kalman fair-value estimator with bounded adaptive gain and normalized innovation Z-score for mean-reversion and basis trading.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const baseLen = input(\"baseLen\", 18, 8, 50, 2);\nconst gainPct = input(\"gainPct\", 30, 10, 70, 5);\nconst zEntry = input(\"zEntry\", 1.8, 1.0, 3.2, 0.1);\nconst pred = ema(close, baseLen);\nconst innov = close - pred;\nconst kGain = clamp((gainPct / 100) * (abs(innov) / max(nz(atr(14), 1) * 2, 0.0001)), 0.08, 0.78);\nconst kalmanFair = pred + kGain * innov;\nconst residual = close - kalmanFair;\nconst innovZ = nz(zscore(residual, baseLen), 0);\nplot(\"Kalman Fair\", kalmanFair, \"accent\", \"overlay\");\nplot(\"Prior EMA\", pred, \"muted\", \"overlay\");\nplot(\"Innovation Z\", innovZ, \"warn\", \"subpane\");\nsignal(\"long\", innovZ <= -zEntry && close > open);\nsignal(\"short\", innovZ >= zEntry && close < open);\nsignal(\"exit\", abs(innovZ) < 0.25);\n",
+  "signatureHex": "8c170b03b9331d936a29d8acc1d6132e45cac50a5fbd6475045285c787f5c3542dc49b5d41cb599ca2e2ff2917ba980e582da7be069508fef365c61f2efc6c00",
+  "amountSat": 480
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fased-bayesian-winrate-filter",
+  "name": "Bayesian Beta-Binomial Edge Filter",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "ba7588ed9ca0b1d8edc6e1a037e7987710c2355ecc64c06a1fb1660af4080c1ae37af80ebfdbf033976ccdfc166fb3a9303bbe4074d66d6c323c4fa725ff9904",
+  "description": "Online Bayesian Beta-Binomial posterior probability P(Up|Data) = (W+a)/(N+2a) filtering momentum setups for statistically credible directional edge.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const lookback = input(\"lookback\", 30, 12, 90, 2);\nconst priorAlpha = input(\"priorAlpha\", 2, 1, 10, 1);\nconst minProb = input(\"minProb\", 56, 51, 70, 1);\nconst upBar = nz(roc(close, 1), 0) > 0 ? 1 : 0;\nconst wins = nz(sma(upBar, lookback), 0.5) * lookback;\nconst postUpPct = 100 * (wins + priorAlpha) / (lookback + priorAlpha * 2);\nconst postDnPct = 100 - postUpPct;\nconst basis = ema(close, 21);\nplot(\"Trend Basis\", basis, \"accent\", \"overlay\");\nplot(\"Bayesian P(Up) %\", postUpPct, \"accent\", \"subpane\");\nplot(\"Threshold %\", minProb, \"muted\", \"subpane\");\nsignal(\"long\", postUpPct >= minProb && close > basis && rising(postUpPct, 2));\nsignal(\"short\", postDnPct >= minProb && close < basis && falling(postUpPct, 2));\n",
+  "signatureHex": "ba15f5291b1045d947b498c97a76abadc695d2cd6d78c64fb0ca880b77beb3b542e996d44df15a9e8ebf36c8da2b7bb8fa559c60209534f1cd5b8f53a4408a01",
+  "amountSat": 480
+}
