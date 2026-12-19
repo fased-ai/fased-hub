@@ -1,0 +1,16 @@
+{
+  "id": "fased-kyle-lambda-toxicity",
+  "name": "Kyle's Lambda Orderflow Toxicity",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "130306d24a765d0881fae06f9f381ebdba6355f4bd20a80e22a26890768f8ff2cb1f2c581d80c9a724c134b2bc438e2f1e58ef0fd87778b6c725004999025d0d",
+  "description": "Rolling Kyle's Lambda price-impact estimator (price move per signed flow unit) that flags thin-book toxicity spikes and filters trend entries.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const windowLen = input(\"windowLen\", 20, 10, 60, 2);\nconst stressZ = input(\"stressZ\", 1.5, 0.8, 3.0, 0.1);\nconst trendLen = input(\"trendLen\", 26, 10, 60, 2);\nconst dpBps = abs(nz(roc(close, 1), 0)) * 100;\nconst signedFlow = max(abs(delta), volume * 0.08, 1);\nconst impactRatio = dpBps / signedFlow;\nconst kyleLambda = ema(impactRatio, windowLen);\nconst kyleZ = nz(zscore(kyleLambda, windowLen), 0);\nconst fast = ema(close, 10);\nconst slow = ema(close, trendLen);\nconst liquidOk = kyleZ < stressZ;\nplot(\"Fast EMA\", fast, \"accent\", \"overlay\");\nplot(\"Slow EMA\", slow, \"muted\", \"overlay\");\nplot(\"Kyle Toxicity Z\", kyleZ, \"warn\", \"subpane\");\nsignal(\"long\", crossover(fast, slow) && liquidOk && delta > 0);\nsignal(\"short\", crossunder(fast, slow) && liquidOk && delta < 0);\nsignal(\"exit\", kyleZ > stressZ * 1.6);\n",
+  "signatureHex": "9431dcd8b63144f1c4f1317c32191b062313be2f13151adfa517c6beda0d406f233ca3c4e31a462bc159e0d7316b6ca3eef957e24090c16db36cb90aede55903",
+  "amountSat": 500
+}

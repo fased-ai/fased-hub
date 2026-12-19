@@ -1,0 +1,16 @@
+{
+  "id": "fased-hawkes-intensity-exhaustion",
+  "name": "Hawkes Decay Intensity Exhaustion",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "eb7aeba7a39c1219cdc277d34c4175138263a512a2d0e37a2e043c8f7ffbaa6913bea77e6d5f85f4301e923957cd029ceeb1e303ea2a9cd32361b6d94ee73a0b",
+  "description": "Self-exciting Hawkes exponential decay intensity separating buy and sell order bursts to catch cascade exhaustion instead of falling knives.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "const decayLen = input(\"decayLen\", 8, 3, 24, 1);\nconst burstMult = input(\"burstMult\", 1.8, 1.1, 3.5, 0.1);\nconst coolFrac = input(\"coolFrac\", 0.85, 0.50, 0.95, 0.05);\nconst trendLen = input(\"trendLen\", 34, 14, 80, 2);\nconst rvol = max(nz(volumeRatio(20), 1), 0.1);\nconst bodyRatio = abs(close - open) / max(nz(atr(14), 1), 0.0001);\nconst upEvent = close > open ? rvol * bodyRatio : 0;\nconst dnEvent = close < open ? rvol * bodyRatio : 0;\nconst buyIntensity = ema(upEvent, decayLen);\nconst sellIntensity = ema(dnEvent, decayLen);\nconst basis = ema(close, trendLen);\nconst sellPeak = nz(shift(sellIntensity, 1), 0);\nconst buyPeak = nz(shift(buyIntensity, 1), 0);\nconst sellExhausted = sellPeak >= burstMult && sellIntensity <= sellPeak * coolFrac && close > open;\nconst buyExhausted = buyPeak >= burstMult && buyIntensity <= buyPeak * coolFrac && close < open;\nplot(\"Trend Anchor\", basis, \"muted\", \"overlay\");\nplot(\"Buy Hawkes\", buyIntensity, \"accent\", \"subpane\");\nplot(\"Sell Hawkes\", sellIntensity, \"warn\", \"subpane\");\nsignal(\"long\", sellExhausted && delta >= 0);\nsignal(\"short\", buyExhausted && delta <= 0);\n",
+  "signatureHex": "cbf6283cf432052a8462deec7cc884f62a5e5d72a844d75b7f4b764f54acf36efc3b1f4a97197d2186f93d5e6779ce11ee474781bf25b6839b1b4a1ac77a6e06",
+  "amountSat": 500
+}

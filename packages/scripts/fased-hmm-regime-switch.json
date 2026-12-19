@@ -1,0 +1,16 @@
+{
+  "id": "fased-hmm-regime-switch",
+  "name": "Markov 2-State Regime Transition Switch",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "688c0a7262449606bba776f90e6be960aa2810abc050d233804ae0a914c476fea828ede39de5082bb62616f07a9a6349b502b8b205f5d5615d1b9a4f507b950e",
+  "description": "Causal 2-state Markov transition filter estimating P(Trend) vs P(Chop) from directional efficiency and volatility stability to gate trend strategies.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const volLen = input(\"volLen\", 20, 10, 50, 2);\nconst trendLen = input(\"trendLen\", 30, 14, 80, 2);\nconst probThresh = input(\"probThresh\", 60, 52, 82, 2);\nconst adxVal = nz(adx(14), 18);\nconst normAtr = nz(atr(14), 0.5) / max(close, 0.0001);\nconst volZ = nz(zscore(normAtr, volLen), 0);\nconst rawState = adxVal > 22 && volZ < 1.8 ? 88 : 18;\nconst pTrend = clamp(ema(rawState, 8), 5, 95);\nconst fast = ema(close, 12);\nconst slow = ema(close, trendLen);\nconst trendOn = pTrend >= probThresh;\nplot(\"Fast EMA\", fast, \"accent\", \"overlay\");\nplot(\"Slow EMA\", slow, \"warn\", \"overlay\");\nplot(\"P(Trend Regime) %\", pTrend, \"accent\", \"subpane\");\nsignal(\"long\", trendOn && crossover(fast, slow));\nsignal(\"short\", trendOn && crossunder(fast, slow));\nsignal(\"exit\", pTrend < 35);\n",
+  "signatureHex": "71d0bd162cdd32517f45696bd0c94041e2235bfa7cd0e65ef94a40c3c321c817c11dc793d96c7fc7e8e8d31843180d71ed658b8ad1f9cd55d9e530b82cedf30c",
+  "amountSat": 520
+}

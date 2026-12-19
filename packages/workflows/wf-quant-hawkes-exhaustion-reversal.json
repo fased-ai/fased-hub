@@ -1,0 +1,16 @@
+{
+  "id": "wf-quant-hawkes-exhaustion-reversal",
+  "name": "Hawkes Cascade Exhaustion Reversal",
+  "kind": "task_flow",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "47b36738b8b7356f4390a00a0c44f598dbe33d5d4dbd2c425d8def655802da09b5e5f7336cf1094eb7ac47d1d42c9d94afc2d29fb41d44029a6a06e458b0d304",
+  "description": "15-minute SOL microstructure workflow waiting for Hawkes selling intensity decay and healthy Kyle liquidity before posting bounded Alo reversal limits.",
+  "category": "orderflow",
+  "verified4Gate": true,
+  "payload": "{\"schemaVersion\":3,\"name\":\"Hawkes Cascade Exhaustion Reversal\",\"goalDomain\":\"trading\",\"goalObjective\":\"Capture liquidation cascade exhaustion on SOL perps only after Hawkes sell intensity cools and orderbook liquidity stabilizes, with strict cooldown and Telegram alerts.\",\"scheduleKind\":\"interval\",\"intervalSec\":900,\"execMode\":\"standalone\",\"venue\":\"hyperliquid\",\"symbol\":\"SOL\",\"constraints\":{\"maxSpendUsd\":250,\"dailyLossCapUsd\":90,\"cooldownSec\":3600,\"macroBlackoutMin\":20,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":12,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"15m Orderflow Scan\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":900}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"HL SOL 15m + Delta\",\"x\":280,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"symbol\":\"SOL\",\"interval\":\"15m\"}},{\"id\":\"n_fs\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Hawkes Decay Filter\",\"x\":520,\"y\":80,\"config\":{\"scriptId\":\"fased-hawkes-intensity-exhaustion\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Alo Reversal Entry\",\"x\":760,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"orderType\":\"alo\",\"maxNotionalUsd\":250}},{\"id\":\"n_not\",\"kind\":\"notify\",\"subtype\":\"telegram\",\"label\":\"Alert & Journal\",\"x\":1000,\"y\":80,\"config\":{\"channel\":\"telegram\"}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_fs\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_fs\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_act\",\"target\":\"n_not\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"hyperliquid\"],\"feeds\":[\"market_candles\"],\"scripts\":[\"fased-hawkes-intensity-exhaustion\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"hyperliquid\"],\"subtypes\":[\"fasedscript\",\"interval\",\"market_candle\",\"telegram\",\"trade_order\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
+  "signatureHex": "f28ece6daf5ad713debba6fdaba6c52f17b8717291fe8b9541fa82c4fea8358435858365866f6a9475489df26f05bb81298938ae464fc822d2d8b0c844b7a702",
+  "amountSat": 650
+}

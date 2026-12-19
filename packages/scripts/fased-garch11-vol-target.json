@@ -1,0 +1,16 @@
+{
+  "id": "fased-garch11-vol-target",
+  "name": "GARCH(1,1) Shock Volatility Target",
+  "kind": "fasedscript",
+  "version": "1.0.0",
+  "authorPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "authorName": "Fased Maintainers",
+  "maintainerPubKeyHex": "506ece76e8985bb2ae0b314b565f10dee8ca8f104742628503d63d4a19af019f",
+  "maintainerSignatureHex": "9b984d4e682eb7139dddb1318401b385f3b28534bfb2e53d0c31e610e7f3226975b511c74f63c90f858bdea4d9922b0c09dd38373fa1aef71c0eceee189abc07",
+  "description": "Causal GARCH(1,1) conditional variance model weighting return shocks (alpha) and persistence (beta) to size trend entries and adaptive volatility bands.",
+  "category": "quant",
+  "verified4Gate": true,
+  "payload": "const alphaPct = input(\"alphaPct\", 12, 4, 25, 1);\nconst betaPct = input(\"betaPct\", 82, 65, 92, 1);\nconst trendLen = input(\"trendLen\", 21, 10, 55, 1);\nconst bandMult = input(\"bandMult\", 1.8, 1.0, 3.5, 0.1);\nconst a = alphaPct / 100;\nconst b = min(betaPct / 100, 0.96 - a);\nconst omegaW = max(1 - a - b, 0.02);\nconst ret = nz(roc(close, 1), 0) / 100;\nconst sqShock = ret * ret;\nconst lrVar = max(nz(ema(sqShock, 60), 0.0004), 0.00001);\nconst prevVar = max(nz(ema(sqShock, 14), 0.0004), 0.00001);\nconst garchVar = omegaW * lrVar + a * sqShock + b * prevVar;\nconst garchAnnPct = sqrt(garchVar * 365) * 100;\nconst basis = ema(close, trendLen);\nconst band = sqrt(garchVar) * close * bandMult;\nconst upBand = basis + band;\nconst loBand = basis - band;\nplot(\"GARCH Basis\", basis, \"accent\", \"overlay\");\nplot(\"GARCH Upper\", upBand, \"warn\", \"overlay\");\nplot(\"GARCH Lower\", loBand, \"muted\", \"overlay\");\nplot(\"GARCH Ann Vol %\", garchAnnPct, \"accent\", \"subpane\");\nsignal(\"long\", crossover(close, basis) && close < upBand && rising(basis, 2));\nsignal(\"short\", crossunder(close, basis) && close > loBand && falling(basis, 2));\n",
+  "signatureHex": "89a53b77a234e14d9d8abeaec7feaec40f0ccf48e2a1406d0104fec73897a3104f14bd01795a5f01fb936eebc6bf3e052bfe410d68103436466cd3258d6c610e",
+  "amountSat": 500
+}
