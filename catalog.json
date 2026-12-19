@@ -8544,7 +8544,8 @@
       "verified4Gate": true,
       "payload": "const alphaPct = input(\"alphaPct\", 12, 4, 25, 1);\nconst betaPct = input(\"betaPct\", 82, 65, 92, 1);\nconst trendLen = input(\"trendLen\", 21, 10, 55, 1);\nconst bandMult = input(\"bandMult\", 1.8, 1.0, 3.5, 0.1);\nconst a = alphaPct / 100;\nconst b = min(betaPct / 100, 0.96 - a);\nconst omegaW = max(1 - a - b, 0.02);\nconst ret = nz(roc(close, 1), 0) / 100;\nconst sqShock = ret * ret;\nconst lrVar = max(nz(ema(sqShock, 60), 0.0004), 0.00001);\nconst prevVar = max(nz(ema(sqShock, 14), 0.0004), 0.00001);\nconst garchVar = omegaW * lrVar + a * sqShock + b * prevVar;\nconst garchAnnPct = sqrt(garchVar * 365) * 100;\nconst basis = ema(close, trendLen);\nconst band = sqrt(garchVar) * close * bandMult;\nconst upBand = basis + band;\nconst loBand = basis - band;\nplot(\"GARCH Basis\", basis, \"accent\", \"overlay\");\nplot(\"GARCH Upper\", upBand, \"warn\", \"overlay\");\nplot(\"GARCH Lower\", loBand, \"muted\", \"overlay\");\nplot(\"GARCH Ann Vol %\", garchAnnPct, \"accent\", \"subpane\");\nsignal(\"long\", crossover(close, basis) && close < upBand && rising(basis, 2));\nsignal(\"short\", crossunder(close, basis) && close > loBand && falling(basis, 2));\n",
       "signatureHex": "89a53b77a234e14d9d8abeaec7feaec40f0ccf48e2a1406d0104fec73897a3104f14bd01795a5f01fb936eebc6bf3e052bfe410d68103436466cd3258d6c610e",
-      "amountSat": 500
+      "amountSat": 500,
+      "packId": "pro-strategies-pack"
     },
     {
       "id": "fased-hawkes-intensity-exhaustion",
@@ -8560,7 +8561,8 @@
       "verified4Gate": true,
       "payload": "const decayLen = input(\"decayLen\", 8, 3, 24, 1);\nconst burstMult = input(\"burstMult\", 1.8, 1.1, 3.5, 0.1);\nconst coolFrac = input(\"coolFrac\", 0.85, 0.50, 0.95, 0.05);\nconst trendLen = input(\"trendLen\", 34, 14, 80, 2);\nconst rvol = max(nz(volumeRatio(20), 1), 0.1);\nconst bodyRatio = abs(close - open) / max(nz(atr(14), 1), 0.0001);\nconst upEvent = close > open ? rvol * bodyRatio : 0;\nconst dnEvent = close < open ? rvol * bodyRatio : 0;\nconst buyIntensity = ema(upEvent, decayLen);\nconst sellIntensity = ema(dnEvent, decayLen);\nconst basis = ema(close, trendLen);\nconst sellPeak = nz(shift(sellIntensity, 1), 0);\nconst buyPeak = nz(shift(buyIntensity, 1), 0);\nconst sellExhausted = sellPeak >= burstMult && sellIntensity <= sellPeak * coolFrac && close > open;\nconst buyExhausted = buyPeak >= burstMult && buyIntensity <= buyPeak * coolFrac && close < open;\nplot(\"Trend Anchor\", basis, \"muted\", \"overlay\");\nplot(\"Buy Hawkes\", buyIntensity, \"accent\", \"subpane\");\nplot(\"Sell Hawkes\", sellIntensity, \"warn\", \"subpane\");\nsignal(\"long\", sellExhausted && delta >= 0);\nsignal(\"short\", buyExhausted && delta <= 0);\n",
       "signatureHex": "cbf6283cf432052a8462deec7cc884f62a5e5d72a844d75b7f4b764f54acf36efc3b1f4a97197d2186f93d5e6779ce11ee474781bf25b6839b1b4a1ac77a6e06",
-      "amountSat": 500
+      "amountSat": 500,
+      "packId": "pro-strategies-pack"
     },
     {
       "id": "fased-kyle-lambda-toxicity",
@@ -8576,7 +8578,8 @@
       "verified4Gate": true,
       "payload": "const windowLen = input(\"windowLen\", 20, 10, 60, 2);\nconst stressZ = input(\"stressZ\", 1.5, 0.8, 3.0, 0.1);\nconst trendLen = input(\"trendLen\", 26, 10, 60, 2);\nconst dpBps = abs(nz(roc(close, 1), 0)) * 100;\nconst signedFlow = max(abs(delta), volume * 0.08, 1);\nconst impactRatio = dpBps / signedFlow;\nconst kyleLambda = ema(impactRatio, windowLen);\nconst kyleZ = nz(zscore(kyleLambda, windowLen), 0);\nconst fast = ema(close, 10);\nconst slow = ema(close, trendLen);\nconst liquidOk = kyleZ < stressZ;\nplot(\"Fast EMA\", fast, \"accent\", \"overlay\");\nplot(\"Slow EMA\", slow, \"muted\", \"overlay\");\nplot(\"Kyle Toxicity Z\", kyleZ, \"warn\", \"subpane\");\nsignal(\"long\", crossover(fast, slow) && liquidOk && delta > 0);\nsignal(\"short\", crossunder(fast, slow) && liquidOk && delta < 0);\nsignal(\"exit\", kyleZ > stressZ * 1.6);\n",
       "signatureHex": "9431dcd8b63144f1c4f1317c32191b062313be2f13151adfa517c6beda0d406f233ca3c4e31a462bc159e0d7316b6ca3eef957e24090c16db36cb90aede55903",
-      "amountSat": 500
+      "amountSat": 500,
+      "packId": "pro-strategies-pack"
     },
     {
       "id": "fased-bayesian-winrate-filter",
@@ -8592,7 +8595,8 @@
       "verified4Gate": true,
       "payload": "const lookback = input(\"lookback\", 30, 12, 90, 2);\nconst priorAlpha = input(\"priorAlpha\", 2, 1, 10, 1);\nconst minProb = input(\"minProb\", 56, 51, 70, 1);\nconst upBar = nz(roc(close, 1), 0) > 0 ? 1 : 0;\nconst wins = nz(sma(upBar, lookback), 0.5) * lookback;\nconst postUpPct = 100 * (wins + priorAlpha) / (lookback + priorAlpha * 2);\nconst postDnPct = 100 - postUpPct;\nconst basis = ema(close, 21);\nplot(\"Trend Basis\", basis, \"accent\", \"overlay\");\nplot(\"Bayesian P(Up) %\", postUpPct, \"accent\", \"subpane\");\nplot(\"Threshold %\", minProb, \"muted\", \"subpane\");\nsignal(\"long\", postUpPct >= minProb && close > basis && rising(postUpPct, 2));\nsignal(\"short\", postDnPct >= minProb && close < basis && falling(postUpPct, 2));\n",
       "signatureHex": "ba15f5291b1045d947b498c97a76abadc695d2cd6d78c64fb0ca880b77beb3b542e996d44df15a9e8ebf36c8da2b7bb8fa559c60209534f1cd5b8f53a4408a01",
-      "amountSat": 480
+      "amountSat": 480,
+      "packId": "pro-strategies-pack"
     },
     {
       "id": "fased-hmm-regime-switch",
@@ -8608,7 +8612,8 @@
       "verified4Gate": true,
       "payload": "const volLen = input(\"volLen\", 20, 10, 50, 2);\nconst trendLen = input(\"trendLen\", 30, 14, 80, 2);\nconst probThresh = input(\"probThresh\", 60, 52, 82, 2);\nconst adxVal = nz(adx(14), 18);\nconst normAtr = nz(atr(14), 0.5) / max(close, 0.0001);\nconst volZ = nz(zscore(normAtr, volLen), 0);\nconst rawState = adxVal > 22 && volZ < 1.8 ? 88 : 18;\nconst pTrend = clamp(ema(rawState, 8), 5, 95);\nconst fast = ema(close, 12);\nconst slow = ema(close, trendLen);\nconst trendOn = pTrend >= probThresh;\nplot(\"Fast EMA\", fast, \"accent\", \"overlay\");\nplot(\"Slow EMA\", slow, \"warn\", \"overlay\");\nplot(\"P(Trend Regime) %\", pTrend, \"accent\", \"subpane\");\nsignal(\"long\", trendOn && crossover(fast, slow));\nsignal(\"short\", trendOn && crossunder(fast, slow));\nsignal(\"exit\", pTrend < 35);\n",
       "signatureHex": "71d0bd162cdd32517f45696bd0c94041e2235bfa7cd0e65ef94a40c3c321c817c11dc793d96c7fc7e8e8d31843180d71ed658b8ad1f9cd55d9e530b82cedf30c",
-      "amountSat": 520
+      "amountSat": 520,
+      "packId": "pro-strategies-pack"
     },
     {
       "id": "fased-kalman-basis-tracker",
@@ -8624,7 +8629,8 @@
       "verified4Gate": true,
       "payload": "const baseLen = input(\"baseLen\", 18, 8, 50, 2);\nconst gainPct = input(\"gainPct\", 30, 10, 70, 5);\nconst zEntry = input(\"zEntry\", 1.8, 1.0, 3.2, 0.1);\nconst pred = ema(close, baseLen);\nconst innov = close - pred;\nconst kGain = clamp((gainPct / 100) * (abs(innov) / max(nz(atr(14), 1) * 2, 0.0001)), 0.08, 0.78);\nconst kalmanFair = pred + kGain * innov;\nconst residual = close - kalmanFair;\nconst innovZ = nz(zscore(residual, baseLen), 0);\nplot(\"Kalman Fair\", kalmanFair, \"accent\", \"overlay\");\nplot(\"Prior EMA\", pred, \"muted\", \"overlay\");\nplot(\"Innovation Z\", innovZ, \"warn\", \"subpane\");\nsignal(\"long\", innovZ <= -zEntry && close > open);\nsignal(\"short\", innovZ >= zEntry && close < open);\nsignal(\"exit\", abs(innovZ) < 0.25);\n",
       "signatureHex": "8c170b03b9331d936a29d8acc1d6132e45cac50a5fbd6475045285c787f5c3542dc49b5d41cb599ca2e2ff2917ba980e582da7be069508fef365c61f2efc6c00",
-      "amountSat": 480
+      "amountSat": 480,
+      "packId": "pro-strategies-pack"
     },
     {
       "id": "wf-quant-garch-vol-sized-trend",
@@ -8640,7 +8646,8 @@
       "verified4Gate": true,
       "payload": "{\"schemaVersion\":3,\"name\":\"GARCH(1,1) Vol-Targeted Perp Trend\",\"goalDomain\":\"trading\",\"goalObjective\":\"Execute volatility-targeted BTC perpetual trend entries on Hyperliquid using GARCH(1,1) variance forecasts, Alo maker routing, and strict macro blackout guards.\",\"scheduleKind\":\"interval\",\"intervalSec\":14400,\"execMode\":\"standalone\",\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"constraints\":{\"maxSpendUsd\":400,\"dailyLossCapUsd\":120,\"cooldownSec\":14400,\"macroBlackoutMin\":30,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":10,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"4h Bar Close\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":14400}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"HL BTC 4h\",\"x\":280,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"symbol\":\"BTC\",\"interval\":\"4h\"}},{\"id\":\"n_fs\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"GARCH(1,1) Vol Target\",\"x\":520,\"y\":80,\"config\":{\"scriptId\":\"fased-garch11-vol-target\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Alo Vol-Sized Order\",\"x\":760,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"orderType\":\"alo\",\"maxNotionalUsd\":400}},{\"id\":\"n_ref\",\"kind\":\"reflect\",\"subtype\":\"reflect_4gate\",\"label\":\"4-Gate Reflect\",\"x\":1000,\"y\":80,\"config\":{}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_fs\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_fs\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_act\",\"target\":\"n_ref\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"hyperliquid\"],\"feeds\":[\"market_candles\"],\"scripts\":[\"fased-garch11-vol-target\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"hyperliquid\"],\"subtypes\":[\"fasedscript\",\"interval\",\"market_candle\",\"reflect_4gate\",\"trade_order\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
       "signatureHex": "f2f2459e06425f198ac3ff2b954275fc9bf640d0ae45472ac91eb1bd67c350b9842aa2bb847afc8186e0052eb49e5063c763caf059862777b43e179d3bc3550e",
-      "amountSat": 650
+      "amountSat": 650,
+      "packId": "pro-desks-workflows-pack"
     },
     {
       "id": "wf-quant-hawkes-exhaustion-reversal",
@@ -8656,7 +8663,8 @@
       "verified4Gate": true,
       "payload": "{\"schemaVersion\":3,\"name\":\"Hawkes Cascade Exhaustion Reversal\",\"goalDomain\":\"trading\",\"goalObjective\":\"Capture liquidation cascade exhaustion on SOL perps only after Hawkes sell intensity cools and orderbook liquidity stabilizes, with strict cooldown and Telegram alerts.\",\"scheduleKind\":\"interval\",\"intervalSec\":900,\"execMode\":\"standalone\",\"venue\":\"hyperliquid\",\"symbol\":\"SOL\",\"constraints\":{\"maxSpendUsd\":250,\"dailyLossCapUsd\":90,\"cooldownSec\":3600,\"macroBlackoutMin\":20,\"stopOnReversal\":true},\"reflectionPolicy\":{\"minSampleRuns\":12,\"requireValidation\":true},\"workflowGraph\":{\"version\":1,\"nodes\":[{\"id\":\"n_trig\",\"kind\":\"trigger\",\"subtype\":\"interval\",\"label\":\"15m Orderflow Scan\",\"x\":40,\"y\":80,\"config\":{\"intervalSec\":900}},{\"id\":\"n_data\",\"kind\":\"data\",\"subtype\":\"market_candle\",\"label\":\"HL SOL 15m + Delta\",\"x\":280,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"symbol\":\"SOL\",\"interval\":\"15m\"}},{\"id\":\"n_fs\",\"kind\":\"condition\",\"subtype\":\"fasedscript\",\"label\":\"Hawkes Decay Filter\",\"x\":520,\"y\":80,\"config\":{\"scriptId\":\"fased-hawkes-intensity-exhaustion\"}},{\"id\":\"n_act\",\"kind\":\"action\",\"subtype\":\"trade_order\",\"label\":\"Alo Reversal Entry\",\"x\":760,\"y\":80,\"config\":{\"venue\":\"hyperliquid\",\"orderType\":\"alo\",\"maxNotionalUsd\":250}},{\"id\":\"n_not\",\"kind\":\"notify\",\"subtype\":\"telegram\",\"label\":\"Alert & Journal\",\"x\":1000,\"y\":80,\"config\":{\"channel\":\"telegram\"}}],\"edges\":[{\"id\":\"e1\",\"source\":\"n_trig\",\"target\":\"n_data\",\"condition\":\"always\"},{\"id\":\"e2\",\"source\":\"n_data\",\"target\":\"n_fs\",\"condition\":\"on_success\"},{\"id\":\"e3\",\"source\":\"n_fs\",\"target\":\"n_act\",\"condition\":\"on_signal\"},{\"id\":\"e4\",\"source\":\"n_act\",\"target\":\"n_not\",\"condition\":\"on_success\"}],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}},\"requires\":{\"venues\":[\"hyperliquid\"],\"feeds\":[\"market_candles\"],\"scripts\":[\"fased-hawkes-intensity-exhaustion\"],\"ai\":\"none\"},\"capabilities\":{\"usesAi\":false,\"deterministicOnly\":true,\"venues\":[\"hyperliquid\"],\"subtypes\":[\"fasedscript\",\"interval\",\"market_candle\",\"telegram\",\"trade_order\"],\"nodeCount\":5,\"requiresRuleAudit\":false,\"hasStoryRiskCap\":false}}",
       "signatureHex": "f28ece6daf5ad713debba6fdaba6c52f17b8717291fe8b9541fa82c4fea8358435858365866f6a9475489df26f05bb81298938ae464fc822d2d8b0c844b7a702",
-      "amountSat": 650
+      "amountSat": 650,
+      "packId": "pro-desks-workflows-pack"
     }
   ]
 }
