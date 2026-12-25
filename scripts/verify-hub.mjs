@@ -231,21 +231,22 @@ function verifyIndexFile(relPath, { maxPackages, maxBytes, globalNames } = {}) {
     if (!verifyEd25519(pkg.authorPubKeyHex, Buffer.from(canonical, "utf8"), pkg.signatureHex)) {
       throw new Error(`${relPath}: author Ed25519 signature failed for ${id}`);
     }
-    if (pkg.maintainerPubKeyHex || pkg.maintainerSignatureHex) {
-      const mPub = String(pkg.maintainerPubKeyHex || "").toLowerCase().trim();
-      if (!pinnedKeys.has(mPub)) throw new Error(`${relPath}: unpinned maintainer key on ${id}`);
-      const manifestSha256 = crypto.createHash("sha256").update(canonical, "utf8").digest("hex");
-      const approval = JSON.stringify({
-        schema: "fased-hub-maintainer-approval/1",
-        id,
-        version: String(pkg.version).trim(),
-        authorPubKeyHex: String(pkg.authorPubKeyHex || "").toLowerCase().trim(),
-        signatureHex: String(pkg.signatureHex || "").toLowerCase().trim(),
-        manifestSha256,
-      });
-      if (!verifyEd25519(mPub, Buffer.from(approval, "utf8"), pkg.maintainerSignatureHex)) {
-        throw new Error(`${relPath}: maintainer countersignature failed for ${id}`);
-      }
+    if (!pkg.maintainerPubKeyHex || !pkg.maintainerSignatureHex) {
+      throw new Error(`${relPath}: missing maintainer countersignature for ${id}`);
+    }
+    const mPub = String(pkg.maintainerPubKeyHex || "").toLowerCase().trim();
+    if (!pinnedKeys.has(mPub)) throw new Error(`${relPath}: unpinned maintainer key on ${id}`);
+    const manifestSha256 = crypto.createHash("sha256").update(canonical, "utf8").digest("hex");
+    const approval = JSON.stringify({
+      schema: "fased-hub-maintainer-approval/1",
+      id,
+      version: String(pkg.version).trim(),
+      authorPubKeyHex: String(pkg.authorPubKeyHex || "").toLowerCase().trim(),
+      signatureHex: String(pkg.signatureHex || "").toLowerCase().trim(),
+      manifestSha256,
+    });
+    if (!verifyEd25519(mPub, Buffer.from(approval, "utf8"), pkg.maintainerSignatureHex)) {
+      throw new Error(`${relPath}: maintainer countersignature failed for ${id}`);
     }
   }
   console.log(`VERIFIED ${relPath}: ${doc.packages.length} packages (${(bytes / 1024).toFixed(1)} KiB) [sig+AST+DAG+curves]`);
@@ -289,16 +290,17 @@ if (fs.existsSync(packsDir)) {
     }
   }
 }
-if (fs.existsSync(path.join(root, "catalog.json"))) {
-  const { ids: catIds, doc: catalog } = verifyIndexFile("catalog.json", { globalNames });
-  checkLabel(catalog, catIds.size);
-  checkCounts(catalog.packs, counts, false);
-  for (const { id, packId } of catalog.packages) {
-    if (!packIds.has(id) || packIds.get(id) !== packId) throw new Error(`Incorrect catalog pack for ${id}`);
-  }
-  if (catIds.size !== packIds.size) {
-    throw new Error(`catalog.json count (${catIds.size}) != sharded union (${packIds.size})`);
-  }
+// The one-click catalog must fit the app's GitHub sync and index limits.
+const { ids: catIds, doc: catalog } = verifyIndexFile("catalog.json", {
+  maxPackages: 2000, maxBytes: 8 * 1024 * 1024, globalNames,
+});
+checkLabel(catalog, catIds.size);
+checkCounts(catalog.packs, counts, false);
+for (const { id, packId } of catalog.packages) {
+  if (!packIds.has(id) || packIds.get(id) !== packId) throw new Error(`Incorrect catalog pack for ${id}`);
+}
+if (catIds.size !== packIds.size) {
+  throw new Error(`catalog.json count (${catIds.size}) != sharded union (${packIds.size})`);
 }
 counts.delete("core");
 checkCounts(index.expansionPacks, counts, true);
