@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,7 +20,12 @@ function verifyEd25519(pubHex, messageBuf, sigHex) {
   return crypto.verify(null, messageBuf, keyObj, sigBytes);
 }
 
-const VALID_KINDS = new Set(["fasedscript", "desk_blueprint", "skill", "watchlist_pack", "task_flow", "wen_curve"]);
+const sourceDirs = new Map(Object.entries({
+  fasedscript: "scripts", desk_blueprint: "blueprints", skill: "skills",
+  watchlist_pack: "watchlists", task_flow: "workflows", wen_curve: "curves",
+}));
+const taskDomains = new Set(["trading", "monitoring", "news", "notifications", "portfolio", "research", "custom", "mining"]);
+const VALID_KINDS = new Set(sourceDirs.keys());
 const VALID_NODE_KINDS = new Set(["trigger", "data", "condition", "ai_governor", "action", "notify", "reflect"]);
 const VALID_EDGE_CONDS = new Set(["always", "on_success", "on_signal", "on_failure", ""]);
 const SEMVER_RE = /^v?\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
@@ -59,6 +65,19 @@ function validatePayloadSemantics(id, kind, payload) {
     const g = flow?.workflowGraph;
     if (!g || !Array.isArray(g.nodes) || g.nodes.length === 0) {
       throw new Error(`${id}: task_flow missing non-empty workflowGraph.nodes`);
+    }
+    if (!taskDomains.has(flow.goalDomain)) throw new Error(`${id}: unsupported Task domain`);
+    if (!["continuous", "interval", "once", "event", "cron"].includes(flow.scheduleKind)) {
+      throw new Error(`${id}: unsupported Task schedule`);
+    }
+    if (flow.scheduleKind === "cron") {
+      const expr = flow.scheduleSpec?.cronExpr;
+      const triggers = g.nodes.filter(n => n.kind === "trigger" && n.subtype === "cron");
+      if (typeof expr !== "string" || expr.trim().split(/\s+/).length !== 5 ||
+          triggers.length !== 1 || triggers[0].config?.cron !== expr ||
+          flow.intervalSec || flow.scheduleSpec.intervalSec) {
+        throw new Error(`${id}: expected a single matching UTC cronExpr and cron trigger`);
+      }
     }
     if (g.nodes.length > 64) throw new Error(`${id}: workflowGraph exceeds 64 nodes`);
     const nodeIds = new Set();
@@ -128,6 +147,9 @@ function validatePayloadSemantics(id, kind, payload) {
 
   if (kind === "desk_blueprint") {
     const bp = JSON.parse(payload);
+    if (!["entry", "exit", "risk", "skeptic", "macro", "quant"].includes(bp?.category)) {
+      throw new Error(`${id}: blueprint needs a Desk lesson category inside the payload`);
+    }
     if (!String(bp?.rule || "").trim()) throw new Error(`${id}: desk_blueprint missing rule`);
     if (!Array.isArray(bp?.panes) || bp.panes.length === 0) throw new Error(`${id}: desk_blueprint missing panes`);
     return;
@@ -174,6 +196,10 @@ function verifyIndexFile(relPath, { maxPackages, maxBytes, globalNames } = {}) {
     const kind = String(pkg.kind || "").toLowerCase().trim();
     if (!VALID_KINDS.has(kind)) throw new Error(`${relPath}: unsupported kind ${kind} on ${id}`);
     if (!SEMVER_RE.test(String(pkg.version || "").trim())) throw new Error(`${relPath}: invalid semver on ${id}`);
+    const { packId, ...record } = pkg;
+    const file = path.join(root, "packages", sourceDirs.get(kind), id + ".json");
+    assert.deepStrictEqual(record, JSON.parse(fs.readFileSync(file, "utf8")),
+      `${relPath}: ${id} differs from its source package`);
     const payload = String(pkg.payload || "");
     if (!payload || Buffer.byteLength(payload, "utf8") > 256 * 1024) throw new Error(`${relPath}: invalid payload size on ${id}`);
 
@@ -223,28 +249,58 @@ function verifyIndexFile(relPath, { maxPackages, maxBytes, globalNames } = {}) {
     }
   }
   console.log(`VERIFIED ${relPath}: ${doc.packages.length} packages (${(bytes / 1024).toFixed(1)} KiB) [sig+AST+DAG+curves]`);
-  return seenIds;
+  return { ids: seenIds, doc };
 }
 
 const MAX_APP_PACKAGES = 250;
 const MAX_APP_BYTES = 2 * 1024 * 1024;
 const globalNames = new Map();
-const coreIds = verifyIndexFile("index.json", { maxPackages: MAX_APP_PACKAGES, maxBytes: MAX_APP_BYTES, globalNames });
-const packIds = new Set(coreIds);
+const { ids: coreIds, doc: index } = verifyIndexFile("index.json", { maxPackages: MAX_APP_PACKAGES, maxBytes: MAX_APP_BYTES, globalNames });
+const packIds = new Map([...coreIds].map(id => [id, "core"]));
+const counts = new Map([["core", coreIds.size]]);
+function checkLabel(doc, count) {
+  const label = doc.name?.match(/\(\+?(?:Core )?(\d+)(?: Scripts| Packages)?\)$/);
+  if (!label || Number(label[1]) !== count) {
+    throw new Error(`${doc.name}: expected label count ${count}`);
+  }
+}
+function checkCounts(entries, expected, labels) {
+  const remaining = new Map(expected);
+  for (const entry of entries) {
+    if (!remaining.has(entry.id) || remaining.get(entry.id) !== entry.count) {
+      throw new Error(`${entry.id}: expected ${remaining.get(entry.id)}, got ${entry.count}`);
+    }
+    if (labels) checkLabel(entry, entry.count);
+    remaining.delete(entry.id);
+  }
+  if (remaining.size) throw new Error(`Missing packs: ${[...remaining.keys()]}`);
+}
+checkLabel(index, coreIds.size);
 const packsDir = path.join(root, "packs");
 if (fs.existsSync(packsDir)) {
   for (const file of fs.readdirSync(packsDir).filter((f) => f.endsWith(".json")).sort()) {
-    const ids = verifyIndexFile(path.join("packs", file), { maxPackages: MAX_APP_PACKAGES, maxBytes: MAX_APP_BYTES, globalNames });
+    const { ids, doc } = verifyIndexFile(path.join("packs", file), { maxPackages: MAX_APP_PACKAGES, maxBytes: MAX_APP_BYTES, globalNames });
+    checkLabel(doc, ids.size);
+    const packId = path.basename(file, ".json");
+    counts.set(packId, ids.size);
     for (const id of ids) {
       if (packIds.has(id)) throw new Error(`Duplicate id across shards: ${id}`);
-      packIds.add(id);
+      packIds.set(id, packId);
     }
   }
 }
 if (fs.existsSync(path.join(root, "catalog.json"))) {
-  const catIds = verifyIndexFile("catalog.json", { globalNames });
+  const { ids: catIds, doc: catalog } = verifyIndexFile("catalog.json", { globalNames });
+  checkLabel(catalog, catIds.size);
+  checkCounts(catalog.packs, counts, false);
+  for (const { id, packId } of catalog.packages) {
+    if (!packIds.has(id) || packIds.get(id) !== packId) throw new Error(`Incorrect catalog pack for ${id}`);
+  }
   if (catIds.size !== packIds.size) {
     throw new Error(`catalog.json count (${catIds.size}) != sharded union (${packIds.size})`);
   }
 }
+counts.delete("core");
+checkCounts(index.expansionPacks, counts, true);
+if (index.totalCatalogPackages !== packIds.size) throw new Error(`Expected totalCatalogPackages ${packIds.size}`);
 console.log(`All ${packIds.size} unique signed packages verified (signatures + script syntax + DAG acyclicity + WEN weights + unique names).`);
